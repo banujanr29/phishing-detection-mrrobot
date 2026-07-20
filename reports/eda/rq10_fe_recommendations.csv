@@ -1,0 +1,26 @@
+Feature,Category,EDA Observation,Recommendation
+url_length,Lexical,Strong class separation (large effect),Approve
+num_dots,Lexical,Significant structural/lexical difference,Approve
+num_digits,Lexical,Higher in phishing; significant MWU,Approve
+num_hyphens,Lexical,Class-skewed hyphenation patterns,Approve
+num_underscores,Lexical,Sparse but discriminative,Approve
+num_special_chars,Lexical,Likely aligned with lexical obfuscation,Evaluate
+has_at_symbol,Lexical,Rare; classic obfuscation cue,Approve
+has_ip_address,Lexical,Rare IP-literal hosts in phishing,Approve
+is_https,Lexical/Protocol,Tranco domains have no protocol; cannot compare fairly,Reject
+has_https_token_in_domain,Domain,Computable from text without claiming TLS,Evaluate
+num_subdomains,Lexical,Needs PSL parsing; dots are proxy only,Evaluate
+domain_length,Domain,Host-length differs; parse carefully for bare domains,Approve
+tld / is_suspicious_tld,Domain,Promising but needs curated TLD list + PSL,Evaluate
+path_length,Path,Strong raw separation; confounded by Tranco zeros,Evaluate
+path_depth,Path,Confounded by representation,Evaluate
+query_length,Path,Mostly phishing-only signal in this merge,Evaluate
+num_params,Path,Sparse; phishing-skewed,Evaluate
+kw_login/verify/secure/account/update/bank/password/signin/confirm,Keyword,Higher phishing rates; significant χ²,Approve
+keyword_hit_count,Keyword,Aggregate intensity useful,Approve
+url_entropy,Statistical,Moderate separation; correlated with length,Evaluate
+digit_ratio / alpha_ratio,Statistical,Normalised lexical intensity,Approve
+host_entropy / continuity / vowel ratio,Statistical,Plausible; not fully stress-tested here,Evaluate
+WHOIS / DNS / HTML / PageRank / Favicon,Host/Content,Requires external services,Reject
+submission_time / verification_time / rank / target,Metadata,"Useful for protocols, risky as raw predictors",Reject (predictive use)
+is_shortened / double_slash_redirect,Lexical,Literature-supported; light EDA coverage,Evaluate

@@ -1,0 +1,16 @@
+feature,category,eda_support,notes
+url_length,Lexical,Strong,Large length gap; significant MWU; partly representation-driven
+num_dots,Lexical,Supported,large
+num_digits,Lexical,Supported,large
+num_hyphens,Lexical,Supported,medium
+num_underscores,Lexical,Supported,Sparse but class-skewed
+num_subdomains,Lexical,Partial,Needs PSL-aware parsing in FE; dots are a proxy only
+is_https,Lexical,Not reliable,Tranco has no scheme; observed HTTPS only defined for PhishTank
+has_ip_address,Lexical,Sparse,phishing rate=0.0015
+has_at_symbol,Lexical,Sparse,phishing rate=0.0074
+url_entropy,Statistical,Moderate,large
+path_length / path_depth / query / params,Path,Confounded,Near-zero on Tranco by construction
+keyword indicators,Keyword,Supported (sparse),Significant χ²; modest rates
+digit_ratio / alpha_ratio,Statistical,Likely,Derivatives of counts+length; evaluate redundancy
+WHOIS / DNS / HTML host features,Host/Content,Out of scope,External lookups; catalog Rejected for offline pipeline
+submission_time / rank / target,Metadata,Protocol only,Not for raw prediction

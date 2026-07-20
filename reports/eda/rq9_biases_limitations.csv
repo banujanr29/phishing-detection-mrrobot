@@ -1,0 +1,9 @@
+theme,detail
+Class imbalance,Approx 15.33:1 benign:phishing. Metrics and splits must be imbalance-aware.
+Tranco popularity bias,"Benign class is a top-domain popularity list, not a random sample of 'all legitimate URLs'. Models may learn 'popular apex domain vs long phishing URL' rather than general legitimacy."
+Structural missing values,Timestamps/target/flags missing for Tranco; rank missing for PhishTank. Missingness encodes source.
+Potential data leakage,"Using source, collection timestamps, or target brand as predictors can leak label/provenance. Duplicate phishing URLs were removed in preprocessing, but near-duplicates may remain."
+Temporal bias,PhishTank spans a chronological window; Tranco lacks observation times. Adaptive learning cannot assign honest timestamps to benign rows without an external pairing protocol.
+Synthetic protocol exclusion,Notebook 02 intentionally stores Tranco domains without http/https. HTTPS features are undefined for benign rows and must not be fabricated.
+Representation confounding,Comparing full URLs to bare domains inflates path/query/slash contrasts. Practical significance for those features is partly artifactual.
+Dataset limitations,"No HTML/DOM, WHOIS, or live DNS in this modality. UCI attributes that require page content cannot be reproduced offline from this master table."

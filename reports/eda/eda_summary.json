@@ -1,0 +1,26 @@
+{
+  "notebook_name": "03_eda.ipynb",
+  "notebook_version": "1.0.0",
+  "generated_at_utc": "2026-07-20 10:20:58 UTC",
+  "master_path": "datasets\\processed\\urls\\url_dataset_processed.csv",
+  "master_sha256": "8455bf5fc4fc37f2194686722f921282250180500ccecd8b6260f775fd05ae8e",
+  "n_rows": 1064586,
+  "n_phishing": 65210,
+  "n_legitimate": 999376,
+  "benign_to_phish_ratio": 15.325502223585339,
+  "plot_sample_n": 15000,
+  "mwu_max_per_class": 50000,
+  "random_seed": 42,
+  "rq10_counts": {
+    "Approve": 11,
+    "Evaluate": 11,
+    "Reject": 3
+  },
+  "artefacts": {
+    "rq8_candidate_evidence": "rq8_candidate_evidence.csv",
+    "rq9_biases_limitations": "rq9_biases_limitations.csv",
+    "rq10_fe_recommendations": "rq10_fe_recommendations.csv",
+    "eda_summary": "eda_summary.json"
+  },
+  "figures_dir": "reports\\eda"
+}

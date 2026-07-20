@@ -1,0 +1,13 @@
+decision_id,corpus,action,rationale
+D01,PhishTank,Drop phish_id and phish_detail_url,Not phishing artefacts; UI/identifier metadata unnecessary after provenance via source column.
+D02,PhishTank,Deduplicate URLs keeping most recent verification_time,Prevents leakage from repeated reports while preferring the latest verified evidence.
+D03,PhishTank,Parse timestamps to UTC datetime64,Enables chronological evaluation and adaptive learning experiments.
+D04,PhishTank,Normalise verified/online to boolean,Canonical typing for filters; preserves fields for future snapshot heterogeneity.
+D05,PhishTank,Assign label=1 and source='PhishTank',Explicit supervision and provenance in the merged master table.
+D06,Tranco,Lowercase domains and validate DNS syntax,DNS case-insensitivity + removal of malformed benign keys.
+D07,Tranco,Deduplicate domains keeping lowest rank,Unique benign key with strongest popularity signal retained.
+D08,Tranco,Store original domain in url; timestamps=NaT; no synthetic scheme,Schema alignment without fabricating observation times or HTTP/HTTPS protocol evidence absent from Tranco.
+D09,Tranco,Assign label=0 and source='Tranco',Explicit benign class and provenance.
+D10,Merged,Resolve exact URL collisions by preferring PhishTank,A URL with verified phishing evidence must not remain labelled benign; drop the conflicting Tranco row and log the count.
+D11,Merged,No class balancing / downsampling in this notebook,Sampling strategy belongs to EDA/modelling design after the master archive exists.
+D12,Project,UCI dataset excluded from training table,UCI is inspiration for feature design only; see feature_catalog.md.

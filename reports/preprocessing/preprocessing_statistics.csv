@@ -1,0 +1,15 @@
+metric,value
+phishtank_input_rows,65213
+phishtank_output_rows,65210
+phishtank_removed_duplicate_url,3
+phishtank_removed_invalid_url,0
+tranco_input_rows,1000000
+tranco_output_rows,999376
+tranco_removed_invalid_domain,624
+tranco_removed_duplicate_domain,0
+master_rows,1064586
+master_columns,9
+master_label_1,65210
+master_label_0,999376
+validation_all_passed,1
+export_sha256_prefix,8455bf5fc4fc37f2

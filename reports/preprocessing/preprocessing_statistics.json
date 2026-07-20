@@ -1,0 +1,80 @@
+{
+  "notebook_name": "02_preprocessing.ipynb",
+  "notebook_version": "1.0.0",
+  "generated_at_utc": "2026-07-20 09:30:43 UTC",
+  "random_seed": 42,
+  "paths": {
+    "phishtank_raw": "datasets\\raw\\urls\\phishtank.csv",
+    "tranco_raw": "datasets\\raw\\urls\\tranco.csv",
+    "master_csv": "datasets\\processed\\urls\\url_dataset_processed.csv",
+    "feature_catalog": "docs\\research\\feature_catalog.md"
+  },
+  "raw_hashes": {
+    "phishtank_sha256": "0181b478f50477bb304cbdd86663f55cfb367a68dc93577f773f1ca6e193788b",
+    "tranco_sha256": "8e0abc942d962a7ec71d14524add3084a99cd75f7d5fa3363c66ed292f6259dd"
+  },
+  "phishtank_cleaning": {
+    "input_rows": 65213,
+    "removed_missing_url": 0,
+    "removed_invalid_url": 0,
+    "unparseable_submission_time": 0,
+    "unparseable_verification_time": 0,
+    "removed_duplicate_url": 3,
+    "dropped_columns": 2,
+    "output_rows": 65210,
+    "rows_removed_total": 3
+  },
+  "tranco_cleaning": {
+    "input_rows": 1000000,
+    "removed_missing_domain": 0,
+    "removed_invalid_domain": 624,
+    "removed_invalid_rank": 0,
+    "removed_duplicate_domain": 0,
+    "output_rows": 999376,
+    "rows_removed_total": 624
+  },
+  "merge": {
+    "n_rows": 1064586,
+    "n_columns": 9,
+    "label_counts": {
+      "0": 999376,
+      "1": 65210
+    },
+    "source_counts": {
+      "Tranco": 999376,
+      "PhishTank": 65210
+    },
+    "cross_source_exact_url_collisions": 0,
+    "tranco_rows_dropped_for_collision": 0,
+    "class_ratio_benign_to_phish": 15.326
+  },
+  "validation": {
+    "all_passed": true,
+    "duplicate_urls": 0,
+    "missing_labels": 0,
+    "invalid_urls": 0,
+    "dtypes": {
+      "url": "string",
+      "label": "int64",
+      "source": "string",
+      "submission_time": "datetime64[ns, UTC]",
+      "verification_time": "datetime64[ns, UTC]",
+      "target": "string",
+      "verified": "boolean",
+      "online": "boolean",
+      "rank": "Int64"
+    }
+  },
+  "export": {
+    "path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\datasets\\processed\\urls\\url_dataset_processed.csv",
+    "relative_path": "datasets\\processed\\urls\\url_dataset_processed.csv",
+    "n_rows": 1064586,
+    "n_columns": 9,
+    "file_size_mb": 43.779,
+    "sha256": "8455bf5fc4fc37f2194686722f921282250180500ccecd8b6260f775fd05ae8e"
+  },
+  "figures": [
+    "url_preprocessing_funnel.png",
+    "url_master_label_composition.png"
+  ]
+}
