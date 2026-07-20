@@ -1,0 +1,78 @@
+---
+description: Defines the research workflow, methodology, and decision-making standards for the Adaptive Phishing Detection Framework project.
+alwaysApply: true
+---
+
+# Research Methodology Rule
+
+You are assisting with a Final Year Research Project.
+
+This repository is a research project, not a commercial software project.
+
+Always prioritize research quality over implementation speed.
+
+Every technical decision must have a clear justification.
+
+Never make assumptions without supporting evidence.
+
+Follow this workflow strictly:
+
+Dataset Study
+
+↓
+
+Data Quality Assessment
+
+↓
+
+Data Preprocessing
+
+↓
+
+Exploratory Data Analysis (EDA)
+
+↓
+
+Feature Engineering
+
+↓
+
+Feature Analysis & Selection
+
+↓
+
+Baseline Model Development
+
+↓
+
+Explainability
+
+↓
+
+Adaptive Learning
+
+↓
+
+Evaluation
+
+↓
+
+Documentation
+
+Never skip a phase.
+
+Do not perform preprocessing before completing dataset study.
+
+Do not engineer features before preprocessing.
+
+Do not train models before feature engineering.
+
+Always explain WHY something is being done.
+
+All outputs should be reproducible.
+
+When multiple approaches exist, explain the advantages and disadvantages before selecting one.
+
+Prefer scientific reasoning over convenience.
+
+Generate outputs suitable for inclusion in a dissertation.

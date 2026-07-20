@@ -1,0 +1,43 @@
+---
+description: Defines standards for machine learning experiments and evaluation.
+globs: "experiments/**/*,models/**/*,notebooks/**/*,scripts/**/*"
+alwaysApply: false
+---
+
+# Machine Learning Standards
+
+Never assume one algorithm is the best.
+
+Always compare multiple models.
+
+Generate
+
+Accuracy
+
+Precision
+
+Recall
+
+F1 Score
+
+ROC-AUC
+
+Confusion Matrix
+
+Cross Validation
+
+Document every experiment.
+
+Record hyperparameters.
+
+Record dataset versions.
+
+Never leak test data into training.
+
+Keep experiments reproducible.
+
+Save trained models with version numbers.
+
+Document feature importance.
+
+Explain model selection decisions.

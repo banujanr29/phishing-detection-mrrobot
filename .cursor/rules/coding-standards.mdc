@@ -1,0 +1,41 @@
+---
+description: Defines software engineering and coding conventions used throughout the project.
+globs: "**/*.py,**/*.ipynb"
+alwaysApply: false
+---
+
+# Coding Standards
+
+Write production-quality code.
+
+Follow PEP8.
+
+Use Python type hints.
+
+Use Google-style docstrings.
+
+Prefer pathlib over hardcoded paths.
+
+Never duplicate code.
+
+Keep functions small.
+
+Every function should have a single responsibility.
+
+Prefer composition over large classes.
+
+Never hardcode dataset locations.
+
+Use configuration files.
+
+Use logging instead of print().
+
+Use descriptive variable names.
+
+Avoid unnecessary comments.
+
+Comment only when explaining intent.
+
+Separate business logic from data loading.
+
+Never mix preprocessing, feature engineering and model training.

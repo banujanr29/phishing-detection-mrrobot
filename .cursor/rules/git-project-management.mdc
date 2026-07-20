@@ -1,0 +1,38 @@
+---
+description: Defines Git workflow and project organization.
+alwaysApply: true
+---
+
+# Project Management
+
+Work in small milestones.
+
+Commit after completing each milestone.
+
+Use meaningful commit messages.
+
+Do not create unnecessary files.
+
+Organize notebooks sequentially.
+
+Keep
+
+datasets/
+
+docs/
+
+reports/
+
+models/
+
+notebooks/
+
+backend/
+
+frontend/
+
+clean.
+
+Version important outputs.
+
+Maintain reproducibility.

@@ -1,0 +1,195 @@
+# =============================================================================
+# Adaptive Phishing Detection — .gitignore
+# =============================================================================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+.cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# ----- Jupyter -----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ----- Datasets (large / regenerable) -----
+# Keep folder layout; ignore bulk data and archives
+datasets/**/*.csv
+datasets/**/*.tsv
+datasets/**/*.json
+datasets/**/*.jsonl
+datasets/**/*.parquet
+datasets/**/*.feather
+datasets/**/*.arrow
+datasets/**/*.pkl
+datasets/**/*.pickle
+datasets/**/*.h5
+datasets/**/*.hdf5
+datasets/**/*.npz
+datasets/**/*.zip
+datasets/**/*.tar
+datasets/**/*.tar.gz
+datasets/**/*.tgz
+datasets/**/*.7z
+datasets/**/*.rar
+datasets/**/*.gz
+datasets/**/*.bz2
+datasets/**/*.xz
+datasets/**/*.eml
+datasets/**/*.mbox
+datasets/raw/**
+datasets/processed/**
+datasets/final/**
+!datasets/**/.gitkeep
+!datasets/**/README.md
+!datasets/**/README.txt
+
+# Dataset copies misplaced under progress-report
+progress-report/**/*.csv
+progress-report/**/*.tsv
+progress-report/**/*.zip
+progress-report/**/*.tar.gz
+
+# ----- Models & experiment artifacts -----
+models/**/*.pkl
+models/**/*.pickle
+models/**/*.joblib
+models/**/*.h5
+models/**/*.hdf5
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
+models/**/*.pb
+models/**/*.sav
+models/**/*.model
+models/**/*.bin
+models/**/*.weights
+!models/**/.gitkeep
+!models/**/README.md
+
+experiments/**/outputs/
+experiments/**/runs/
+experiments/**/checkpoints/
+experiments/**/logs/
+experiments/**/*.pkl
+experiments/**/*.joblib
+experiments/**/*.pt
+experiments/**/*.pth
+!experiments/**/.gitkeep
+!experiments/**/README.md
+
+# MLflow / W&B / TensorBoard
+mlruns/
+mlartifacts/
+wandb/
+runs/
+lightning_logs/
+tb_logs/
+tensorboard/
+
+# ----- Reports & figures (generated) -----
+reports/**/*.png
+reports/**/*.jpg
+reports/**/*.jpeg
+reports/**/*.svg
+reports/**/*.pdf
+!reports/**/.gitkeep
+!reports/**/README.md
+
+# Keep authored docs; ignore local build junk
+docs/**/__pycache__/
+docs/**/.ipynb_checkpoints/
+
+# ----- Secrets & local config -----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+
+# ----- OS / editor -----
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# ----- Node / frontend (when present) -----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+dist/
+.next/
+out/
+.turbo/
+*.local
+
+# ----- Backend / logs / temp -----
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# ----- Misc -----
+*.sqlite
+*.db
+.Python
+celerybeat-schedule
