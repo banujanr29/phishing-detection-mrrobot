@@ -1,0 +1,51 @@
+{
+  "catalog_version": "2.0.0",
+  "feature_matrix_version": "v1",
+  "mode": "DEVELOPMENT",
+  "rows_validated": 1000,
+  "schema_report": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "feature_matrix_schema_missing": [],
+      "feature_matrix_schema_unexpected": [],
+      "feature_matrix_schema_order_ok": true,
+      "row_count": 1000,
+      "column_count": 21,
+      "expected_column_count": 21
+    }
+  },
+  "values_report": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "failed_row_count": 0,
+      "null_counts": {
+        "url": 0,
+        "label": 0,
+        "source": 0,
+        "url_length": 0,
+        "num_dots": 0,
+        "num_digits": 0,
+        "num_hyphens": 0,
+        "num_underscores": 0,
+        "has_at_symbol": 0,
+        "has_ip_address": 0,
+        "domain_length": 0,
+        "kw_login": 0,
+        "kw_verify": 0,
+        "kw_secure": 0,
+        "kw_account": 0,
+        "kw_update": 0,
+        "kw_bank": 0,
+        "kw_password": 0,
+        "keyword_hit_count": 0,
+        "digit_ratio": 0,
+        "alpha_ratio": 0
+      }
+    }
+  },
+  "validation_seconds": 0.03158609999991313
+}

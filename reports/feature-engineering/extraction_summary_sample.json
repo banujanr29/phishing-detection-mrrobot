@@ -1,0 +1,73 @@
+{
+  "notebook": "04_feature_engineering.ipynb",
+  "notebook_version": "1.0.0",
+  "mode": "DEVELOPMENT",
+  "development_mode": true,
+  "sample_size": 1000,
+  "catalog_version": "2.0.0",
+  "feature_matrix_version": "v1",
+  "master_csv": "datasets\\processed\\urls\\url_dataset_processed.csv",
+  "input_rows_full_master": 1064586,
+  "processed_rows": 1000,
+  "output_columns": 21,
+  "identity_columns": [
+    "url",
+    "label",
+    "source"
+  ],
+  "approved_model_features": [
+    "url_length",
+    "num_dots",
+    "num_digits",
+    "num_hyphens",
+    "num_underscores",
+    "has_at_symbol",
+    "has_ip_address",
+    "domain_length",
+    "kw_login",
+    "kw_verify",
+    "kw_secure",
+    "kw_account",
+    "kw_update",
+    "kw_bank",
+    "kw_password",
+    "keyword_hit_count",
+    "digit_ratio",
+    "alpha_ratio"
+  ],
+  "expected_columns": [
+    "url",
+    "label",
+    "source",
+    "url_length",
+    "num_dots",
+    "num_digits",
+    "num_hyphens",
+    "num_underscores",
+    "has_at_symbol",
+    "has_ip_address",
+    "domain_length",
+    "kw_login",
+    "kw_verify",
+    "kw_secure",
+    "kw_account",
+    "kw_update",
+    "kw_bank",
+    "kw_password",
+    "keyword_hit_count",
+    "digit_ratio",
+    "alpha_ratio"
+  ],
+  "validation_passed": true,
+  "timings_seconds": {
+    "load": 1.6399624000005133,
+    "extraction": 0.03894419999960519,
+    "validation": 0.03158609999991313,
+    "total_since_load": 3.0934751000004326
+  },
+  "outputs": {
+    "feature_matrix_csv": "datasets\\processed\\urls\\url_features_sample.csv",
+    "validation_report": "reports\\feature-engineering\\validation_report_sample.json",
+    "feature_statistics": "reports\\feature-engineering\\feature_statistics_sample.json"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "shape": {
+    "rows": 1000,
+    "columns": 21
+  },
+  "dtypes": {
+    "url": "str",
+    "label": "int64",
+    "source": "str",
+    "url_length": "int64",
+    "num_dots": "int64",
+    "num_digits": "int64",
+    "num_hyphens": "int64",
+    "num_underscores": "int64",
+    "has_at_symbol": "bool",
+    "has_ip_address": "bool",
+    "domain_length": "int64",
+    "kw_login": "bool",
+    "kw_verify": "bool",
+    "kw_secure": "bool",
+    "kw_account": "bool",
+    "kw_update": "bool",
+    "kw_bank": "bool",
+    "kw_password": "bool",
+    "keyword_hit_count": "int64",
+    "digit_ratio": "float64",
+    "alpha_ratio": "float64"
+  },
+  "missing_values": {
+    "url": 0,
+    "label": 0,
+    "source": 0,
+    "url_length": 0,
+    "num_dots": 0,
+    "num_digits": 0,
+    "num_hyphens": 0,
+    "num_underscores": 0,
+    "has_at_symbol": 0,
+    "has_ip_address": 0,
+    "domain_length": 0,
+    "kw_login": 0,
+    "kw_verify": 0,
+    "kw_secure": 0,
+    "kw_account": 0,
+    "kw_update": 0,
+    "kw_bank": 0,
+    "kw_password": 0,
+    "keyword_hit_count": 0,
+    "digit_ratio": 0,
+    "alpha_ratio": 0
+  },
+  "label_distribution": {
+    "1": 1000
+  },
+  "descriptive_statistics": [
+    {
+      "feature": "url_length",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 126,
+      "min": 17,
+      "max": 852,
+      "mean": 63.773,
+      "std": 91.09762604480974
+    },
+    {
+      "feature": "num_dots",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 12,
+      "min": 1,
+      "max": 16,
+      "mean": 2.603,
+      "std": 2.053141738896757
+    },
+    {
+      "feature": "num_digits",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 80,
+      "min": 0,
+      "max": 147,
+      "mean": 12.645,
+      "std": 16.92941153732167
+    },
+    {
+      "feature": "num_hyphens",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 8,
+      "min": 0,
+      "max": 8,
+      "mean": 1.04,
+      "std": 1.2126005112979295
+    },
+    {
+      "feature": "num_underscores",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 7,
+      "min": 0,
+      "max": 6,
+      "mean": 0.159,
+      "std": 0.6691180762765268
+    },
+    {
+      "feature": "has_at_symbol",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.004,
+      "std": 0.063118935352238
+    },
+    {
+      "feature": "has_ip_address",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.096,
+      "std": 0.2945912422323515
+    },
+    {
+      "feature": "domain_length",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 48,
+      "min": 10,
+      "max": 67,
+      "mean": 27.629,
+      "std": 8.666796351593822
+    },
+    {
+      "feature": "kw_login",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.079,
+      "std": 0.26973876250921003
+    },
+    {
+      "feature": "kw_verify",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.001,
+      "std": 0.03160696125855822
+    },
+    {
+      "feature": "kw_secure",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.001,
+      "std": 0.03160696125855822
+    },
+    {
+      "feature": "kw_account",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.079,
+      "std": 0.26973876250921003
+    },
+    {
+      "feature": "kw_update",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.001,
+      "std": 0.03160696125855822
+    },
+    {
+      "feature": "kw_bank",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 2,
+      "min": false,
+      "max": true,
+      "mean": 0.001,
+      "std": 0.03160696125855822
+    },
+    {
+      "feature": "kw_password",
+      "dtype": "bool",
+      "missing": 0,
+      "unique": 1,
+      "min": false,
+      "max": false,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "keyword_hit_count",
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 3,
+      "min": 0,
+      "max": 2,
+      "mean": 0.162,
+      "std": 0.5364289328513144
+    },
+    {
+      "feature": "digit_ratio",
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 330,
+      "min": 0.0,
+      "max": 0.5238095238095238,
+      "mean": 0.21301380088973434,
+      "std": 0.0926852427043887
+    },
+    {
+      "feature": "alpha_ratio",
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 335,
+      "min": 0.17391304347826086,
+      "max": 0.9865771812080537,
+      "mean": 0.6142848214079194,
+      "std": 0.09740377559676446
+    }
+  ]
+}

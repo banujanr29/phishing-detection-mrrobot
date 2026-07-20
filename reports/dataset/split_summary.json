@@ -1,0 +1,125 @@
+{
+  "created_at_utc": "2026-07-20T16:04:09.560179+00:00",
+  "notebook": "05_dataset_preparation.ipynb",
+  "notebook_version": "1.0.0",
+  "input_path": "datasets\\processed\\urls\\url_features_v1.csv",
+  "random_state": 42,
+  "split_method": "stratified_holdout_demo_then_train_test_split_80_10_10_on_remaining",
+  "demo": {
+    "size": 1000,
+    "path": "datasets\\ml\\demo_stream.csv",
+    "class_distribution": {
+      "counts": {
+        "0": 939,
+        "1": 61
+      },
+      "percentages": {
+        "0": 93.89999999999999,
+        "1": 6.1
+      },
+      "n_legitimate": 939,
+      "n_phishing": 61,
+      "total": 1000
+    },
+    "purpose": "FastAPI/React demonstration only (not used for training)"
+  },
+  "ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1,
+    "basis": "remaining rows after demo hold-out"
+  },
+  "dataset_sizes": {
+    "original": 1064586,
+    "demo_stream": 1000,
+    "remaining_after_demo": 1063586,
+    "train": 850868,
+    "validation": 106359,
+    "test": 106359
+  },
+  "class_distributions": {
+    "original": {
+      "counts": {
+        "0": 999376,
+        "1": 65210
+      },
+      "percentages": {
+        "0": 93.87461416926392,
+        "1": 6.12538583073608
+      },
+      "n_legitimate": 999376,
+      "n_phishing": 65210,
+      "total": 1064586
+    },
+    "demo_stream": {
+      "counts": {
+        "0": 939,
+        "1": 61
+      },
+      "percentages": {
+        "0": 93.89999999999999,
+        "1": 6.1
+      },
+      "n_legitimate": 939,
+      "n_phishing": 61,
+      "total": 1000
+    },
+    "train": {
+      "counts": {
+        "0": 798749,
+        "1": 52119
+      },
+      "percentages": {
+        "0": 93.8746080473117,
+        "1": 6.125391952688314
+      },
+      "n_legitimate": 798749,
+      "n_phishing": 52119,
+      "total": 850868
+    },
+    "validation": {
+      "counts": {
+        "0": 99844,
+        "1": 6515
+      },
+      "percentages": {
+        "0": 93.87451931665397,
+        "1": 6.1254806833460265
+      },
+      "n_legitimate": 99844,
+      "n_phishing": 6515,
+      "total": 106359
+    },
+    "test": {
+      "counts": {
+        "0": 99844,
+        "1": 6515
+      },
+      "percentages": {
+        "0": 93.87451931665397,
+        "1": 6.1254806833460265
+      },
+      "n_legitimate": 99844,
+      "n_phishing": 6515,
+      "total": 106359
+    }
+  },
+  "outputs": {
+    "train": "datasets\\ml\\train.csv",
+    "validation": "datasets\\ml\\validation.csv",
+    "test": "datasets\\ml\\test.csv",
+    "demo_stream": "datasets\\ml\\demo_stream.csv"
+  },
+  "mutual_exclusivity_verified": true,
+  "boolean_columns_converted_to_int": [
+    "has_at_symbol",
+    "has_ip_address",
+    "kw_login",
+    "kw_verify",
+    "kw_secure",
+    "kw_account",
+    "kw_update",
+    "kw_bank",
+    "kw_password"
+  ]
+}
