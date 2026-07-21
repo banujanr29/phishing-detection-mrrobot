@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-07-21T16:35:22.857918+00:00",
+  "label_evidence": {
+    "train_n": 850868,
+    "train_positive_rate": 0.06125391952688314,
+    "phi_raw_counts": {
+      "0": 100945,
+      "1": 134850
+    },
+    "phi_corrected_positive_rate": 0.42810492164804176,
+    "train_label_map": {
+      "0": "legitimate",
+      "1": "phishing"
+    },
+    "phi_uci_label_map": {
+      "0": "phishing",
+      "1": "legitimate"
+    }
+  },
+  "fe_evidence": {
+    "feature_names_match_bundle": true,
+    "feature_order": "url_length \u2192 num_dots \u2192 num_digits \u2192 num_hyphens \u2192 num_underscores \u2192 has_at_symbol \u2192 has_ip_address \u2192 domain_length \u2192 kw_login \u2192 kw_verify \u2192 kw_secure \u2192 kw_account \u2192 kw_update \u2192 kw_bank \u2192 kw_password \u2192 keyword_hit_count \u2192 digit_ratio \u2192 alpha_ratio",
+    "n_features": 18,
+    "train_nan_count": 0,
+    "phi_nan_count": 0,
+    "train_dtypes_all_float": true,
+    "phi_dtypes_all_float": true,
+    "champion_scaler": "none/absent",
+    "same_extractor": "src.feature_engineering.extract_features_batch (Catalog v2)"
+  },
+  "metrics_naive_phi_labels": {
+    "n": 235795,
+    "accuracy": 0.5719502109883585,
+    "precision": 0.5719266101738046,
+    "recall": 1.0,
+    "f1": 0.7276759696950075,
+    "tn": 13,
+    "fp": 100932,
+    "fn": 0,
+    "tp": 134850,
+    "pred_positive_rate": 0.9999448673635998,
+    "true_positive_rate_class_balance": 0.5718950783519583,
+    "roc_auc": 0.47711708529406377
+  },
+  "metrics_corrected_project_polarity": {
+    "n": 235795,
+    "accuracy": 0.4280497890116415,
+    "precision": 0.42807338982619536,
+    "recall": 0.9998712169993561,
+    "f1": 0.5994886064972514,
+    "tn": 0,
+    "fp": 134850,
+    "fn": 13,
+    "tp": 100932,
+    "pred_positive_rate": 0.9999448673635998,
+    "true_positive_rate_class_balance": 0.42810492164804176,
+    "roc_auc": 0.5228829147059363
+  },
+  "psi_average": 0.3478734233438941,
+  "psi_max": 5.01990146698537,
+  "ks_significant_count": 12,
+  "fp_summary_counts": {
+    "corrected_tp": 100932,
+    "corrected_tn": 0,
+    "corrected_fp": 134850,
+    "corrected_fn": 13,
+    "naive_fp": 100932
+  },
+  "verdict": "Primary: PhiUSIIL label polarity mismatch vs project convention. Secondary: genuine lexical domain shift causing near-universal phishing predictions."
+}

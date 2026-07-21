@@ -1,0 +1,62 @@
+{
+  "generated_utc": "2026-07-21T16:48:58.657682+00:00",
+  "format_train": {
+    "dataset": "train",
+    "n": 850868,
+    "pct_protocol": 6.125391952688314,
+    "pct_www": 0.2665513334618296,
+    "pct_path": 3.958193280273791,
+    "pct_query": 1.0000376086537512,
+    "pct_fragment": 0.04383758702877532,
+    "pct_port": 0.010812487953478096,
+    "pct_subdomain": 14.823333349003606,
+    "mean_hostname_length": 14.210718936427272,
+    "mean_path_length": 1.0431559301795343,
+    "mean_n_subdomains": 0.15373594964201262,
+    "mean_special_chars": 0.4533758467823446
+  },
+  "format_phi": {
+    "dataset": "phiusiil",
+    "n": 235795,
+    "pct_protocol": 100.0,
+    "pct_www": 74.90023113297568,
+    "pct_path": 11.644012807735534,
+    "pct_query": 2.578086897516911,
+    "pct_fragment": 0.3528488729616828,
+    "pct_port": 0.011026527280052588,
+    "pct_subdomain": 94.06815242053479,
+    "mean_hostname_length": 18.473177972391273,
+    "mean_path_length": 3.5954960877033018,
+    "mean_n_subdomains": 1.1646939078436778,
+    "mean_special_chars": 2.98646281727772
+  },
+  "psi_mean_raw": 0.34787342334389415,
+  "psi_mean_canonical": 0.026801348092748454,
+  "psi_reduction_pct": 92.29566092312442,
+  "metrics_raw_corrected": {
+    "accuracy": 0.4280497890116415,
+    "precision": 0.42807338982619536,
+    "recall": 0.9998712169993561,
+    "f1": 0.5994886064972514,
+    "tn": 0,
+    "fp": 134850,
+    "fn": 13,
+    "tp": 100932,
+    "pred_positive_rate": 0.9999448673635998,
+    "roc_auc": 0.5228829147059363
+  },
+  "metrics_canonical_corrected": {
+    "accuracy": 0.7086876312050722,
+    "precision": 1.0,
+    "recall": 0.31953043736688297,
+    "f1": 0.4843093093093093,
+    "tn": 134850,
+    "fp": 0,
+    "fn": 68690,
+    "tp": 32255,
+    "pred_positive_rate": 0.13679255285311392,
+    "roc_auc": 0.8401997123108024
+  },
+  "fp_sample_n": 200,
+  "fp_pool_n": 134850
+}

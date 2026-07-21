@@ -1,0 +1,142 @@
+{
+  "generated_utc": "2026-07-21T17:13:20.608306+00:00",
+  "sample_size": 100,
+  "rng_seed": 42,
+  "n_tranco_train": 798749,
+  "connect_timeout_s": 5.0,
+  "read_timeout_s": 8.0,
+  "max_redirects": 10,
+  "total_runtime_s": 293.903012499999,
+  "mean_runtime_ms": 2938.88986,
+  "median_runtime_ms": 1530.763,
+  "min_runtime_ms": 62.929,
+  "max_runtime_ms": 22148.328,
+  "success_count": 68,
+  "success_rate": 0.68,
+  "timeout_rate": 0.07,
+  "dns_failure_rate": 0.11,
+  "ssl_error_rate": 0.0,
+  "http_fallback_rate": 0.25,
+  "success_https_rate": 0.9411764705882353,
+  "success_www_rate": 0.29411764705882354,
+  "failure_reason_counts": {
+    "dns_failure": 11,
+    "http_status_403": 8,
+    "timeout": 7,
+    "http_status_404": 2,
+    "http_status_401": 1,
+    "http_status_500": 1,
+    "http_status_429": 1,
+    "http_status_503": 1
+  },
+  "mean_redirects_on_success": 0.5294117647058824,
+  "estimates": {
+    "sequential": {
+      "1000": {
+        "n_domains": 1000,
+        "workers": 1,
+        "estimated_seconds": 2938.88986,
+        "estimated_human": "49.0 min",
+        "overhead_factor": 1.0
+      },
+      "10000": {
+        "n_domains": 10000,
+        "workers": 1,
+        "estimated_seconds": 29388.8986,
+        "estimated_human": "8.16 h",
+        "overhead_factor": 1.0
+      },
+      "798749": {
+        "n_domains": 798749,
+        "workers": 1,
+        "estimated_seconds": 2347435.33678514,
+        "estimated_human": "27.17 days",
+        "overhead_factor": 1.0
+      }
+    },
+    "parallel": {
+      "10": {
+        "1000": {
+          "n_domains": 1000,
+          "workers": 10,
+          "estimated_seconds": 337.9723339,
+          "estimated_human": "5.6 min",
+          "overhead_factor": 1.15
+        },
+        "10000": {
+          "n_domains": 10000,
+          "workers": 10,
+          "estimated_seconds": 3379.723339,
+          "estimated_human": "56.3 min",
+          "overhead_factor": 1.15
+        },
+        "798749": {
+          "n_domains": 798749,
+          "workers": 10,
+          "estimated_seconds": 269955.0637302911,
+          "estimated_human": "3.12 days",
+          "overhead_factor": 1.15
+        }
+      },
+      "25": {
+        "1000": {
+          "n_domains": 1000,
+          "workers": 25,
+          "estimated_seconds": 135.18893355999998,
+          "estimated_human": "2.3 min",
+          "overhead_factor": 1.15
+        },
+        "10000": {
+          "n_domains": 10000,
+          "workers": 25,
+          "estimated_seconds": 1351.8893355999999,
+          "estimated_human": "22.5 min",
+          "overhead_factor": 1.15
+        },
+        "798749": {
+          "n_domains": 798749,
+          "workers": 25,
+          "estimated_seconds": 107982.02549211643,
+          "estimated_human": "1.25 days",
+          "overhead_factor": 1.15
+        }
+      },
+      "50": {
+        "1000": {
+          "n_domains": 1000,
+          "workers": 50,
+          "estimated_seconds": 67.59446677999999,
+          "estimated_human": "1.1 min",
+          "overhead_factor": 1.15
+        },
+        "10000": {
+          "n_domains": 10000,
+          "workers": 50,
+          "estimated_seconds": 675.9446677999999,
+          "estimated_human": "11.3 min",
+          "overhead_factor": 1.15
+        },
+        "798749": {
+          "n_domains": 798749,
+          "workers": 50,
+          "estimated_seconds": 53991.012746058215,
+          "estimated_human": "15.00 h",
+          "overhead_factor": 1.15
+        }
+      }
+    },
+    "throughput_per_hour": {
+      "sequential": 1224.9523362539348,
+      "workers_10": 10651.759445686392,
+      "workers_25": 26629.398614215977,
+      "workers_50": 53258.797228431955
+    },
+    "answers": {
+      "enrich_entire_practical": false,
+      "parallel_makes_feasible": true,
+      "reasonable_preprocess": false,
+      "full_sequential_hours": 652.0653713292055,
+      "full_50_workers_hours": 14.997503540571726
+    }
+  }
+}
