@@ -1,0 +1,211 @@
+{
+  "experiment": {
+    "created_at_utc": "2026-07-21T08:10:17.581647+00:00",
+    "notebook": "07_hyperparameter_tuning",
+    "champion": "LightGBM",
+    "random_state": 42,
+    "ml_package_version": "1.0.0",
+    "framework_versions": {
+      "ml_package_version": "1.0.0",
+      "scikit_learn": "1.9.0",
+      "pandas": "3.0.3",
+      "numpy": "2.5.1",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.7.0"
+    },
+    "evaluate_splits": [
+      "validation"
+    ],
+    "test_used": false
+  },
+  "results": [
+    {
+      "model_name": "XGBoost",
+      "best_params": {
+        "subsample": 0.7,
+        "reg_lambda": 1.5,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.7
+      },
+      "best_cv_f1": 0.9999040640391534,
+      "search_time_seconds": 198.47487399999955,
+      "n_iter": 25,
+      "cv_folds": 3,
+      "scoring": "f1",
+      "param_distributions": {
+        "n_estimators": [
+          100,
+          200,
+          300
+        ],
+        "max_depth": [
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "learning_rate": [
+          0.01,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "subsample": [
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "colsample_bytree": [
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "min_child_weight": [
+          1,
+          3,
+          5
+        ],
+        "reg_lambda": [
+          0.5,
+          1.0,
+          1.5
+        ]
+      },
+      "validation": {
+        "accuracy": 0.9999905978807623,
+        "precision": 1.0,
+        "recall": 0.999846508058327,
+        "f1": 0.9999232481387673,
+        "roc_auc": 0.9999999969253648,
+        "pr_auc": 0.9999999528949082
+      },
+      "training_time": 8.606571700000131,
+      "uses_scaling": false,
+      "n_train_samples": 850868,
+      "development_mode": false,
+      "random_state": 42
+    },
+    {
+      "model_name": "LightGBM",
+      "best_params": {
+        "subsample_freq": 1,
+        "subsample": 0.9,
+        "reg_lambda": 0.0,
+        "num_leaves": 15,
+        "n_estimators": 100,
+        "min_child_samples": 20,
+        "learning_rate": 0.2,
+        "colsample_bytree": 0.7
+      },
+      "best_cv_f1": 0.9999328457109584,
+      "search_time_seconds": 200.48259589999998,
+      "n_iter": 25,
+      "cv_folds": 3,
+      "scoring": "f1",
+      "param_distributions": {
+        "n_estimators": [
+          100,
+          200,
+          300
+        ],
+        "num_leaves": [
+          15,
+          31,
+          63
+        ],
+        "learning_rate": [
+          0.01,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "subsample": [
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "colsample_bytree": [
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "min_child_samples": [
+          10,
+          20,
+          50
+        ],
+        "reg_lambda": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "subsample_freq": [
+          1
+        ]
+      },
+      "validation": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "training_time": 2.291037700000743,
+      "uses_scaling": false,
+      "n_train_samples": 850868,
+      "development_mode": false,
+      "random_state": 42
+    },
+    {
+      "model_name": "Logistic Regression",
+      "best_params": {
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "C": 100.0
+      },
+      "best_cv_f1": 0.999568369319498,
+      "search_time_seconds": 27.651889099999607,
+      "n_iter": 25,
+      "cv_folds": 3,
+      "scoring": "f1",
+      "param_distributions": {
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "solver": [
+          "lbfgs"
+        ],
+        "max_iter": [
+          1000,
+          2000
+        ]
+      },
+      "validation": {
+        "accuracy": 0.9999623915230493,
+        "precision": 0.9996930161166538,
+        "recall": 0.9996930161166538,
+        "f1": 0.9996930161166538,
+        "roc_auc": 0.9999886530585564,
+        "pr_auc": 0.9996296944658638
+      },
+      "training_time": 1.5488680000007662,
+      "uses_scaling": true,
+      "n_train_samples": 850868,
+      "development_mode": false,
+      "random_state": 42
+    }
+  ]
+}

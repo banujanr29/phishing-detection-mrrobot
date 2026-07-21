@@ -1,0 +1,66 @@
+{
+  "model_name": "LightGBM",
+  "uses_scaling": false,
+  "feature_columns": [
+    "url_length",
+    "num_dots",
+    "num_digits",
+    "num_hyphens",
+    "num_underscores",
+    "has_at_symbol",
+    "has_ip_address",
+    "domain_length",
+    "kw_login",
+    "kw_verify",
+    "kw_secure",
+    "kw_account",
+    "kw_update",
+    "kw_bank",
+    "kw_password",
+    "keyword_hit_count",
+    "digit_ratio",
+    "alpha_ratio"
+  ],
+  "metadata": {
+    "created_at_utc": "2026-07-21T08:10:17.596895+00:00",
+    "random_state": 42,
+    "development_mode": false,
+    "training_sample_size": 850868,
+    "evaluate_splits": [
+      "validation"
+    ],
+    "uses_scaling": false,
+    "training_time": 2.291037700000743,
+    "framework_versions": {
+      "ml_package_version": "1.0.0",
+      "scikit_learn": "1.9.0",
+      "pandas": "3.0.3",
+      "numpy": "2.5.1",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.7.0"
+    },
+    "ml_package_version": "1.0.0",
+    "notebook": "07_hyperparameter_tuning.ipynb",
+    "notebook_version": "1.0.0",
+    "role": "notebook07_champion",
+    "best_params": {
+      "subsample_freq": 1,
+      "subsample": 0.9,
+      "reg_lambda": 0.0,
+      "num_leaves": 15,
+      "n_estimators": 100,
+      "min_child_samples": 20,
+      "learning_rate": 0.2,
+      "colsample_bytree": 0.7
+    },
+    "best_cv_f1": 0.9999328457109584,
+    "search_time_seconds": 200.48259589999998,
+    "selection_protocol": [
+      "validation_f1",
+      "validation_pr_auc",
+      "training_time",
+      "deployment_preference"
+    ],
+    "test_used": false
+  }
+}
