@@ -29,16 +29,16 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from src.feature_engineering import extract_features_batch
+from src.feature_engineering import extract_features_batch, normalize_url
 from src.ml.adaptive.ks_test import KSTestCalculator
 from src.ml.adaptive.psi import PSICalculator
-from src.ml.constants import MODEL_FEATURE_COLUMNS, TUNED_MODEL_DIR
+from src.ml.constants import CHAMPION_BUNDLE_PATH, MODEL_FEATURE_COLUMNS, TUNED_MODEL_DIR
 from src.ml.evaluation import load_and_validate_champion
 
 ROOT = Path(__file__).resolve().parents[1]
 TRAIN_PATH = ROOT / "datasets" / "ml" / "train.csv"
 PHI_PATH = ROOT / "datasets" / "raw" / "urls" / "PhiUSIIL_Phishing_URL_Dataset.csv"
-BUNDLE_PATH = TUNED_MODEL_DIR / "LightGBM" / "model_bundle.joblib"
+BUNDLE_PATH = CHAMPION_BUNDLE_PATH
 OUT_DIR = ROOT / "reports" / "domain_shift_validation"
 CHUNK_SIZE = 5_000
 FP_SAMPLE_SIZE = 200
@@ -78,53 +78,11 @@ def _ensure_dirs() -> None:
 
 
 def canonicalize_url(url: str) -> str:
-    """Apply the experiment's shared normalization contract.
-
-    Steps (identical for train and PhiUSIIL):
-    - lowercase
-    - remove protocol (scheme)
-    - remove leading ``www.`` from hostname
-    - preserve hostname, path, query, fragment
-    - drop explicit ports (not part of the preserve contract; also avoids
-      ``host:port`` being mis-parsed as a URI scheme by Catalog helpers)
-    - drop empty path ``/`` when there is no query/fragment
-    """
-    text = str(url).strip().lower()
+    """Delegate to shared FE v2 ``normalize_url`` (single source of truth)."""
+    text = str(url).strip()
     if not text:
         return text
-    parse_ready = text if "://" in text else f"http://{text}"
-    try:
-        parsed = urlparse(parse_ready)
-    except Exception:
-        # Fall back to light stripping if parser fails.
-        text = re.sub(r"^https?://", "", text)
-        if text.startswith("www."):
-            text = text[4:]
-        return text
-
-    host = parsed.hostname or ""
-    if host.startswith("www."):
-        host = host[4:]
-    if not host:
-        # Last-resort cleanup for unparseable identifiers.
-        text = re.sub(r"^https?://", "", text)
-        if text.startswith("www."):
-            text = text[4:]
-        return text.split("/")[0] or "invalid.invalid"
-
-    path = parsed.path or ""
-    query = parsed.query or ""
-    fragment = parsed.fragment or ""
-
-    if path == "/" and not query and not fragment:
-        path = ""
-
-    out = host + path
-    if query:
-        out += f"?{query}"
-    if fragment:
-        out += f"#{fragment}"
-    return out
+    return normalize_url(text)
 
 
 def _parse_components(url: str) -> dict[str, Any]:
@@ -197,23 +155,33 @@ def format_stats(urls: pd.Series, name: str) -> dict[str, Any]:
     }
 
 
-def extract_features(urls: list[str], label: str) -> pd.DataFrame:
+def extract_features(
+    urls: list[str],
+    label: str,
+    *,
+    canonicalize: bool = True,
+) -> pd.DataFrame:
     parts: list[pd.DataFrame] = []
     total = len(urls)
     started = time.perf_counter()
     for start in range(0, total, CHUNK_SIZE):
         end = min(start + CHUNK_SIZE, total)
-        chunk = extract_features_batch(urls[start:end], validate=False).astype(float)
+        chunk = extract_features_batch(
+            urls[start:end],
+            validate=False,
+            canonicalize=canonicalize,
+        ).astype(float)
         parts.append(chunk)
         elapsed = time.perf_counter() - started
         rate = end / elapsed if elapsed > 0 else 0.0
         logger.info(
-            "%s FE %d/%d (%.1f%%) | %.0f urls/s",
+            "%s FE %d/%d (%.1f%%) | %.0f urls/s | canonicalize=%s",
             label,
             end,
             total,
             100.0 * end / total,
             rate,
+            canonicalize,
         )
     return pd.concat(parts, ignore_index=True).loc[:, FEATURES]
 
@@ -676,13 +644,17 @@ def main() -> None:
         train_canon_urls = [u if u else "invalid.invalid" for u in train_canon_urls]
         phi_canon_urls = [u if u else "invalid.invalid" for u in phi_canon_urls]
 
-    logger.info("Extracting features: train raw (from CSV) + phi raw")
+    logger.info("Extracting features: train raw (from CSV) + phi raw (canonicalize=False)")
     train_raw_x = train.loc[:, FEATURES].astype(float)
-    phi_raw_x = extract_features(phi["url"].tolist(), "phi_raw")
+    # Ablation arm: extract without FE v2 normalize so format mismatch remains visible.
+    phi_raw_x = extract_features(phi["url"].tolist(), "phi_raw", canonicalize=False)
 
     logger.info("Extracting features: train canonical + phi canonical")
-    train_canon_x = extract_features(train_canon_urls, "train_canon")
-    phi_canon_x = extract_features(phi_canon_urls, "phi_canon")
+    # URLs are already canonicalized; skip a second normalize pass.
+    train_canon_x = extract_features(
+        train_canon_urls, "train_canon", canonicalize=False
+    )
+    phi_canon_x = extract_features(phi_canon_urls, "phi_canon", canonicalize=False)
 
     logger.info("PSI/KS before vs after")
     before_df = psi_ks_table(train_raw_x, phi_raw_x, tag="raw")
@@ -736,7 +708,7 @@ def main() -> None:
     bundle, _ = load_and_validate_champion(
         BUNDLE_PATH,
         expected_features=MODEL_FEATURE_COLUMNS,
-        expected_model_name="LightGBM",
+        expected_model_name=None,
     )
     prob_raw = np.asarray(bundle.predict_proba(phi_raw_x)[:, 1], dtype=float)
     pred_raw = (prob_raw >= 0.5).astype(int)

@@ -1,2 +1,2 @@
 n_samples,threshold,accuracy,precision,recall,f1,roc_auc,pr_auc,true_negative,false_positive,false_negative,true_positive,model,split
-106359,0.5,1.0,1.0,1.0,1.0,1.0,1.0,99844,0,0,6515,LightGBM,test
+106359,0.5,0.9911620079165844,0.9770665753893548,0.8762854950115119,0.923935911959864,0.9911621953732089,0.9614001798161825,99710,134,806,5709,XGBoost,test

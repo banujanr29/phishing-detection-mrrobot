@@ -1,0 +1,9 @@
+{
+  "model_name": "XGBoost",
+  "bundle_path": "models\\tuned\\XGBoost\\model_bundle.joblib",
+  "feature_engineering_contract": "fe_v2_canonical",
+  "feature_matrix_version": "v2",
+  "catalog_version": "2.0.0",
+  "ml_package_version": "1.1.0",
+  "created_at_utc": "2026-07-21T18:31:23.608947+00:00"
+}

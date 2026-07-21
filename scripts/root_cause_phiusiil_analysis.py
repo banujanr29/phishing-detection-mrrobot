@@ -30,13 +30,13 @@ from sklearn.metrics import (
 from src.feature_engineering import APPROVED_MODEL_FEATURES, extract_features_batch
 from src.ml.adaptive.ks_test import KSTestCalculator
 from src.ml.adaptive.psi import PSICalculator
-from src.ml.constants import MODEL_FEATURE_COLUMNS, TUNED_MODEL_DIR
+from src.ml.constants import CHAMPION_BUNDLE_PATH, MODEL_FEATURE_COLUMNS
 from src.ml.evaluation import load_and_validate_champion
 
 ROOT = Path(__file__).resolve().parents[1]
 TRAIN_PATH = ROOT / "datasets" / "ml" / "train.csv"
 PHI_PATH = ROOT / "datasets" / "raw" / "urls" / "PhiUSIIL_Phishing_URL_Dataset.csv"
-BUNDLE_PATH = TUNED_MODEL_DIR / "LightGBM" / "model_bundle.joblib"
+BUNDLE_PATH = CHAMPION_BUNDLE_PATH
 OUT_DIR = ROOT / "reports" / "root_cause_analysis"
 FIG_DIR = OUT_DIR / "figures"
 CHUNK_SIZE = 5_000
@@ -547,7 +547,7 @@ def main() -> None:
     bundle, _validation = load_and_validate_champion(
         BUNDLE_PATH,
         expected_features=MODEL_FEATURE_COLUMNS,
-        expected_model_name="LightGBM",
+        expected_model_name=None,
     )
     assert list(bundle.feature_columns) == features
     has_scaler = bundle.uses_scaling

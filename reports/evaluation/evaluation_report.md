@@ -1,26 +1,26 @@
 # Notebook 08 Evaluation Report
 
-## Final test results (LightGBM champion)
+## Final test results (XGBoost champion, FE v2)
 
 | Metric | Value |
 |--------|------:|
-| Accuracy | 1.000000 |
-| Precision | 1.000000 |
-| Recall | 1.000000 |
-| F1 | 1.000000 |
-| ROC-AUC | 1.000000 |
-| PR-AUC | 1.000000 |
-| FP | 0 |
-| FN | 0 |
+| Accuracy | 0.991162 |
+| Precision | 0.977067 |
+| Recall | 0.876285 |
+| F1 | 0.923936 |
+| ROC-AUC | 0.991162 |
+| PR-AUC | 0.961400 |
+| FP | 134 |
+| FN | 806 |
 
 ## Explainability
 
-Top SHAP features: url_length, alpha_ratio, domain_length, digit_ratio, num_hyphens
+Top SHAP features: url_length, domain_length, alpha_ratio, num_dots, digit_ratio
 
 ## Error analysis
 
-False positives: 0  
-False negatives: 0
+False positives: 134  
+False negatives: 806
 
 ## Limitations
 

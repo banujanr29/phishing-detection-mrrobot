@@ -15,8 +15,11 @@ logger = logging.getLogger(__name__)
 # TODO: Never rename released feature column names after url_features_v1.csv
 
 CATALOG_VERSION: Final[str] = "2.0.0"
-FEATURE_MATRIX_VERSION: Final[str] = "v1"
-FEATURE_MATRIX_FILENAME: Final[str] = "url_features_v1.csv"
+FEATURE_MATRIX_VERSION: Final[str] = "v2"
+FEATURE_MATRIX_FILENAME: Final[str] = "url_features_v2.csv"
+# Historical FE v1 matrix retained on disk for ablation (do not overwrite).
+FEATURE_MATRIX_V1_FILENAME: Final[str] = "url_features_v1.csv"
+FEATURE_ENGINEERING_CONTRACT: Final[str] = "fe_v2_canonical"
 
 IDENTITY_COLUMNS: Final[tuple[str, ...]] = (
     "url",

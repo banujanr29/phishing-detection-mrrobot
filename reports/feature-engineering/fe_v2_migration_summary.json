@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-07-21T18:31:33.570754+00:00",
+  "feature_engineering_contract": "fe_v2_canonical",
+  "feature_matrix_version": "v2",
+  "catalog_version": "2.0.0",
+  "ml_package_version": "1.1.0",
+  "feature_matrix_path": "datasets\\processed\\urls\\url_features_v2.csv",
+  "champion_model": "XGBoost",
+  "champion_bundle": "models\\tuned\\XGBoost\\model_bundle.joblib",
+  "test_evaluation": {
+    "accuracy": 0.9911620079165844,
+    "precision": 0.9770665753893548,
+    "recall": 0.8762854950115119,
+    "f1": 0.923935911959864,
+    "roc_auc": 0.9911621953732089,
+    "pr_auc": 0.9614001798161825,
+    "confusion_matrix": [
+      [
+        99710,
+        134
+      ],
+      [
+        806,
+        5709
+      ]
+    ],
+    "classification_report": {
+      "legitimate": {
+        "precision": 0.9919813760993275,
+        "recall": 0.9986579063338809,
+        "f1-score": 0.9953084447993612,
+        "support": 99844.0
+      },
+      "phishing": {
+        "precision": 0.9770665753893548,
+        "recall": 0.8762854950115119,
+        "f1-score": 0.923935911959864,
+        "support": 6515.0
+      },
+      "accuracy": 0.9911620079165844,
+      "macro avg": {
+        "precision": 0.9845239757443411,
+        "recall": 0.9374717006726964,
+        "f1-score": 0.9596221783796126,
+        "support": 106359.0
+      },
+      "weighted avg": {
+        "precision": 0.9910677728628786,
+        "recall": 0.9911620079165844,
+        "f1-score": 0.9909365340870631,
+        "support": 106359.0
+      }
+    },
+    "n_samples": 106359,
+    "positive_label": 1,
+    "threshold": 0.5,
+    "true_negative": 99710,
+    "false_positive": 134,
+    "false_negative": 806,
+    "true_positive": 5709,
+    "extra": {}
+  },
+  "bundle_summary": {
+    "model_name": "XGBoost",
+    "n_features": 18,
+    "feature_columns": [
+      "url_length",
+      "num_dots",
+      "num_digits",
+      "num_hyphens",
+      "num_underscores",
+      "has_at_symbol",
+      "has_ip_address",
+      "domain_length",
+      "kw_login",
+      "kw_verify",
+      "kw_secure",
+      "kw_account",
+      "kw_update",
+      "kw_bank",
+      "kw_password",
+      "keyword_hit_count",
+      "digit_ratio",
+      "alpha_ratio"
+    ],
+    "uses_scaling": false,
+    "has_predict_proba": true,
+    "metadata_keys": [
+      "best_cv_f1",
+      "best_params",
+      "catalog_version",
+      "created_at_utc",
+      "development_mode",
+      "evaluate_splits",
+      "feature_engineering_contract",
+      "feature_matrix_version",
+      "framework_versions",
+      "migration",
+      "ml_package_version",
+      "notebook",
+      "notebook_version",
+      "random_state",
+      "role",
+      "search_time_seconds",
+      "selection_protocol",
+      "test_used",
+      "training_sample_size",
+      "training_time",
+      "uses_scaling"
+    ],
+    "ok": true
+  },
+  "historical_fe_v1_champion": "models\\archive\\fe_v1\\tuned\\LightGBM",
+  "notes": [
+    "Master dataset unchanged.",
+    "FE v1 matrix and archived splits/models retained for ablation.",
+    "Adaptive logic unchanged; callers must supply FE v2 feature vectors.",
+    "FE v2 selection protocol chose XGBoost over LightGBM on validation F1."
+  ]
+}

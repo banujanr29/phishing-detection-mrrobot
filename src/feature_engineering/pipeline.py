@@ -25,7 +25,7 @@ from .domain import extract_domain_features
 from .keyword import extract_keyword_features
 from .lexical import extract_lexical_features
 from .statistical import extract_statistical_features
-from .utils import validate_url
+from .utils import normalize_url, validate_url
 from .validator import validate_feature_vector
 
 logger = logging.getLogger(__name__)
@@ -66,6 +66,7 @@ def extract_features_single(
     url: str,
     *,
     validate: bool = False,
+    canonicalize: bool = True,
 ) -> dict[str, Any]:
     """Build one Approved feature vector for a single URL identifier.
 
@@ -79,11 +80,17 @@ def extract_features_single(
     Fail-fast: extractor exceptions propagate unchanged. No partial vector is
     returned, and no sentinel or default feature values are substituted.
 
+    Feature Engineering v2 applies ``normalize_url`` once before extractors so
+    bare domains and full URLs share a deterministic lexical representation
+    without mutating the master dataset. Pass ``canonicalize=False`` only for
+    historical FE v1 ablation experiments.
+
     Args:
         url: Stored master ``url`` string (full URL or bare domain).
             Expected to be preprocessing-valid.
         validate: When True, run ``validate_feature_vector`` on the result and
             raise ``ValueError`` if the quality gate fails.
+        canonicalize: When True (default, FE v2), apply ``normalize_url``.
 
     Returns:
         Mapping of Approved model feature names to values (no identity cols),
@@ -97,14 +104,18 @@ def extract_features_single(
             Statistical extractors is propagated unchanged.
     """
     validated = _validate_url_input(url)
-    logger.debug("Extracting Approved feature vector for a single URL.")
+    working = normalize_url(validated) if canonicalize else validated
+    logger.debug(
+        "Extracting Approved feature vector (canonicalize=%s).",
+        canonicalize,
+    )
 
     # Fail-fast: do not catch, recover, or sentinel-fill extractor failures.
-    lexical_features = extract_lexical_features(validated)
-    domain_features = extract_domain_features(validated)
-    keyword_features = extract_keyword_features(validated)
+    lexical_features = extract_lexical_features(working)
+    domain_features = extract_domain_features(working)
+    keyword_features = extract_keyword_features(working)
     statistical_features = extract_statistical_features(
-        validated,
+        working,
         lexical_features=lexical_features,
     )
 
@@ -130,6 +141,7 @@ def extract_features_batch(
     urls: list[str],
     *,
     validate: bool = False,
+    canonicalize: bool = True,
 ) -> pd.DataFrame:
     """Build Approved model features for a batch of URL identifiers.
 
@@ -145,6 +157,7 @@ def extract_features_batch(
             Each entry is expected to be preprocessing-valid.
         validate: When True, validate each completed feature vector and raise
             ``ValueError`` on the first failure.
+        canonicalize: Forwarded to ``extract_features_single`` (FE v2 default).
 
     Returns:
         DataFrame of Approved model feature columns aligned to ``urls``, with
@@ -164,7 +177,8 @@ def extract_features_batch(
     logger.debug("Extracting Approved feature vectors for batch size=%d.", len(urls))
 
     vectors = [
-        extract_features_single(url, validate=validate) for url in urls
+        extract_features_single(url, validate=validate, canonicalize=canonicalize)
+        for url in urls
     ]
     return pd.DataFrame(vectors, columns=list(APPROVED_MODEL_FEATURES))
 
@@ -229,7 +243,7 @@ def run_feature_engineering_pipeline(
     Dataset loading, report writing, and CSV export are intentionally not
     implemented in this orchestration module. Notebook 04 (or a dedicated I/O
     layer) should load the master dataset, call ``build_feature_matrix``, run
-    validator quality gates, and export ``url_features_v1.csv``.
+    validator quality gates, and export ``url_features_v2.csv``.
 
     Args:
         master_path: Path to ``url_dataset_processed.csv``.

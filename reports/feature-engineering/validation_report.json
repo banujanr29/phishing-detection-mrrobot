@@ -1,6 +1,6 @@
 {
   "catalog_version": "2.0.0",
-  "feature_matrix_version": "v1",
+  "feature_matrix_version": "v2",
   "mode": "PRODUCTION",
   "rows_validated": 1064586,
   "schema_report": {
@@ -47,5 +47,5 @@
       }
     }
   },
-  "validation_seconds": 27.265692599999966
+  "validation_seconds": 27.491019200002484
 }

@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-07-20T16:04:09.560179+00:00",
-  "input_path": "datasets\\processed\\urls\\url_features_v1.csv",
+  "created_at_utc": "2026-07-21T18:47:19.674235+00:00",
+  "input_path": "datasets\\processed\\urls\\url_features_v2.csv",
   "total_rows": 1064586,
   "total_columns": 21,
   "identity_columns": [
@@ -53,32 +53,32 @@
   },
   "boolean_feature_distributions": {
     "has_at_symbol": {
-      "0": 1064104,
-      "1": 482
+      "0": 1064110,
+      "1": 476
     },
     "has_ip_address": {
       "0": 1064486,
       "1": 100
     },
     "kw_login": {
-      "0": 1063031,
-      "1": 1555
+      "0": 1063033,
+      "1": 1553
     },
     "kw_verify": {
       "0": 1064316,
       "1": 270
     },
     "kw_secure": {
-      "0": 1063414,
-      "1": 1172
+      "0": 1063416,
+      "1": 1170
     },
     "kw_account": {
       "0": 1064000,
       "1": 586
     },
     "kw_update": {
-      "0": 1063504,
-      "1": 1082
+      "0": 1063505,
+      "1": 1081
     },
     "kw_bank": {
       "0": 1061541,

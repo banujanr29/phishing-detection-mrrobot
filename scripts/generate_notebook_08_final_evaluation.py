@@ -25,7 +25,7 @@ cells = [
 
 This notebook constitutes **Notebook 08 – Final Evaluation & Explainability** for the *Adaptive Phishing Detection Framework*.
 
-It is the **scientific closure of the static ML pipeline** before adaptive learning (Notebook 09). The frozen LightGBM champion from Notebook 07 is evaluated **once** on the held-out test set and explained with SHAP. No retraining, tuning, or model selection occurs here.
+It is the **scientific closure of the static ML pipeline** before adaptive learning (Notebook 09). The frozen XGBoost champion from Notebook 07 is evaluated **once** on the held-out test set and explained with SHAP. No retraining, tuning, or model selection occurs here.
 
 ## Pipeline position
 
@@ -37,7 +37,7 @@ It is the **scientific closure of the static ML pipeline** before adaptive learn
 
 ## Objectives
 
-1. Load and validate `models/tuned/LightGBM/model_bundle.joblib`.
+1. Load and validate `models/tuned/XGBoost/model_bundle.joblib`.
 2. Evaluate the champion **once** on frozen `datasets/ml/test.csv`.
 3. Report Accuracy, Precision, Recall, F1, ROC-AUC, PR-AUC + curves/CM.
 4. Perform concise FP/FN error analysis with URLs.
@@ -60,7 +60,7 @@ It is the **scientific closure of the static ML pipeline** before adaptive learn
 | Project | Adaptive Phishing Detection Framework |
 | Notebook | `08_final_evaluation_explainability.ipynb` |
 | Version | `1.0.0` |
-| Champion | LightGBM (`models/tuned/LightGBM/model_bundle.joblib`) |
+| Champion | XGBoost (`models/tuned/XGBoost/model_bundle.joblib`, FE v2) |
 | Evaluation split | **test only** (single pass) |
 | Train / Validation | Not re-evaluated for selection |
 | Random state | `42` |
@@ -128,7 +128,7 @@ logger = logging.getLogger("notebook08")
 
 NOTEBOOK_NAME = "08_final_evaluation_explainability.ipynb"
 NOTEBOOK_VERSION = "1.0.0"
-CHAMPION_PATH = TUNED_MODEL_DIR / "LightGBM" / "model_bundle.joblib"
+CHAMPION_PATH = TUNED_MODEL_DIR / "XGBoost" / "model_bundle.joblib"
 REPORT_ROOT = EVALUATION_REPORT_DIR
 DECISION_THRESHOLD = 0.5
 SHAP_SAMPLE_SIZE = 1500
@@ -171,7 +171,7 @@ logger.info("Loaded frozen test split | n=%d | features=%d", len(y_test), X_test
         """bundle, bundle_summary = load_and_validate_champion(
     CHAMPION_PATH,
     expected_features=MODEL_FEATURE_COLUMNS,
-    expected_model_name="LightGBM",
+    expected_model_name="XGBoost",
 )
 
 display(pd.DataFrame([bundle_summary]))
@@ -190,7 +190,7 @@ for key in [
     ),
     md("## 4. Validate Model Bundle"),
     md(
-        """Bundle validation confirms Catalog v2 feature order, LightGBM identity, and `predict` / `predict_proba` availability. Scaling is expected to be **False** for this champion."""
+        """Bundle validation confirms Catalog v2 feature order, XGBoost identity, and `predict` / `predict_proba` availability. Scaling is expected to be **False** for this champion."""
     ),
     code(
         """assert bundle_summary["ok"] is True
@@ -252,7 +252,7 @@ print(
         """fig_cm = plot_confusion_matrix(
     test_result.y_true,
     test_result.y_pred,
-    model_name="LightGBM (test)",
+    model_name="XGBoost (test)",
 )
 display(fig_cm)
 """
@@ -262,7 +262,7 @@ display(fig_cm)
         """fig_roc = plot_roc_curve(
     test_result.y_true,
     test_result.y_prob,
-    model_name="LightGBM (test)",
+    model_name="XGBoost (test)",
 )
 display(fig_roc)
 """
@@ -272,7 +272,7 @@ display(fig_roc)
         """fig_pr = plot_precision_recall_curve(
     test_result.y_true,
     test_result.y_prob,
-    model_name="LightGBM (test)",
+    model_name="XGBoost (test)",
 )
 display(fig_pr)
 """
@@ -397,7 +397,7 @@ display(Markdown(limitations_md))
     ),
     md("## 13. Transition to Adaptive Learning"),
     md(
-        """Notebook 08 freezes a fully evaluated, explainable, deployment-ready **static baseline** (LightGBM ModelBundle + test metrics + SHAP).  
+        """Notebook 08 freezes a fully evaluated, explainable, deployment-ready **static baseline** (XGBoost ModelBundle + test metrics + SHAP).  
 
 **Notebook 09** will compare adaptive updating strategies against this frozen baseline. This notebook deliberately excludes drift detection, online learning, retraining loops, and feedback ingestion."""
     ),
@@ -435,7 +435,7 @@ metrics_payload = {
 
 evaluation_report_md = f'''# Notebook 08 Evaluation Report
 
-## Final test results (LightGBM champion)
+## Final test results (XGBoost champion)
 
 | Metric | Value |
 |--------|------:|

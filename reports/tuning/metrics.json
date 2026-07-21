@@ -1,15 +1,15 @@
 {
   "experiment": {
-    "created_at_utc": "2026-07-21T08:10:17.581647+00:00",
+    "created_at_utc": "2026-07-21T19:00:49.887597+00:00",
     "notebook": "07_hyperparameter_tuning",
-    "champion": "LightGBM",
+    "champion": "XGBoost",
     "random_state": 42,
-    "ml_package_version": "1.0.0",
+    "ml_package_version": "1.1.0",
     "framework_versions": {
-      "ml_package_version": "1.0.0",
+      "ml_package_version": "1.1.0",
       "scikit_learn": "1.9.0",
       "pandas": "3.0.3",
-      "numpy": "2.5.1",
+      "numpy": "2.4.6",
       "xgboost": "3.3.0",
       "lightgbm": "4.7.0"
     },
@@ -22,16 +22,16 @@
     {
       "model_name": "XGBoost",
       "best_params": {
-        "subsample": 0.7,
-        "reg_lambda": 1.5,
+        "subsample": 1.0,
+        "reg_lambda": 1.0,
         "n_estimators": 300,
         "min_child_weight": 5,
-        "max_depth": 3,
-        "learning_rate": 0.1,
+        "max_depth": 6,
+        "learning_rate": 0.2,
         "colsample_bytree": 0.7
       },
-      "best_cv_f1": 0.9999040640391534,
-      "search_time_seconds": 198.47487399999955,
+      "best_cv_f1": 0.923100667703927,
+      "search_time_seconds": 312.01559909999924,
       "n_iter": 25,
       "cv_folds": 3,
       "scoring": "f1",
@@ -78,14 +78,14 @@
         ]
       },
       "validation": {
-        "accuracy": 0.9999905978807623,
-        "precision": 1.0,
-        "recall": 0.999846508058327,
-        "f1": 0.9999232481387673,
-        "roc_auc": 0.9999999969253648,
-        "pr_auc": 0.9999999528949082
+        "accuracy": 0.9903722299006196,
+        "precision": 0.9702003767768453,
+        "recall": 0.8695318495778972,
+        "f1": 0.9171118666019104,
+        "roc_auc": 0.9883240233889964,
+        "pr_auc": 0.9561442757035972
       },
-      "training_time": 8.606571700000131,
+      "training_time": 10.068677899995237,
       "uses_scaling": false,
       "n_train_samples": 850868,
       "development_mode": false,
@@ -95,16 +95,16 @@
       "model_name": "LightGBM",
       "best_params": {
         "subsample_freq": 1,
-        "subsample": 0.9,
-        "reg_lambda": 0.0,
-        "num_leaves": 15,
-        "n_estimators": 100,
-        "min_child_samples": 20,
-        "learning_rate": 0.2,
-        "colsample_bytree": 0.7
+        "subsample": 0.8,
+        "reg_lambda": 0.5,
+        "num_leaves": 63,
+        "n_estimators": 200,
+        "min_child_samples": 10,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8
       },
-      "best_cv_f1": 0.9999328457109584,
-      "search_time_seconds": 200.48259589999998,
+      "best_cv_f1": 0.923184742845494,
+      "search_time_seconds": 288.59262429999944,
       "n_iter": 25,
       "cv_folds": 3,
       "scoring": "f1",
@@ -152,14 +152,14 @@
         ]
       },
       "validation": {
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0
+        "accuracy": 0.9903440235429066,
+        "precision": 0.9703462461432979,
+        "recall": 0.8689178818112049,
+        "f1": 0.9168353712851243,
+        "roc_auc": 0.9883949152542892,
+        "pr_auc": 0.9561837040476359
       },
-      "training_time": 2.291037700000743,
+      "training_time": 6.442023899995547,
       "uses_scaling": false,
       "n_train_samples": 850868,
       "development_mode": false,
@@ -172,8 +172,8 @@
         "max_iter": 1000,
         "C": 100.0
       },
-      "best_cv_f1": 0.999568369319498,
-      "search_time_seconds": 27.651889099999607,
+      "best_cv_f1": 0.9005114951066266,
+      "search_time_seconds": 52.303680999997596,
       "n_iter": 25,
       "cv_folds": 3,
       "scoring": "f1",
@@ -194,14 +194,14 @@
         ]
       },
       "validation": {
-        "accuracy": 0.9999623915230493,
-        "precision": 0.9996930161166538,
-        "recall": 0.9996930161166538,
-        "f1": 0.9996930161166538,
-        "roc_auc": 0.9999886530585564,
-        "pr_auc": 0.9996296944658638
+        "accuracy": 0.9880969170451019,
+        "precision": 0.9582678540247949,
+        "recall": 0.8423637759017651,
+        "f1": 0.8965855252409737,
+        "roc_auc": 0.9852836126583101,
+        "pr_auc": 0.9467092330118249
       },
-      "training_time": 1.5488680000007662,
+      "training_time": 5.001814600000216,
       "uses_scaling": true,
       "n_train_samples": 850868,
       "development_mode": false,

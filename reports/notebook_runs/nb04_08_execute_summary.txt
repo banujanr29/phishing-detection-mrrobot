@@ -1,0 +1,7 @@
+FE v2 in-process notebook run @ 2026-07-21T18:45:41Z
+OK 04_feature_engineering.ipynb in 76.9s
+OK 05_dataset_preparation.ipynb in 19.9s
+OK 06_baseline_model_comparison.ipynb in 130.7s
+OK 07_hyperparameter_tuning.ipynb in 679.6s
+OK 08_final_evaluation_explainability.ipynb in 15.9s
+ALL NOTEBOOKS COMPLETE

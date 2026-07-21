@@ -95,11 +95,22 @@ Notebook 04 must implement **only** features marked ✅ Approved in Feature Cata
 
 | Output | Intended path | Description |
 |--------|---------------|-------------|
-| Engineered feature matrix | `datasets/processed/urls/url_features_v1.csv` | One row per master row; identity + Approved features |
+| Engineered feature matrix (FE v2, current) | `datasets/processed/urls/url_features_v2.csv` | One row per master row; identity + Approved features after URL canonicalization |
+| Engineered feature matrix (FE v1, historical) | `datasets/processed/urls/url_features_v1.csv` | Ablation baseline; do not overwrite |
 | Validation report | `reports/feature-engineering/feature_validation_report.json` | Pass/fail checks |
 | Feature statistics | `reports/feature-engineering/feature_statistics.csv` | Per-feature descriptives |
 | Extraction summary | `reports/feature-engineering/extraction_summary.json` | Counts, versions, hashes, timings |
 | Optional decision mirror | `reports/feature-engineering/approved_features.csv` | Frozen name/type list actually extracted |
+
+### FE v2 addendum (2026-07-21)
+
+Official Feature Engineering contract `fe_v2_canonical`:
+
+- Shared `normalize_url` runs inside `extract_features_single` before Catalog extractors.
+- Rules: lowercase; strip `http://`/`https://`; strip leading `www.`; preserve host/path/query/fragment; drop ports; strip userinfo.
+- Master dataset and NB01–NB03 remain protocol-preserving and unchanged.
+- The 18 Approved feature **names** are unchanged; only input string representation changes.
+- Pass `canonicalize=False` only for historical FE v1 ablation experiments.
 
 ---
 

@@ -1,8 +1,8 @@
 {
-  "created_at_utc": "2026-07-20T16:04:09.560179+00:00",
+  "created_at_utc": "2026-07-21T18:47:19.674235+00:00",
   "notebook": "05_dataset_preparation.ipynb",
   "notebook_version": "1.0.0",
-  "input_path": "datasets\\processed\\urls\\url_features_v1.csv",
+  "input_path": "datasets\\processed\\urls\\url_features_v2.csv",
   "random_state": 42,
   "split_method": "stratified_holdout_demo_then_train_test_split_80_10_10_on_remaining",
   "demo": {

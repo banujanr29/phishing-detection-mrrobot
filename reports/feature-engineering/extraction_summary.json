@@ -5,7 +5,7 @@
   "development_mode": false,
   "sample_size": null,
   "catalog_version": "2.0.0",
-  "feature_matrix_version": "v1",
+  "feature_matrix_version": "v2",
   "master_csv": "datasets\\processed\\urls\\url_dataset_processed.csv",
   "input_rows_full_master": 1064586,
   "processed_rows": 1064586,
@@ -60,13 +60,13 @@
   ],
   "validation_passed": true,
   "timings_seconds": {
-    "load": 1.622656099998494,
-    "extraction": 32.662000700000135,
-    "validation": 27.265692599999966,
-    "total_since_load": 64.19898349999858
+    "load": 1.5111154999976861,
+    "extraction": 33.94725240000116,
+    "validation": 27.491019200002484,
+    "total_since_load": 65.60409449999861
   },
   "outputs": {
-    "feature_matrix_csv": "datasets\\processed\\urls\\url_features_v1.csv",
+    "feature_matrix_csv": "datasets\\processed\\urls\\url_features_v2.csv",
     "validation_report": "reports\\feature-engineering\\validation_report.json",
     "feature_statistics": "reports\\feature-engineering\\feature_statistics.json"
   }

@@ -73,14 +73,15 @@ def validate_model_bundle(
     bundle: ModelBundle,
     *,
     expected_features: Sequence[str] = MODEL_FEATURE_COLUMNS,
-    expected_model_name: str | None = "LightGBM",
+    expected_model_name: str | None = None,
 ) -> dict[str, Any]:
     """Validate champion bundle schema and feature contract.
 
     Args:
         bundle: Loaded ``ModelBundle``.
         expected_features: Catalog feature order.
-        expected_model_name: Optional expected display name.
+        expected_model_name: Optional expected display name. ``None`` accepts
+            any model family (FE v2 champion may differ from FE v1).
 
     Returns:
         Validation summary dictionary.
@@ -126,9 +127,13 @@ def load_and_validate_champion(
     path: Path,
     *,
     expected_features: Sequence[str] = MODEL_FEATURE_COLUMNS,
-    expected_model_name: str | None = "LightGBM",
+    expected_model_name: str | None = None,
 ) -> tuple[ModelBundle, dict[str, Any]]:
-    """Load a champion bundle and validate its feature contract."""
+    """Load a champion bundle and validate its feature contract.
+
+    ``expected_model_name`` defaults to ``None`` (any model family). Pass an
+    explicit name when a notebook or script requires a specific champion.
+    """
     bundle = load_model_bundle(Path(path))
     summary = validate_model_bundle(
         bundle,

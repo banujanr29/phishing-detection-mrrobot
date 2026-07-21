@@ -38,9 +38,12 @@ from sklearn.preprocessing import StandardScaler
 from src.ml.constants import (
     BASELINES_MODEL_DIR,
     BASELINES_REPORT_DIR,
+    CATALOG_VERSION,
     DEVELOPMENT_MODE,
     DEVELOPMENT_SAMPLE_SIZE,
     EVALUATION_REPORT_DIR,
+    FEATURE_ENGINEERING_CONTRACT,
+    FEATURE_MATRIX_VERSION,
     ML_PACKAGE_VERSION,
     MODEL_FEATURE_COLUMNS,
     RANDOM_STATE,
@@ -1149,6 +1152,9 @@ def save_model_bundle(
             "training_time": result.training_time,
             "framework_versions": _framework_versions(),
             "ml_package_version": ML_PACKAGE_VERSION,
+            "catalog_version": CATALOG_VERSION,
+            "feature_matrix_version": FEATURE_MATRIX_VERSION,
+            "feature_engineering_contract": FEATURE_ENGINEERING_CONTRACT,
         }
         if extra_metadata:
             metadata.update(dict(extra_metadata))

@@ -10,7 +10,22 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Final
 
-from src.ml.constants import MODELS_DIR, PROJECT_ROOT, REPORTS_DIR
+from src.ml.constants import (
+    FEATURE_ENGINEERING_CONTRACT,
+    FEATURE_MATRIX_VERSION,
+    MODELS_DIR,
+    PROJECT_ROOT,
+    REPORTS_DIR,
+)
+
+# ---------------------------------------------------------------------------
+# Feature Engineering contract (must match serving/training feature generation)
+# Adaptive modules do not extract features; callers must supply FE v2 vectors.
+# Mixing FE v1 and FE v2 feature frames is forbidden.
+# ---------------------------------------------------------------------------
+
+REQUIRED_FEATURE_ENGINEERING_CONTRACT: Final[str] = FEATURE_ENGINEERING_CONTRACT
+REQUIRED_FEATURE_MATRIX_VERSION: Final[str] = FEATURE_MATRIX_VERSION
 
 # ---------------------------------------------------------------------------
 # Sliding window and verification gates
@@ -62,5 +77,7 @@ __all__ = [
     "PERFORMANCE_DROP_THRESHOLD",
     "PSI_MODERATE_THRESHOLD",
     "PSI_THRESHOLD",
+    "REQUIRED_FEATURE_ENGINEERING_CONTRACT",
+    "REQUIRED_FEATURE_MATRIX_VERSION",
     "WINDOW_SIZE",
 ]

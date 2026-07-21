@@ -1,14 +1,27 @@
 {
-  "created_at_utc": "2026-07-21T16:17:41.064971+00:00",
-  "experiment": "phiusiil_pre_adaptive_baseline",
+  "created_at_utc": "2026-07-21T19:07:46.674239+00:00",
+  "experiment": "phiusiil_external_baseline_fe_v2",
   "adaptive_learning": false,
   "retraining": false,
   "vendor_features_used": false,
-  "feature_source": "Catalog v2 extract_features_batch",
-  "bundle_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\models\\tuned\\LightGBM\\model_bundle.joblib",
-  "model_name": "LightGBM",
+  "feature_source": "Catalog extract_features_batch (canonicalize=True)",
+  "feature_engineering_contract": "fe_v2_canonical",
+  "feature_matrix_version": "v2",
+  "label_polarity": {
+    "uci": {
+      "0": "phishing",
+      "1": "legitimate"
+    },
+    "project": {
+      "0": "legitimate",
+      "1": "phishing"
+    },
+    "remap": "y_project = 1 - label_uci"
+  },
+  "bundle_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\models\\tuned\\XGBoost\\model_bundle.joblib",
+  "model_name": "XGBoost",
   "bundle_validation": {
-    "model_name": "LightGBM",
+    "model_name": "XGBoost",
     "n_features": 18,
     "feature_columns": [
       "url_length",
@@ -35,9 +48,12 @@
     "metadata_keys": [
       "best_cv_f1",
       "best_params",
+      "catalog_version",
       "created_at_utc",
       "development_mode",
       "evaluate_splits",
+      "feature_engineering_contract",
+      "feature_matrix_version",
       "framework_versions",
       "ml_package_version",
       "notebook",
@@ -76,50 +92,53 @@
     "alpha_ratio"
   ],
   "threshold": 0.5,
-  "feature_extraction_seconds": 7.5052922000031685,
-  "inference_seconds": 1.550880100003269,
+  "feature_extraction_seconds": 10.038809800003946,
+  "inference_seconds": 0.17107010000472656,
   "metrics": {
-    "accuracy": 0.5719502109883585,
-    "precision": 0.5719266101738046,
-    "recall": 1.0,
-    "f1": 0.7276759696950075,
-    "roc_auc": 0.47711708529406377,
-    "pr_auc": 0.5228702325741422,
-    "false_positive": 100932,
-    "false_negative": 0,
-    "true_positive": 134850,
-    "true_negative": 13,
-    "mean_confidence": 0.9999897209483924,
-    "mean_confidence_correct": 0.9999887556490482,
-    "mean_confidence_incorrect": 0.9999910107590118,
+    "accuracy": 0.8111664793570686,
+    "precision": 0.9916517071300347,
+    "recall": 0.5636534746644212,
+    "f1": 0.7187630272482662,
+    "roc_auc": 0.8198868312907981,
+    "pr_auc": 0.8521088816261081,
+    "false_positive": 479,
+    "false_negative": 44047,
+    "true_positive": 56898,
+    "true_negative": 134371,
+    "mean_confidence": 0.9779253279237468,
+    "mean_confidence_correct": 0.9830102508406571,
+    "mean_confidence_incorrect": 0.9560821773736303,
     "confusion_matrix": [
       [
-        13,
-        100932
+        134371,
+        479
       ],
       [
-        0,
-        134850
+        44047,
+        56898
       ]
     ]
   },
   "notebook08_comparison": {
-    "accuracy": 1.0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "roc_auc": 1.0,
-    "pr_auc": 1.0,
-    "false_positive": 0,
-    "false_negative": 0,
+    "accuracy": 0.9911620079165844,
+    "precision": 0.9770665753893548,
+    "recall": 0.8762854950115119,
+    "f1": 0.923935911959864,
+    "roc_auc": 0.9911621953732089,
+    "pr_auc": 0.9614001798161825,
+    "false_positive": 134,
+    "false_negative": 806,
     "n_test": 106359
   },
-  "f1_drop_vs_notebook08": 0.2723240303049925,
+  "f1_drop_vs_notebook08": 0.20517288471159778,
   "figures": {
     "confusion_matrix": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\phiusiil_baseline\\figures\\confusion_matrix.png",
     "roc_curve": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\phiusiil_baseline\\figures\\roc_curve.png",
     "pr_curve": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\phiusiil_baseline\\figures\\pr_curve.png",
-    "confidence_histogram": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\phiusiil_baseline\\figures\\confidence_histogram.png",
-    "confidence_correct_vs_incorrect": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\phiusiil_baseline\\figures\\confidence_correct_vs_incorrect.png"
-  }
+    "confidence_histograms": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\phiusiil_baseline\\figures\\confidence_histograms.png"
+  },
+  "notes": [
+    "Supersedes the naive-polarity FE v1 LightGBM baseline report.",
+    "Compare against v11 canonicalize experiment for continuity."
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "experiment": {
     "notebook": "08_final_evaluation_explainability.ipynb",
-    "notebook_version": "1.0.0",
-    "champion_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\models\\tuned\\LightGBM\\model_bundle.joblib",
-    "model_name": "LightGBM",
+    "notebook_version": "2.0.0",
+    "champion_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\models\\tuned\\XGBoost\\model_bundle.joblib",
+    "model_name": "XGBoost",
     "split": "test",
     "n_test": 106359,
     "threshold": 0.5,
@@ -14,7 +14,7 @@
     "test_passes": 1
   },
   "bundle_validation": {
-    "model_name": "LightGBM",
+    "model_name": "XGBoost",
     "n_features": 18,
     "feature_columns": [
       "url_length",
@@ -41,9 +41,12 @@
     "metadata_keys": [
       "best_cv_f1",
       "best_params",
+      "catalog_version",
       "created_at_utc",
       "development_mode",
       "evaluate_splits",
+      "feature_engineering_contract",
+      "feature_matrix_version",
       "framework_versions",
       "ml_package_version",
       "notebook",
@@ -60,105 +63,105 @@
     "ok": true
   },
   "reload_parity": {
-    "path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\models\\tuned\\LightGBM\\model_bundle.joblib",
+    "path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\models\\tuned\\XGBoost\\model_bundle.joblib",
     "n_samples": 25,
     "labels_identical": true,
     "probabilities_identical": true,
     "ok": true
   },
   "metrics": {
-    "accuracy": 1.0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "roc_auc": 1.0,
-    "pr_auc": 1.0,
+    "accuracy": 0.9911620079165844,
+    "precision": 0.9770665753893548,
+    "recall": 0.8762854950115119,
+    "f1": 0.923935911959864,
+    "roc_auc": 0.9911621953732089,
+    "pr_auc": 0.9614001798161825,
     "confusion_matrix": [
       [
-        99844,
-        0
+        99710,
+        134
       ],
       [
-        0,
-        6515
+        806,
+        5709
       ]
     ],
     "classification_report": {
       "legitimate": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.9919813760993275,
+        "recall": 0.9986579063338809,
+        "f1-score": 0.9953084447993612,
         "support": 99844.0
       },
       "phishing": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.9770665753893548,
+        "recall": 0.8762854950115119,
+        "f1-score": 0.923935911959864,
         "support": 6515.0
       },
-      "accuracy": 1.0,
+      "accuracy": 0.9911620079165844,
       "macro avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.9845239757443411,
+        "recall": 0.9374717006726964,
+        "f1-score": 0.9596221783796126,
         "support": 106359.0
       },
       "weighted avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.9910677728628786,
+        "recall": 0.9911620079165844,
+        "f1-score": 0.9909365340870631,
         "support": 106359.0
       }
     },
     "n_samples": 106359,
     "positive_label": 1,
     "threshold": 0.5,
-    "true_negative": 99844,
-    "false_positive": 0,
-    "false_negative": 0,
-    "true_positive": 6515,
+    "true_negative": 99710,
+    "false_positive": 134,
+    "false_negative": 806,
+    "true_positive": 5709,
     "extra": {}
   },
   "shap_top_features": [
     {
       "feature": "url_length",
-      "mean_abs_shap": 4.259410498134976
-    },
-    {
-      "feature": "alpha_ratio",
-      "mean_abs_shap": 1.9517068866037843
+      "mean_abs_shap": 4.105760039440046
     },
     {
       "feature": "domain_length",
-      "mean_abs_shap": 1.6739670513863028
+      "mean_abs_shap": 1.840209734344234
     },
     {
-      "feature": "digit_ratio",
-      "mean_abs_shap": 0.4288445246773396
-    },
-    {
-      "feature": "num_hyphens",
-      "mean_abs_shap": 0.1410847181755814
+      "feature": "alpha_ratio",
+      "mean_abs_shap": 0.9089251894894987
     },
     {
       "feature": "num_dots",
-      "mean_abs_shap": 0.12743010437099456
+      "mean_abs_shap": 0.5448281260331472
+    },
+    {
+      "feature": "digit_ratio",
+      "mean_abs_shap": 0.5104918720119943
     },
     {
       "feature": "num_digits",
-      "mean_abs_shap": 0.06808837172870946
+      "mean_abs_shap": 0.19583968643844127
     },
     {
-      "feature": "num_underscores",
-      "mean_abs_shap": 0.006208517049331127
+      "feature": "num_hyphens",
+      "mean_abs_shap": 0.1823628784424315
     },
     {
       "feature": "keyword_hit_count",
-      "mean_abs_shap": 0.004566748886829122
+      "mean_abs_shap": 0.012195532444607428
     },
     {
-      "feature": "has_at_symbol",
-      "mean_abs_shap": 0.0
+      "feature": "kw_login",
+      "mean_abs_shap": 0.007988775851515433
+    },
+    {
+      "feature": "num_underscores",
+      "mean_abs_shap": 0.004637248821634178
     }
   ]
 }

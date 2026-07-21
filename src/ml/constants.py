@@ -16,7 +16,9 @@ from typing import Final
 from src.feature_engineering.constants import (
     APPROVED_MODEL_FEATURES,
     CATALOG_VERSION,
+    FEATURE_ENGINEERING_CONTRACT,
     FEATURE_MATRIX_FILENAME,
+    FEATURE_MATRIX_V1_FILENAME,
     FEATURE_MATRIX_VERSION,
 )
 
@@ -35,7 +37,7 @@ RANDOM_STATE: Final[int] = 42
 DEVELOPMENT_MODE: Final[bool] = False
 DEVELOPMENT_SAMPLE_SIZE: Final[int] = 100_000
 
-ML_PACKAGE_VERSION: Final[str] = "1.0.0"
+ML_PACKAGE_VERSION: Final[str] = "1.1.0"
 
 # ---------------------------------------------------------------------------
 # Column contracts
@@ -81,6 +83,8 @@ PROJECT_ROOT: Final[Path] = get_project_root()
 
 DATASETS_DIR: Final[Path] = PROJECT_ROOT / "datasets"
 ML_DATA_DIR: Final[Path] = DATASETS_DIR / "ml"
+# Archived FE v1 ML splits (historical baseline; do not train FE v2 models from these).
+ML_FE_V1_DATA_DIR: Final[Path] = DATASETS_DIR / "ml_fe_v1"
 PROCESSED_URLS_DIR: Final[Path] = DATASETS_DIR / "processed" / "urls"
 
 TRAIN_CSV_PATH: Final[Path] = ML_DATA_DIR / "train.csv"
@@ -89,6 +93,7 @@ TEST_CSV_PATH: Final[Path] = ML_DATA_DIR / "test.csv"
 DEMO_STREAM_CSV_PATH: Final[Path] = ML_DATA_DIR / "demo_stream.csv"
 
 FEATURE_MATRIX_CSV_PATH: Final[Path] = PROCESSED_URLS_DIR / FEATURE_MATRIX_FILENAME
+FEATURE_MATRIX_V1_CSV_PATH: Final[Path] = PROCESSED_URLS_DIR / FEATURE_MATRIX_V1_FILENAME
 
 REPORTS_DIR: Final[Path] = PROJECT_ROOT / "reports"
 BASELINES_REPORT_DIR: Final[Path] = REPORTS_DIR / "baselines"
@@ -98,6 +103,13 @@ EVALUATION_REPORT_DIR: Final[Path] = REPORTS_DIR / "evaluation"
 MODELS_DIR: Final[Path] = PROJECT_ROOT / "models"
 BASELINES_MODEL_DIR: Final[Path] = MODELS_DIR / "baselines"
 TUNED_MODEL_DIR: Final[Path] = MODELS_DIR / "tuned"
+# Archived FE v1 champion (historical baseline).
+TUNED_MODEL_FE_V1_DIR: Final[Path] = MODELS_DIR / "archive" / "fe_v1" / "tuned"
+# FE v2 deployment champion (Notebook 07 selection protocol on FE v2 splits).
+CHAMPION_MODEL_NAME: Final[str] = "XGBoost"
+CHAMPION_BUNDLE_PATH: Final[Path] = (
+    TUNED_MODEL_DIR / CHAMPION_MODEL_NAME / "model_bundle.joblib"
+)
 EXPERIMENTS_DIR: Final[Path] = PROJECT_ROOT / "experiments"
 
 # Notebook 07 default search protocol (reproducible, intentionally modest).
@@ -112,17 +124,23 @@ __all__ = [
     "BASELINES_MODEL_DIR",
     "BASELINES_REPORT_DIR",
     "CATALOG_VERSION",
+    "CHAMPION_BUNDLE_PATH",
+    "CHAMPION_MODEL_NAME",
     "DEMO_STREAM_CSV_PATH",
     "DEVELOPMENT_MODE",
     "DEVELOPMENT_SAMPLE_SIZE",
     "EVALUATION_REPORT_DIR",
     "EXPERIMENTS_DIR",
+    "FEATURE_ENGINEERING_CONTRACT",
     "FEATURE_MATRIX_CSV_PATH",
     "FEATURE_MATRIX_FILENAME",
+    "FEATURE_MATRIX_V1_CSV_PATH",
+    "FEATURE_MATRIX_V1_FILENAME",
     "FEATURE_MATRIX_VERSION",
     "IDENTITY_COLUMNS",
     "METADATA_COLUMNS",
     "ML_DATA_DIR",
+    "ML_FE_V1_DATA_DIR",
     "ML_PACKAGE_VERSION",
     "MODEL_FEATURE_COLUMNS",
     "MODELS_DIR",
@@ -137,6 +155,7 @@ __all__ = [
     "TEST_CSV_PATH",
     "TRAIN_CSV_PATH",
     "TUNED_MODEL_DIR",
+    "TUNED_MODEL_FE_V1_DIR",
     "TUNING_CV_FOLDS",
     "TUNING_N_ITER",
     "TUNING_N_JOBS",
@@ -147,8 +166,9 @@ __all__ = [
 ]
 
 logger.debug(
-    "ml.constants loaded (package=%s, catalog=%s, features=%d)",
+    "ml.constants loaded (package=%s, catalog=%s, fe=%s, features=%d)",
     ML_PACKAGE_VERSION,
     CATALOG_VERSION,
+    FEATURE_ENGINEERING_CONTRACT,
     len(MODEL_FEATURE_COLUMNS),
 )
