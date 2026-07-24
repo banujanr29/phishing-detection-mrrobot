@@ -3,6 +3,12 @@
 ``VersionManager`` is the source of truth for the currently deployed model,
 its metadata, and the baseline feature distribution used by PSI. It does not
 train or compare models.
+
+Authoritative artefact
+----------------------
+``current_model.joblib`` is the sole authoritative deployed estimator.
+``champion.joblib`` is maintained as a byte-identical mirror after every
+successful promotion so serving paths cannot diverge.
 """
 
 from __future__ import annotations
@@ -19,19 +25,25 @@ import joblib
 import pandas as pd
 
 from src.ml.adaptive.config import (
+    ADAPTIVE_MODEL_FAMILY,
     ARCHIVE_MODEL_DIR,
+    AUTHORITATIVE_DEPLOYED_MODEL_ARTEFACT,
     DEPLOYED_MODEL_DIR,
+    DEPLOYED_MODEL_MIRROR_ARTEFACT,
     INITIAL_MODEL_VERSION,
     KS_ALPHA,
     MODEL_VERSION_PREFIX,
     PERFORMANCE_DROP_THRESHOLD,
     PSI_THRESHOLD,
+    REQUIRED_FEATURE_ENGINEERING_CONTRACT,
+    REQUIRED_FEATURE_MATRIX_VERSION,
     WINDOW_SIZE,
 )
 
 logger = logging.getLogger(__name__)
 
-_CURRENT_MODEL_NAME = "current_model.joblib"
+_CURRENT_MODEL_NAME = AUTHORITATIVE_DEPLOYED_MODEL_ARTEFACT
+_CHAMPION_MIRROR_NAME = DEPLOYED_MODEL_MIRROR_ARTEFACT
 _CURRENT_METADATA_NAME = "metadata.json"
 _CURRENT_BASELINE_NAME = "baseline_distribution.csv"
 _STAGING_DIR_NAME = ".staging"
@@ -55,6 +67,10 @@ class DeploymentMetadata(TypedDict):
     promotion_reason: dict[str, Any] | None
     baseline_distribution_path: str
     model_path: str
+    model_family: str
+    feature_engineering_contract: str
+    feature_matrix_version: str
+    authoritative_model_artefact: str
 
 
 class VersionManager:
@@ -63,7 +79,8 @@ class VersionManager:
     Layout::
 
         models/deployed/
-            current_model.joblib
+            current_model.joblib   # authoritative estimator
+            champion.joblib       # identical mirror of current_model.joblib
             metadata.json
             baseline_distribution.csv
             baseline_v1.0.csv
@@ -99,8 +116,13 @@ class VersionManager:
 
     @property
     def current_model_path(self) -> Path:
-        """Path to the currently deployed model artefact."""
+        """Path to the authoritative deployed model artefact."""
         return self.deployed_dir / _CURRENT_MODEL_NAME
+
+    @property
+    def champion_mirror_path(self) -> Path:
+        """Path to the deployed mirror kept identical to ``current_model_path``."""
+        return self.deployed_dir / _CHAMPION_MIRROR_NAME
 
     @property
     def current_metadata_path(self) -> Path:
@@ -126,6 +148,7 @@ class VersionManager:
         adaptive_sample_count: int | None = None,
         base_training_sample_count: int | None = None,
         promotion_reason: Mapping[str, Any] | None = None,
+        model_family: str = ADAPTIVE_MODEL_FAMILY,
     ) -> DeploymentMetadata:
         """Promote a candidate model to the deployed slot atomically.
 
@@ -146,6 +169,7 @@ class VersionManager:
                 rows. Defaults to ``training_size - adaptive_sample_count``.
             promotion_reason: Optional drift / comparison summary provided by
                 the caller. Stored as-is without recalculation.
+            model_family: Declared estimator family (default XGBoost).
 
         Returns:
             Deployment metadata written to ``metadata.json``.
@@ -198,6 +222,10 @@ class VersionManager:
             ),
             "baseline_distribution_path": str(self.current_baseline_path),
             "model_path": str(self.current_model_path),
+            "model_family": str(model_family),
+            "feature_engineering_contract": REQUIRED_FEATURE_ENGINEERING_CONTRACT,
+            "feature_matrix_version": REQUIRED_FEATURE_MATRIX_VERSION,
+            "authoritative_model_artefact": _CURRENT_MODEL_NAME,
         }
 
         baseline = training_df.loc[:, features].copy()
@@ -205,13 +233,16 @@ class VersionManager:
         self._reset_directory(staging_dir)
 
         staged_model = staging_dir / _CURRENT_MODEL_NAME
+        staged_mirror = staging_dir / _CHAMPION_MIRROR_NAME
         staged_metadata = staging_dir / _CURRENT_METADATA_NAME
         staged_baseline = staging_dir / _CURRENT_BASELINE_NAME
         staged_versioned_baseline = staging_dir / f"baseline_{version}.csv"
 
         try:
             # 1–3. Persist candidate artefacts to staging only.
+            # Authority and mirror are written from the same dump so they match.
             joblib.dump(candidate_model, staged_model)
+            shutil.copy2(staged_model, staged_mirror)
             self._write_metadata(staged_metadata, metadata)
             baseline.to_csv(staged_baseline, index=False)
             baseline.to_csv(staged_versioned_baseline, index=False)
@@ -223,6 +254,7 @@ class VersionManager:
             # 5. Replace current deployment from successful staging outputs.
             # Metadata is replaced last so it acts as the commit marker.
             self._atomic_replace(staged_model, self.current_model_path)
+            self._atomic_replace(staged_mirror, self.champion_mirror_path)
             self._atomic_replace(staged_baseline, self.current_baseline_path)
             self._atomic_replace(
                 staged_versioned_baseline,
@@ -239,14 +271,18 @@ class VersionManager:
             self._reset_directory(staging_dir, recreate=False)
 
         logger.info(
-            "Promoted candidate to deployed version=%s | training_size=%d",
+            "Promoted candidate to deployed version=%s | family=%s | training_size=%d",
             version,
+            metadata["model_family"],
             metadata["training_size"],
         )
         return metadata
 
     def get_current_model(self) -> Any:
-        """Load the currently deployed model.
+        """Load the authoritative currently deployed model.
+
+        Always reads ``current_model.joblib``. Callers must not load
+        ``champion.joblib`` separately for adaptive scoring.
 
         Returns:
             Deserialised estimator.
@@ -369,6 +405,22 @@ class VersionManager:
             ),
             "baseline_distribution_path": str(payload["baseline_distribution_path"]),
             "model_path": str(payload["model_path"]),
+            "model_family": str(payload.get("model_family", ADAPTIVE_MODEL_FAMILY)),
+            "feature_engineering_contract": str(
+                payload.get(
+                    "feature_engineering_contract",
+                    REQUIRED_FEATURE_ENGINEERING_CONTRACT,
+                )
+            ),
+            "feature_matrix_version": str(
+                payload.get("feature_matrix_version", REQUIRED_FEATURE_MATRIX_VERSION)
+            ),
+            "authoritative_model_artefact": str(
+                payload.get(
+                    "authoritative_model_artefact",
+                    AUTHORITATIVE_DEPLOYED_MODEL_ARTEFACT,
+                )
+            ),
         }
 
     @staticmethod

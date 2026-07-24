@@ -1,0 +1,8 @@
+metric,value
+n_cycles,60.0
+n_drift,58.0
+n_retrain,15.0
+n_suppressed,43.0
+n_promotions,0.0
+n_rejections,15.0
+total_cycle_seconds,232.633428799998

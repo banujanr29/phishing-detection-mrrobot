@@ -1,0 +1,174 @@
+{
+  "artefact_type": "adaptive_cycle_summary",
+  "extras": {
+    "fe_provenance": {
+      "feature_engineering_contract": "fe_v2_canonical",
+      "feature_matrix_version": "v2",
+      "schema": "catalog_v2_approved"
+    }
+  },
+  "recorded_at_utc": "2026-07-22T10:40:51.939614+00:00",
+  "status": {
+    "artefact_paths": null,
+    "candidate_created": false,
+    "candidate_promoted": false,
+    "candidate_rejected": false,
+    "comparison_summary": null,
+    "current_model_version": "v1.0",
+    "deployment_summary": null,
+    "drift_detected": false,
+    "drift_reason": "Distribution shifted",
+    "error": null,
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "ks_summary": {
+      "average_ks": 0.21674622098322596,
+      "feature_results": {
+        "alpha_ratio": {
+          "ks_statistic": 0.4279852574077295,
+          "p_value": 1.1402695177990688e-83,
+          "significant": true
+        },
+        "digit_ratio": {
+          "ks_statistic": 0.48554187958649286,
+          "p_value": 4.374213442535071e-109,
+          "significant": true
+        },
+        "domain_length": {
+          "ks_statistic": 0.5718338543698904,
+          "p_value": 3.1661818774380616e-155,
+          "significant": true
+        },
+        "has_at_symbol": {
+          "ks_statistic": 0.023541644532406925,
+          "p_value": 0.9383072894774444,
+          "significant": false
+        },
+        "has_ip_address": {
+          "ks_statistic": 0.0078989267430436,
+          "p_value": 0.9999999999999984,
+          "significant": false
+        },
+        "keyword_hit_count": {
+          "ks_statistic": 0.07898128499367696,
+          "p_value": 0.0036848099780209757,
+          "significant": true
+        },
+        "kw_account": {
+          "ks_statistic": 0.015437045464161248,
+          "p_value": 0.9996577607335657,
+          "significant": false
+        },
+        "kw_bank": {
+          "ks_statistic": 0.01516524772350114,
+          "p_value": 0.9997552168772696,
+          "significant": false
+        },
+        "kw_login": {
+          "ks_statistic": 0.038545015207999356,
+          "p_value": 0.4365549788692802,
+          "significant": false
+        },
+        "kw_password": {
+          "ks_statistic": 0.001954164453240703,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_secure": {
+          "ks_statistic": 0.012909349041214324,
+          "p_value": 0.9999937018931836,
+          "significant": false
+        },
+        "kw_update": {
+          "ks_statistic": 0.010995143782584371,
+          "p_value": 0.9999999591050339,
+          "significant": false
+        },
+        "kw_verify": {
+          "ks_statistic": 0.003739089964600817,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "num_digits": {
+          "ks_statistic": 0.485524250530047,
+          "p_value": 4.459692359278668e-109,
+          "significant": true
+        },
+        "num_dots": {
+          "ks_statistic": 0.6778571623330528,
+          "p_value": 4.566012432824579e-228,
+          "significant": true
+        },
+        "num_hyphens": {
+          "ks_statistic": 0.3139954869615498,
+          "p_value": 2.617298302972852e-44,
+          "significant": true
+        },
+        "num_underscores": {
+          "ks_statistic": 0.03864899373345798,
+          "p_value": 0.43314653936856007,
+          "significant": false
+        },
+        "url_length": {
+          "ks_statistic": 0.690878180869418,
+          "p_value": 1.566903325741557e-238,
+          "significant": true
+        }
+      },
+      "max_ks": 0.690878180869418,
+      "significant_features": [
+        "url_length",
+        "num_dots",
+        "num_digits",
+        "num_hyphens",
+        "domain_length",
+        "keyword_hit_count",
+        "digit_ratio",
+        "alpha_ratio"
+      ]
+    },
+    "model_family": "XGBoost",
+    "performance_summary": {
+      "accuracy": 0.812,
+      "f1_score": 0.8807106598984772,
+      "precision": 0.994269340974212,
+      "recall": 0.7904328018223234,
+      "sample_count": 500
+    },
+    "prediction_logged": true,
+    "psi_summary": {
+      "average_psi": 0.240641165958125,
+      "drifted_features": [
+        "domain_length",
+        "digit_ratio",
+        "alpha_ratio"
+      ],
+      "feature_scores": {
+        "alpha_ratio": 0.9680419878904489,
+        "digit_ratio": 0.6550450866279828,
+        "domain_length": 1.9474536341384892,
+        "has_at_symbol": 0.09374278413204977,
+        "has_ip_address": 0.03459162270341548,
+        "keyword_hit_count": 0.22594920253773493,
+        "kw_account": 0.05191032609755915,
+        "kw_bank": 0.02826411470452325,
+        "kw_login": 0.12925106799683325,
+        "kw_password": 0.007382435775903006,
+        "kw_secure": 0.033116226524673435,
+        "kw_update": 0.0273903249926856,
+        "kw_verify": 0.010221253738366149,
+        "num_digits": 3.467281769309805e-05,
+        "num_dots": 0.04727614241609985,
+        "num_hyphens": 0.0652098089023942,
+        "num_underscores": 0.006636636983438915,
+        "url_length": 2.365826595816976e-05
+      },
+      "max_psi": 1.9474536341384892
+    },
+    "retraining_triggered": false,
+    "verified": true,
+    "window_count": 500,
+    "window_full": true,
+    "window_size": 500
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "arm": "A1_adaptive_pre_tier",
+  "context": {
+    "class_distribution": {
+      "legitimate_0": 1819,
+      "phishing_1": 8181
+    },
+    "difficulty_score": {
+      "max": 0.7315737836933136,
+      "mean": 0.5019568123375914,
+      "median": 0.4909847330760956,
+      "min": 0.4276039308135153
+    },
+    "n_samples": 10000,
+    "novelty": {
+      "mean_isolation_forest_novelty": 0.5808120870980061,
+      "mean_novelty_percentile_vs_train": 0.94122891
+    },
+    "phishing_prevalence": 0.8181,
+    "uncertainty": {
+      "mean_prediction_confidence": 0.9373152853248173,
+      "mean_uncertainty": 0.06268471467518263
+    }
+  },
+  "metrics": {
+    "accuracy": 0.7846,
+    "confusion_matrix": [
+      [
+        1747,
+        72
+      ],
+      [
+        2082,
+        6099
+      ]
+    ],
+    "f1": 0.8499163879598662,
+    "false_negative": 2082,
+    "false_positive": 72,
+    "mean_confidence": 0.9373152853248173,
+    "n_samples": 10000,
+    "pr_auc": 0.9735052486406225,
+    "precision": 0.9883325230918814,
+    "predicted_phishing_rate": 0.6171,
+    "recall": 0.7455078841217455,
+    "roc_auc": 0.8758682996758537,
+    "true_negative": 1747,
+    "true_positive": 6099
+  },
+  "model_version": "v1.0",
+  "tier": "hard"
+}

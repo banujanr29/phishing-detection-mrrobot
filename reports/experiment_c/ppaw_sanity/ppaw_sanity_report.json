@@ -1,0 +1,134 @@
+{
+  "created_at_utc": "2026-07-22T13:43:55.822583+00:00",
+  "scope": "single_retrain_sanity_check_easy_first_window",
+  "stopped_after_row_in_tier": 499,
+  "eval_cadence": 500,
+  "window_size": 500,
+  "authoritative_model_artefact": "current_model.joblib",
+  "sizes": {
+    "adaptive_dataset_size": 500,
+    "original_dataset_size": 850868,
+    "combined_training_size": 851368
+  },
+  "original_class_distribution": {
+    "n_pos": 52119,
+    "n_neg": 798749,
+    "phishing_rate": 0.06125391952688314
+  },
+  "adaptive_class_distribution": {
+    "n_pos": 69,
+    "n_neg": 431,
+    "phishing_rate": 0.138
+  },
+  "ppaw": {
+    "lambda_adaptive": 304.3214555388943,
+    "mu_phishing": 0.8298787678560394,
+    "lambda_original": 1.0,
+    "mu_legitimate": 1.0,
+    "weighted_phishing_prior": 0.06125480683346026,
+    "target_phishing_prior": 0.06125480683346026,
+    "weighted_adaptive_share": 0.15000000000002836,
+    "target_adaptive_share": 0.15,
+    "weight_min": 0.7132438925562639,
+    "weight_max": 261.5507565011014,
+    "weight_mean": 1.0,
+    "weight_dynamism_max_over_min": 366.7059181729609,
+    "weight_dynamism_before_norm": 366.7059181729608,
+    "branch": "ppaw_exact",
+    "pipeline_ppaw_audit": {
+      "n_original_pos": 52119,
+      "n_original_neg": 798749,
+      "n_adaptive_pos": 69,
+      "n_adaptive_neg": 431,
+      "n_original": 850868,
+      "n_adaptive": 500,
+      "pi_star": 0.06125480683346026,
+      "rho_star": 0.15,
+      "lambda_star": 304.3214555388943,
+      "mu_star": 0.8298787678560394,
+      "lambda_original": 1.0,
+      "mu_legitimate": 1.0,
+      "weighted_phishing_prior": 0.06125480683346026,
+      "adaptive_weight_share": 0.15000000000002836,
+      "weight_mean": 1.0,
+      "weight_min": 0.7132438925562639,
+      "weight_max": 261.5507565011014,
+      "weight_dynamism": 366.7059181729609,
+      "weight_dynamism_before_norm": 366.7059181729608,
+      "branch": "ppaw_exact",
+      "target_prior_match": true,
+      "target_adaptive_share_match": true,
+      "solver_abs_error": 2.836619827917275e-14,
+      "enable_ppaw": true
+    }
+  },
+  "identities": {
+    "weighted_phishing_prior": 0.06125480683346026,
+    "target_phishing_prior": 0.06125480683346026,
+    "prior_abs_error": 0.0,
+    "prior_match": true,
+    "weighted_adaptive_share": 0.15000000000002836,
+    "target_adaptive_share": 0.15,
+    "share_abs_error": 2.836619827917275e-14,
+    "share_match": true,
+    "weight_mean": 1.0,
+    "mean_is_one": true,
+    "normalization_preserves_prior_and_share": true
+  },
+  "candidate_validation_metrics": {
+    "accuracy": 0.9903158171851936,
+    "precision": 0.9729263666149336,
+    "recall": 0.8660015349194168,
+    "f1": 0.9163553678739645,
+    "roc_auc": 0.9745929974628417,
+    "pr_auc": 0.9421075004723128
+  },
+  "promotion": {
+    "candidate_promoted": false,
+    "candidate_rejected": true,
+    "candidate_is_better": false,
+    "reason": "Current model retained",
+    "current_f1": 0.923935911959864,
+    "candidate_f1": 0.9163553678739645,
+    "improvement": -0.007580544085899477
+  },
+  "experiment_a_first_retrain": {
+    "source": "C:/Users/banuj/Downloads/phishing-detection/reports/nb09/rejection_analysis/rejection_events.csv",
+    "rejection_event_id": 1,
+    "tier": "easy",
+    "cycle_index": 1,
+    "row_in_tier": 499,
+    "adaptive_dataset_size": 500,
+    "accuracy": 0.990362827781382,
+    "precision": 0.9705176551251286,
+    "recall": 0.869071373752878,
+    "f1": 0.9169973277188436,
+    "roc_auc": 0.9883099415594852,
+    "pr_auc": null,
+    "pr_auc_note": "Experiment A comparison payload did not persist PR-AUC",
+    "promoted": false,
+    "rejected": true,
+    "cycle_json": "C:/Users/banuj/Downloads/phishing-detection/reports/nb09/adaptive_artefacts/cycles/cycle_20260722T090824479407Z.json"
+  },
+  "delta_vs_experiment_a": {
+    "delta_accuracy": -4.701059618839043e-05,
+    "delta_precision": 0.0024087114898050377,
+    "delta_recall": -0.003069838833461236,
+    "delta_f1": -0.0006419598448790254,
+    "delta_roc_auc": -0.01371694409664348,
+    "delta_pr_auc": null,
+    "delta_pr_auc_note": "Experiment A comparison payload did not persist PR-AUC"
+  },
+  "elapsed_seconds": 14.361575499999162,
+  "readiness": {
+    "implementation_behaved_correctly": true,
+    "weights_reasonable": true,
+    "numerical_stability_issues": false,
+    "experiment_c_ready_for_full_run": true,
+    "notes": [
+      "Branch is ppaw_exact as required for n_A=500 with all cells non-empty.",
+      "\u03c0\u0302_w and \u03c1\u0302_w match targets within \u03b5=1e-6; mean(w)=1.",
+      "Weight dynamism max/min=366.7 is finite and below \u03ba=10000."
+    ]
+  }
+}

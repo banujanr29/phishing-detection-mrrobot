@@ -1,0 +1,11 @@
+{
+  "cycle_processing_time_total": 205.80275729999994,
+  "elapsed_seconds_total": 221.00222099999883,
+  "eval_cadence": 500,
+  "mean_cycle_seconds": 10.290137864999997,
+  "mean_non_retrain_cycle_seconds": 1.5308179000003292,
+  "mean_retrain_cycle_seconds": 11.263395638888849,
+  "n_cycles": 20,
+  "n_samples": 10000,
+  "window_size": 500
+}

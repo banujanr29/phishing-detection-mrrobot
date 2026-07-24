@@ -1,0 +1,122 @@
+{
+  "activity": {
+    "n_cycles": 60,
+    "n_ddap_evaluations": 57,
+    "n_promotions": 9,
+    "n_retrains": 57
+  },
+  "contexts": {
+    "easy": {
+      "class_distribution": {
+        "legitimate_0": 7691,
+        "phishing_1": 2309
+      },
+      "difficulty_score": {
+        "max": 0.2387922673525568,
+        "mean": 0.1388997059751047,
+        "median": 0.1512282852937653,
+        "min": 0.0331574182884581
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.33592291186882467,
+        "mean_novelty_percentile_vs_train": 0.27650404900000003
+      },
+      "phishing_prevalence": 0.2309,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9987046370497905,
+        "mean_uncertainty": 0.0012953629502094812
+      }
+    },
+    "hard": {
+      "class_distribution": {
+        "legitimate_0": 1819,
+        "phishing_1": 8181
+      },
+      "difficulty_score": {
+        "max": 0.7315737836933136,
+        "mean": 0.5019568123375914,
+        "median": 0.4909847330760956,
+        "min": 0.4276039308135153
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.5808120870980061,
+        "mean_novelty_percentile_vs_train": 0.94122891
+      },
+      "phishing_prevalence": 0.8181,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9373152853248173,
+        "mean_uncertainty": 0.06268471467518263
+      }
+    },
+    "medium": {
+      "class_distribution": {
+        "legitimate_0": 7356,
+        "phishing_1": 2644
+      },
+      "difficulty_score": {
+        "max": 0.4276039308135153,
+        "mean": 0.32914783578807977,
+        "median": 0.3215376824519038,
+        "min": 0.2522895114612579
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.38944806455859,
+        "mean_novelty_percentile_vs_train": 0.6497641110000001
+      },
+      "phishing_prevalence": 0.2644,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9914684394238404,
+        "mean_uncertainty": 0.008531560576159558
+      }
+    }
+  },
+  "created_at_utc": "2026-07-24T10:09:40.623005+00:00",
+  "ddap_config": {
+    "decision_threshold": 0.5,
+    "enable_fpr_guard": false,
+    "recent_holdout_size": 500,
+    "rwr_window_size": 10000,
+    "stability_f1_tolerance": 0.004945,
+    "stability_fpr_tolerance": null
+  },
+  "elapsed_seconds": 1008.7663593000034,
+  "promotion_statistics": {
+    "mean_delta_historical_f1": 8.819781468362211e-05,
+    "mean_delta_recent_f1": 0.000565344139110527,
+    "n_evaluations": 57,
+    "n_invalid_leakage": 0,
+    "n_promotions": 9,
+    "n_valid_evaluations": 57,
+    "promotion_rule": "candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta",
+    "recent_holdout_size": 500,
+    "stability_f1_tolerance": 0.004945
+  },
+  "protocol": {
+    "decision_threshold": 0.5,
+    "eval_cadence": 500,
+    "experiment": "E_dev_DDAP",
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "magg_enabled": false,
+    "model_family": "XGBoost",
+    "ppaw_enabled": false,
+    "promotion_rule": "candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta",
+    "random_state": 42,
+    "recent_holdout_size": 500,
+    "rwr_window_size": 10000,
+    "samples_per_tier": 10000,
+    "shuffle": false,
+    "stability_f1_tolerance": 0.004945,
+    "stream_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "total_stream_samples": 30000,
+    "window_size": 500
+  },
+  "report_dir": "reports/experiment_e/dev"
+}

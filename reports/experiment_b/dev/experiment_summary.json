@@ -1,0 +1,274 @@
+{
+  "created_at_utc": "2026-07-22T11:25:56.384250+00:00",
+  "protocol": {
+    "authoritative_model_artefact": "current_model.joblib",
+    "drift_rule": "PSI AND KS AND Performance",
+    "enable_magg": true,
+    "eval_cadence": 500,
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "min_adaptive_growth_for_retrain": 2000,
+    "model_family": "XGBoost",
+    "promotion_rule": "candidate_f1 > current_f1",
+    "random_state": 42,
+    "retrain_corpus": "original_train UNION entire_adaptive_dataset",
+    "shuffle": false,
+    "stream_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "window_size": 500
+  },
+  "validation": {
+    "adaptive_protocol_unchanged": true,
+    "fe_v2_used": true,
+    "feature_matrix_version": "v2",
+    "serving_model_family": "XGBoost",
+    "authoritative_artefact": "current_model.joblib",
+    "stream_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "shuffle": false,
+    "eval_cadence": 500,
+    "window_size": 500,
+    "enable_magg": true,
+    "min_adaptive_growth_for_retrain": 2000,
+    "experiment_label": "B_MAGG_dev",
+    "max_samples_per_tier": 10000,
+    "final_model_version": "v1.0",
+    "n_cycles": 60,
+    "n_retrains": 15,
+    "n_suppressions": 43,
+    "n_promotions": 0
+  },
+  "runtime": {
+    "n_cycles": 60,
+    "total_cycle_processing_seconds": 232.633428799998,
+    "mean_cycle_seconds": 3.8772238133333,
+    "mean_retrain_cycle_seconds": 11.276649793333611,
+    "mean_non_retrain_cycle_seconds": 1.4107484866665294,
+    "sum_retrain_cycle_seconds": 169.14974690000417,
+    "sum_non_retrain_cycle_seconds": 63.483681899993826,
+    "mean_retraining_duration": 9.72739376666638
+  },
+  "gate_statistics": {
+    "enable_magg": true,
+    "gate_threshold": 2000,
+    "n_cycles": 60,
+    "n_gate_checked": 58,
+    "n_drift_detected": 58,
+    "n_retrain_allowed_and_triggered": 15,
+    "n_retrain_suppressed_by_growth_gate": 43,
+    "suppression_rate_among_drift": 0.7413793103448276,
+    "retrain_rate_among_drift": 0.25862068965517243,
+    "suppression_reasons": {
+      "adaptive_growth_below_threshold: growth_since_last_retrain=500 < gate_threshold=2000": 15,
+      "adaptive_growth_below_threshold: growth_since_last_retrain=1000 < gate_threshold=2000": 14,
+      "adaptive_growth_below_threshold: growth_since_last_retrain=1500 < gate_threshold=2000": 14
+    },
+    "by_tier": {
+      "easy": {
+        "n_cycles": 20,
+        "n_drift": 20,
+        "n_retrain": 5,
+        "n_suppressed": 15
+      },
+      "hard": {
+        "n_cycles": 20,
+        "n_drift": 18,
+        "n_retrain": 5,
+        "n_suppressed": 13
+      },
+      "medium": {
+        "n_cycles": 20,
+        "n_drift": 20,
+        "n_retrain": 5,
+        "n_suppressed": 15
+      }
+    }
+  },
+  "retraining_statistics": {
+    "n_retraining_events": 15,
+    "n_promotions": 0,
+    "n_rejections": 15,
+    "n_candidate_created": 15,
+    "final_model_version": "v1.0",
+    "adaptive_dataset_size_final": 30000,
+    "by_tier": {
+      "easy": {
+        "n_retrain": 5,
+        "n_promote": 0,
+        "n_reject": 5,
+        "mean_retraining_duration": 9.156926800000292,
+        "mean_candidate_training_size": 855368.0
+      },
+      "hard": {
+        "n_retrain": 5,
+        "n_promote": 0,
+        "n_reject": 5,
+        "mean_retraining_duration": 10.069704779999665,
+        "mean_candidate_training_size": 875868.0
+      },
+      "medium": {
+        "n_retrain": 5,
+        "n_promote": 0,
+        "n_reject": 5,
+        "mean_retraining_duration": 9.95554971999918,
+        "mean_candidate_training_size": 865368.0
+      }
+    }
+  },
+  "contexts": {
+    "easy": {
+      "class_distribution": {
+        "legitimate_0": 7691,
+        "phishing_1": 2309
+      },
+      "difficulty_score": {
+        "max": 0.2387922673525568,
+        "mean": 0.1388997059751047,
+        "median": 0.1512282852937653,
+        "min": 0.0331574182884581
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.33592291186882467,
+        "mean_novelty_percentile_vs_train": 0.27650404900000003
+      },
+      "phishing_prevalence": 0.2309,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9987046370497905,
+        "mean_uncertainty": 0.0012953629502094812
+      }
+    },
+    "medium": {
+      "class_distribution": {
+        "legitimate_0": 7356,
+        "phishing_1": 2644
+      },
+      "difficulty_score": {
+        "max": 0.4276039308135153,
+        "mean": 0.32914783578807977,
+        "median": 0.3215376824519038,
+        "min": 0.2522895114612579
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.38944806455859,
+        "mean_novelty_percentile_vs_train": 0.6497641110000001
+      },
+      "phishing_prevalence": 0.2644,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9914684394238404,
+        "mean_uncertainty": 0.008531560576159558
+      }
+    },
+    "hard": {
+      "class_distribution": {
+        "legitimate_0": 1819,
+        "phishing_1": 8181
+      },
+      "difficulty_score": {
+        "max": 0.7315737836933136,
+        "mean": 0.5019568123375914,
+        "median": 0.4909847330760956,
+        "min": 0.4276039308135153
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.5808120870980061,
+        "mean_novelty_percentile_vs_train": 0.94122891
+      },
+      "phishing_prevalence": 0.8181,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9373152853248173,
+        "mean_uncertainty": 0.06268471467518263
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "tier": "easy",
+      "phishing_prevalence": 0.2309,
+      "static_f1": 0.0129087779690189,
+      "adaptive_f1": 0.0129087779690189,
+      "static_accuracy": 0.7706,
+      "adaptive_accuracy": 0.7706,
+      "static_precision": 1.0,
+      "adaptive_precision": 1.0,
+      "static_recall": 0.0064963187527068,
+      "adaptive_recall": 0.0064963187527068,
+      "static_pr_auc": 0.2322736901571529,
+      "adaptive_pr_auc": 0.2322736901571529,
+      "static_roc_auc": 0.4882435579228201,
+      "adaptive_roc_auc": 0.4882435579228201,
+      "n_cycles": 20,
+      "n_retrains": 5,
+      "n_promotions": 0,
+      "n_rejections": 5,
+      "delta_accuracy": 0.0,
+      "delta_precision": 0.0,
+      "delta_recall": 0.0,
+      "delta_f1": 0.0,
+      "delta_pr_auc": 0.0,
+      "delta_roc_auc": 0.0
+    },
+    {
+      "tier": "medium",
+      "phishing_prevalence": 0.2644,
+      "static_f1": 0.1619742787625999,
+      "adaptive_f1": 0.1619742787625999,
+      "static_accuracy": 0.7589,
+      "adaptive_accuracy": 0.7589,
+      "static_precision": 1.0,
+      "adaptive_precision": 1.0,
+      "static_recall": 0.0881240544629349,
+      "adaptive_recall": 0.0881240544629349,
+      "static_pr_auc": 0.4309924367335903,
+      "adaptive_pr_auc": 0.4309924367335903,
+      "static_roc_auc": 0.6127948594867137,
+      "adaptive_roc_auc": 0.6127948594867137,
+      "n_cycles": 20,
+      "n_retrains": 5,
+      "n_promotions": 0,
+      "n_rejections": 5,
+      "delta_accuracy": 0.0,
+      "delta_precision": 0.0,
+      "delta_recall": 0.0,
+      "delta_f1": 0.0,
+      "delta_pr_auc": 0.0,
+      "delta_roc_auc": 0.0
+    },
+    {
+      "tier": "hard",
+      "phishing_prevalence": 0.8181,
+      "static_f1": 0.8499163879598662,
+      "adaptive_f1": 0.8499163879598662,
+      "static_accuracy": 0.7846,
+      "adaptive_accuracy": 0.7846,
+      "static_precision": 0.9883325230918814,
+      "adaptive_precision": 0.9883325230918814,
+      "static_recall": 0.7455078841217455,
+      "adaptive_recall": 0.7455078841217455,
+      "static_pr_auc": 0.9735052486406224,
+      "adaptive_pr_auc": 0.9735052486406224,
+      "static_roc_auc": 0.8758682996758537,
+      "adaptive_roc_auc": 0.8758682996758537,
+      "n_cycles": 20,
+      "n_retrains": 5,
+      "n_promotions": 0,
+      "n_rejections": 5,
+      "delta_accuracy": 0.0,
+      "delta_precision": 0.0,
+      "delta_recall": 0.0,
+      "delta_f1": 0.0,
+      "delta_pr_auc": 0.0,
+      "delta_roc_auc": 0.0
+    }
+  ],
+  "report_dir": "reports/experiment_b/dev",
+  "note": "Dev subset validation run (10k/tier). Finalized after path-resolution fix; streaming completed successfully."
+}

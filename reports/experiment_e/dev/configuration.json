@@ -1,0 +1,24 @@
+{
+  "decision_threshold": 0.5,
+  "eval_cadence": 500,
+  "experiment": "E_dev_DDAP",
+  "feature_engineering_contract": "fe_v2_canonical",
+  "feature_matrix_version": "v2",
+  "magg_enabled": false,
+  "model_family": "XGBoost",
+  "ppaw_enabled": false,
+  "promotion_rule": "candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta",
+  "random_state": 42,
+  "recent_holdout_size": 500,
+  "rwr_window_size": 10000,
+  "samples_per_tier": 10000,
+  "shuffle": false,
+  "stability_f1_tolerance": 0.004945,
+  "stream_order": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "total_stream_samples": 30000,
+  "window_size": 500
+}

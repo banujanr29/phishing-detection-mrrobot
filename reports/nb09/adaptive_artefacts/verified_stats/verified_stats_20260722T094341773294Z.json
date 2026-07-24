@@ -1,0 +1,16 @@
+{
+  "artefact_type": "adaptive_verified_sample_stats",
+  "extras": {
+    "window_count": 500
+  },
+  "recorded_at_utc": "2026-07-22T09:43:41.774326+00:00",
+  "stats": {
+    "adaptive_dataset_size": 83599,
+    "prediction_log_count": 83599,
+    "verified_label_negative_count": 66758,
+    "verified_label_positive_count": 16841,
+    "window_count": 500,
+    "window_full": true,
+    "window_size_configured": 500
+  }
+}

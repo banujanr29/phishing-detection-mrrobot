@@ -131,8 +131,14 @@ class AdaptiveDatasetManagerTests(unittest.TestCase):
 class AdaptivePipelineVerificationFlowTests(unittest.TestCase):
     """Tests for ``AdaptiveLearningPipeline.verify_prediction``."""
 
+    def _pipeline(self) -> AdaptiveLearningPipeline:
+        return AdaptiveLearningPipeline(
+            feature_columns=["url_length"],
+            persist_experiment_artefacts=False,
+        )
+
     def test_end_to_end_verify_prediction(self) -> None:
-        pipeline = AdaptiveLearningPipeline.create_default()
+        pipeline = self._pipeline()
         record = pipeline.process_prediction(
             url="https://example.test/login",
             features={"url_length": 40.0},
@@ -147,7 +153,7 @@ class AdaptivePipelineVerificationFlowTests(unittest.TestCase):
         self.assertEqual(pipeline.adaptive_dataset.size(), 1)
 
     def test_duplicate_verify_prediction_does_not_increase_size(self) -> None:
-        pipeline = AdaptiveLearningPipeline.create_default()
+        pipeline = self._pipeline()
         record = pipeline.process_prediction(
             url="https://example.test/login",
             features={"url_length": 40.0},
@@ -160,7 +166,7 @@ class AdaptivePipelineVerificationFlowTests(unittest.TestCase):
         self.assertEqual(pipeline.adaptive_dataset.size(), 1)
 
     def test_invalid_label_raises_and_dataset_unchanged(self) -> None:
-        pipeline = AdaptiveLearningPipeline.create_default()
+        pipeline = self._pipeline()
         record = pipeline.process_prediction(
             url="https://example.test/login",
             features={"url_length": 40.0},

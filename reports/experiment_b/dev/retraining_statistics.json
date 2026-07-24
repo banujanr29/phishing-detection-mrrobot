@@ -1,0 +1,31 @@
+{
+  "n_retraining_events": 15,
+  "n_promotions": 0,
+  "n_rejections": 15,
+  "n_candidate_created": 15,
+  "final_model_version": "v1.0",
+  "adaptive_dataset_size_final": 30000,
+  "by_tier": {
+    "easy": {
+      "n_retrain": 5,
+      "n_promote": 0,
+      "n_reject": 5,
+      "mean_retraining_duration": 9.156926800000292,
+      "mean_candidate_training_size": 855368.0
+    },
+    "hard": {
+      "n_retrain": 5,
+      "n_promote": 0,
+      "n_reject": 5,
+      "mean_retraining_duration": 10.069704779999665,
+      "mean_candidate_training_size": 875868.0
+    },
+    "medium": {
+      "n_retrain": 5,
+      "n_promote": 0,
+      "n_reject": 5,
+      "mean_retraining_duration": 9.95554971999918,
+      "mean_candidate_training_size": 865368.0
+    }
+  }
+}

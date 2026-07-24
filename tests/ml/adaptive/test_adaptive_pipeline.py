@@ -67,6 +67,7 @@ class _StubRetrain:
             },
             "training_size": 10,
             "adaptive_sample_count": 2,
+            "model_family": "XGBoost",
         }
 
 
@@ -125,6 +126,8 @@ class AdaptivePipelineIntegrationTests(unittest.TestCase):
         drift: _StubDrift | None = None,
         retrain: _StubRetrain | None = None,
         comparator: ModelComparator | None = None,
+        enable_magg: bool = False,
+        min_adaptive_growth_for_retrain: int = 2000,
     ) -> AdaptiveLearningPipeline:
         return AdaptiveLearningPipeline(
             prediction_logger=PredictionLogger(),
@@ -136,8 +139,11 @@ class AdaptivePipelineIntegrationTests(unittest.TestCase):
             retraining_engine=retrain or _StubRetrain(),  # type: ignore[arg-type]
             model_comparator=comparator or ModelComparator(),
             version_manager=self.version_manager,
+            persist_experiment_artefacts=False,
             feature_columns=self.features,
             target_column="label",
+            enable_magg=enable_magg,
+            min_adaptive_growth_for_retrain=min_adaptive_growth_for_retrain,
         )
 
     def _fill_window(self, pipeline: AdaptiveLearningPipeline, n: int) -> None:
@@ -338,6 +344,125 @@ class AdaptivePipelineIntegrationTests(unittest.TestCase):
             pipeline.version_manager.get_current_metadata()["version"],
             "v1.0",
         )
+
+    def test_magg_disabled_matches_experiment_a(self) -> None:
+        """With MAGG off, every drift-positive cycle may retrain."""
+        from src.ml.adaptive.config import ENABLE_MAGG, MIN_ADAPTIVE_GROWTH_FOR_RETRAIN
+
+        self.assertFalse(ENABLE_MAGG)
+        self.assertEqual(MIN_ADAPTIVE_GROWTH_FOR_RETRAIN, 2000)
+
+        drift = _StubDrift(_drift_decision(detected=True))
+        retrain = _StubRetrain(f1=0.80)
+        pipeline = self._build(
+            window_size=3,
+            drift=drift,
+            retrain=retrain,
+            enable_magg=False,
+        )
+        self._fill_window(pipeline, 3)
+        first = pipeline.evaluate_adaptive_cycle(
+            self.original,
+            self.validation,
+            baseline_metrics={"f1_score": 0.90},
+        )
+        second = pipeline.evaluate_adaptive_cycle(
+            self.original,
+            self.validation,
+            baseline_metrics={"f1_score": 0.90},
+        )
+        self.assertEqual(retrain.calls, 2)
+        self.assertTrue(first["retraining_triggered"])
+        self.assertTrue(second["retraining_triggered"])
+        # Experiment A: MAGG audit keys must not appear when disabled.
+        self.assertNotIn("gate_checked", first)
+        self.assertNotIn("suppression_reason", first)
+        self.assertNotIn("retrain_suppressed_by_growth_gate", first)
+        self.assertIsNone(pipeline.last_retrain_attempt_adaptive_size)
+        self.assertEqual(drift.calls, 2)
+
+    def test_magg_suppresses_retrain_until_growth(self) -> None:
+        """With MAGG on, second drift cycle is suppressed until growth >= G."""
+        drift = _StubDrift(_drift_decision(detected=True))
+        retrain = _StubRetrain(f1=0.80)
+        pipeline = self._build(
+            window_size=3,
+            drift=drift,
+            retrain=retrain,
+            enable_magg=True,
+            min_adaptive_growth_for_retrain=2000,
+        )
+        self._fill_window(pipeline, 3)
+        first = pipeline.evaluate_adaptive_cycle(
+            self.original,
+            self.validation,
+            baseline_metrics={"f1_score": 0.90},
+        )
+        self.assertTrue(first["drift_detected"])
+        self.assertTrue(first["retraining_triggered"])
+        self.assertFalse(first["retrain_suppressed_by_growth_gate"])
+        self.assertEqual(retrain.calls, 1)
+        # Pre-checkpoint audit: first attempt has no prior size / growth.
+        self.assertIsNone(first.get("last_retrain_adaptive_size"))
+        self.assertIsNone(first.get("growth_since_last_retrain"))
+        self.assertEqual(pipeline.last_retrain_attempt_adaptive_size, 3)
+
+        suppressed = pipeline.evaluate_adaptive_cycle(
+            self.original,
+            self.validation,
+            baseline_metrics={"f1_score": 0.90},
+        )
+        self.assertTrue(suppressed["drift_detected"])
+        self.assertFalse(suppressed["retraining_triggered"])
+        self.assertTrue(suppressed["retrain_suppressed_by_growth_gate"])
+        self.assertFalse(suppressed["candidate_created"])
+        self.assertEqual(retrain.calls, 1)
+        self.assertEqual(drift.calls, 2)
+        self.assertTrue(suppressed["gate_checked"])
+        self.assertFalse(suppressed["retrain_allowed"])
+        self.assertTrue(suppressed["retrain_suppressed_by_growth_gate"])
+        self.assertIn("adaptive_growth_below_threshold", str(suppressed["suppression_reason"]))
+        self.assertEqual(
+            suppressed["drift_reason"], "Adaptive retraining recommended"
+        )
+
+        # Grow adaptive dataset by >= G without requiring window refill.
+        start = pipeline.adaptive_dataset.size()
+        for index in range(2000):
+            record = pipeline.process_prediction(
+                url=f"https://example.test/magg/{index}",
+                features={"feat_a": float(index), "feat_b": float(index % 2)},
+                prediction=index % 2,
+                probability=0.8 if index % 2 else 0.2,
+                model_version="v0",
+            )
+            pipeline.verify_prediction(record, true_label=index % 2)
+        self.assertGreaterEqual(pipeline.adaptive_dataset.size() - start, 2000)
+
+        allowed = pipeline.evaluate_adaptive_cycle(
+            self.original,
+            self.validation,
+            baseline_metrics={"f1_score": 0.90},
+        )
+        self.assertTrue(allowed["drift_detected"])
+        self.assertTrue(allowed["retraining_triggered"])
+        self.assertFalse(allowed["retrain_suppressed_by_growth_gate"])
+        self.assertEqual(retrain.calls, 2)
+        self.assertEqual(
+            pipeline.last_retrain_attempt_adaptive_size,
+            pipeline.adaptive_dataset.size(),
+        )
+        # Logged growth is the pre-checkpoint value that authorised the retrain.
+        self.assertGreaterEqual(int(allowed["growth_since_last_retrain"]), 2000)
+        self.assertEqual(allowed.get("last_retrain_adaptive_size"), 3)
+        self.assertIsNotNone(allowed.get("retraining_duration"))
+        self.assertGreater(float(allowed["retraining_duration"]), 0.0)
+        self.assertEqual(allowed.get("candidate_training_size"), 10)
+        self.assertIn("f1_score", allowed.get("candidate_validation_metrics") or {})
+        self.assertTrue(allowed["gate_checked"])
+        self.assertTrue(allowed["retrain_allowed"])
+        self.assertFalse(allowed["retrain_suppressed_by_growth_gate"])
+        self.assertIsNone(allowed.get("suppression_reason"))
 
 
 if __name__ == "__main__":

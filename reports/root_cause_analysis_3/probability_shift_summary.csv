@@ -1,0 +1,2 @@
+deployed_val_precision,candidate_val_precision,deployed_val_recall,candidate_val_recall,precision_delta,recall_delta,hard_regime_mean_delta_f1,hard_regime_mean_fn_reduction_per_500,hard_regime_mean_fp_increase_per_500,hard_overlap_fraction_mean
+0.9770665753893548,0.9603361344537816,0.8762854950115119,0.8770529547198772,-0.016730440935573188,0.0007674597083653367,0.014020245759332571,9.5,0.8888888888888888,1.0

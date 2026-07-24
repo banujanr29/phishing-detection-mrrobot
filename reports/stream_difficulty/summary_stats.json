@@ -1,0 +1,68 @@
+{
+  "created_at_utc": "2026-07-22T08:42:50.522296+00:00",
+  "difficulty_score": {
+    "max": 0.7458007043933869,
+    "mean": 0.32025127125727887,
+    "min": 0.03315741828845814,
+    "p25": 0.20091025242386384,
+    "p50": 0.32153768245190384,
+    "p75": 0.4801126092791557,
+    "std": 0.1609342059909653
+  },
+  "elapsed_seconds": 16.804422300000624,
+  "error_rate": 0.18883352064293135,
+  "external_dataset": "datasets/raw/urls/PhiUSIIL_Phishing_URL_Dataset.csv",
+  "feature_engineering_contract": "fe_v2_canonical",
+  "feature_extraction_seconds": 8.848862000000736,
+  "feature_matrix_version": "v2",
+  "figures": [
+    "reports/stream_difficulty/figures/difficulty_component_distributions.png"
+  ],
+  "fit_summary": {
+    "n_estimators": 200,
+    "n_train_fit": 100000,
+    "n_train_full": 850868,
+    "random_state": 42,
+    "subsample_policy": "stratified_subsample"
+  },
+  "inference_seconds": 0.17116700000042329,
+  "isolation_forest_novelty": {
+    "max": 0.8406798327105723,
+    "mean": 0.4378628554229284,
+    "min": 0.3282781672734313,
+    "p25": 0.33778870261432803,
+    "p50": 0.3911722655196548,
+    "p75": 0.5048520296152434,
+    "std": 0.12381065639502847
+  },
+  "model_authority": "models/deployed/current_model.joblib",
+  "n_samples": 235795,
+  "novelty_percentile_vs_train": {
+    "max": 1.0,
+    "mean": 0.6184278704383044,
+    "min": 0.06489,
+    "p25": 0.40045,
+    "p50": 0.63897,
+    "p75": 0.91663,
+    "std": 0.2958166233180666
+  },
+  "output_csv": "reports/stream_difficulty/sample_difficulty_scores.csv",
+  "prediction_confidence": {
+    "max": 1.0,
+    "mean": 0.9779253279237468,
+    "min": 0.5009307265281677,
+    "p25": 0.9954126384109259,
+    "p50": 0.9985751634230837,
+    "p75": 0.9991810501669534,
+    "std": 0.07041791095707377
+  },
+  "uncertainty": {
+    "max": 0.4990692734718323,
+    "mean": 0.02207467207625321,
+    "min": 0.0,
+    "p25": 0.0008189498330466449,
+    "p50": 0.0014248365769162774,
+    "p75": 0.004587361589074135,
+    "std": 0.07041791095707377
+  }
+}

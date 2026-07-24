@@ -192,7 +192,10 @@ class AdaptivePipelinePredictionFlowTests(unittest.TestCase):
     """Tests for ``AdaptiveLearningPipeline.process_prediction``."""
 
     def test_process_prediction_stores_record(self) -> None:
-        pipeline = AdaptiveLearningPipeline.create_default()
+        pipeline = AdaptiveLearningPipeline(
+            feature_columns=["url_length"],
+            persist_experiment_artefacts=False,
+        )
         record = pipeline.process_prediction(
             url="https://example.test/login",
             features={"url_length": 40.0},

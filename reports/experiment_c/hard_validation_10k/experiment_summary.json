@@ -1,0 +1,352 @@
+{
+  "conclusion": {
+    "evidence_notes": [
+      "Mean paired \u0394F1 (PPAW \u2212 Exp A) at matched Hard row_in_tier: -0.013475102868400412",
+      "Mean candidate F1 PPAW=0.9038544932690655 vs Exp A=0.917329596137466",
+      "Mean \u0394F1 vs deployed: PPAW=-0.02008141869079842 vs Exp A=-0.006606315822398006",
+      "Promotions: 0",
+      "Experiment A Hard first 10k occurred after Easy+Medium accumulation (adaptive_n \u2248 157k+). This validation is Hard-isolated (adaptive starts empty)."
+    ],
+    "q1_ppaw_improves_candidate_quality_on_hard": false,
+    "q2_rejection_margins_smaller_than_experiment_a": false,
+    "q3_any_promotions": false,
+    "q4_evidence_ppaw_helping_before_full_exp_c": false
+  },
+  "context": {
+    "class_distribution": {
+      "legitimate_0": 1819,
+      "phishing_1": 8181
+    },
+    "difficulty_score": {
+      "max": 0.7315737836933136,
+      "mean": 0.5019568123375914,
+      "median": 0.4909847330760956,
+      "min": 0.4276039308135153
+    },
+    "n_samples": 10000,
+    "novelty": {
+      "mean_isolation_forest_novelty": 0.5808120870980061,
+      "mean_novelty_percentile_vs_train": 0.94122891
+    },
+    "phishing_prevalence": 0.8181,
+    "uncertainty": {
+      "mean_prediction_confidence": 0.9373152853248173,
+      "mean_uncertainty": 0.06268471467518263
+    }
+  },
+  "created_at_utc": "2026-07-22T13:53:32.596028+00:00",
+  "experiment_a_hard_10k": {
+    "activity": {
+      "adaptive_cycles": 20,
+      "drift_positive_cycles": 18,
+      "promotions": 0,
+      "rejections": 18,
+      "retraining_events": 18
+    },
+    "candidate_f1": {
+      "max": 0.9179194469008762,
+      "mean": 0.917329596137466,
+      "median": 0.9173453322173921,
+      "min": 0.9165596919127086,
+      "n": 18
+    },
+    "delta_f1_vs_deployed": {
+      "best_improvement": -0.0060164650589877855,
+      "mean": -0.006606315822398006,
+      "median": -0.006590579742471847,
+      "n": 18,
+      "worst_degradation": -0.007376220047155435
+    },
+    "n_samples": 10000,
+    "prediction_metrics": {
+      "accuracy": 0.7846,
+      "confusion_matrix": [
+        [
+          1747,
+          72
+        ],
+        [
+          2082,
+          6099
+        ]
+      ],
+      "f1": 0.8499163879598662,
+      "false_negative": 2082,
+      "false_positive": 72,
+      "n_samples": 10000,
+      "pr_auc": 0.9735052486406225,
+      "precision": 0.9883325230918814,
+      "recall": 0.7455078841217455,
+      "roc_auc": 0.8758682996758537,
+      "true_negative": 1747,
+      "true_positive": 6099
+    },
+    "protocol_note": "Experiment A Hard first 10k occurred after Easy+Medium accumulation (adaptive_n \u2248 157k+). This validation is Hard-isolated (adaptive starts empty)."
+  },
+  "label": "experiment_c_hard_validation_10k",
+  "official_experiment_c": false,
+  "paired_candidate_f1_delta": {
+    "best_improvement": -0.01148254297782525,
+    "mean_delta_f1": -0.013475102868400412,
+    "median_delta_f1": -0.013324927228789307,
+    "n_paired": 18,
+    "worst_degradation": -0.015320810607781121
+  },
+  "post_adaptation": {
+    "activity": {
+      "final_adaptive_dataset_size": 10000,
+      "n_cycles_evaluated": 20,
+      "n_promotions": 0,
+      "n_rejections": 18,
+      "n_retraining_events": 18,
+      "tier_wall_seconds": 216.5609943999989
+    },
+    "arm": "A1_adaptive_post_tier",
+    "context": {
+      "class_distribution": {
+        "legitimate_0": 1819,
+        "phishing_1": 8181
+      },
+      "difficulty_score": {
+        "max": 0.7315737836933136,
+        "mean": 0.5019568123375914,
+        "median": 0.4909847330760956,
+        "min": 0.4276039308135153
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.5808120870980061,
+        "mean_novelty_percentile_vs_train": 0.94122891
+      },
+      "phishing_prevalence": 0.8181,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9373152853248173,
+        "mean_uncertainty": 0.06268471467518263
+      }
+    },
+    "metrics": {
+      "accuracy": 0.7846,
+      "confusion_matrix": [
+        [
+          1747,
+          72
+        ],
+        [
+          2082,
+          6099
+        ]
+      ],
+      "f1": 0.8499163879598662,
+      "false_negative": 2082,
+      "false_positive": 72,
+      "mean_confidence": 0.9373152853248173,
+      "n_samples": 10000,
+      "pr_auc": 0.9735052486406225,
+      "precision": 0.9883325230918814,
+      "predicted_phishing_rate": 0.6171,
+      "recall": 0.7455078841217455,
+      "roc_auc": 0.8758682996758537,
+      "true_negative": 1747,
+      "true_positive": 6099
+    },
+    "model_version": "v1.0",
+    "tier": "hard"
+  },
+  "ppaw_statistics": {
+    "adaptive_weight_share": {
+      "max": 0.1500000000004014,
+      "mean": 0.1500000000002095,
+      "median": 0.15000000000023006,
+      "min": 0.15000000000000085,
+      "n": 18,
+      "std": 1.3461878560133367e-13
+    },
+    "branch_counts": {
+      "ppaw_exact": 18
+    },
+    "fallback_usage": {
+      "ppaw_class_only": 0,
+      "ppaw_exact": 18,
+      "uniform": 0
+    },
+    "lambda_star": {
+      "max": 376.56397981550253,
+      "mean": 125.67402523962157,
+      "median": 92.59602327764446,
+      "min": 52.10459815756006,
+      "n": 18,
+      "std": 85.2793174786865
+    },
+    "mu_star": {
+      "max": 0.1736187846629745,
+      "mean": 0.13592323381493193,
+      "median": 0.1300656843643463,
+      "min": 0.12715817828967602,
+      "n": 18,
+      "std": 0.011845908226841397
+    },
+    "n_retrain_with_ppaw_log": 18,
+    "prior_match_rate": 1.0,
+    "share_match_rate": 1.0,
+    "target_adaptive_share": 0.15,
+    "target_prior": 0.06125480683346026,
+    "weight_dynamism": {
+      "max": 2168.912658537965,
+      "mean": 883.123376955768,
+      "median": 711.8430403562784,
+      "min": 409.73205865864054,
+      "n": 18,
+      "std": 487.18460986137467
+    },
+    "weighted_phishing_prior": {
+      "max": 0.06125480683346028,
+      "mean": 0.06125480683346026,
+      "median": 0.06125480683346027,
+      "min": 0.06125480683346025,
+      "n": 18,
+      "std": 1.2347852199093419e-17
+    }
+  },
+  "pre_adaptation": {
+    "arm": "A1_adaptive_pre_tier",
+    "context": {
+      "class_distribution": {
+        "legitimate_0": 1819,
+        "phishing_1": 8181
+      },
+      "difficulty_score": {
+        "max": 0.7315737836933136,
+        "mean": 0.5019568123375914,
+        "median": 0.4909847330760956,
+        "min": 0.4276039308135153
+      },
+      "n_samples": 10000,
+      "novelty": {
+        "mean_isolation_forest_novelty": 0.5808120870980061,
+        "mean_novelty_percentile_vs_train": 0.94122891
+      },
+      "phishing_prevalence": 0.8181,
+      "uncertainty": {
+        "mean_prediction_confidence": 0.9373152853248173,
+        "mean_uncertainty": 0.06268471467518263
+      }
+    },
+    "metrics": {
+      "accuracy": 0.7846,
+      "confusion_matrix": [
+        [
+          1747,
+          72
+        ],
+        [
+          2082,
+          6099
+        ]
+      ],
+      "f1": 0.8499163879598662,
+      "false_negative": 2082,
+      "false_positive": 72,
+      "mean_confidence": 0.9373152853248173,
+      "n_samples": 10000,
+      "pr_auc": 0.9735052486406225,
+      "precision": 0.9883325230918814,
+      "predicted_phishing_rate": 0.6171,
+      "recall": 0.7455078841217455,
+      "roc_auc": 0.8758682996758537,
+      "true_negative": 1747,
+      "true_positive": 6099
+    },
+    "model_version": "v1.0",
+    "tier": "hard"
+  },
+  "prediction_metric_deltas_vs_exp_a": {
+    "delta_accuracy": 0.0,
+    "delta_f1": 0.0,
+    "delta_pr_auc": 0.0,
+    "delta_precision": 0.0,
+    "delta_recall": 0.0,
+    "delta_roc_auc": 0.0
+  },
+  "prediction_metrics": {
+    "accuracy": 0.7846,
+    "confusion_matrix": [
+      [
+        1747,
+        72
+      ],
+      [
+        2082,
+        6099
+      ]
+    ],
+    "f1": 0.8499163879598662,
+    "false_negative": 2082,
+    "false_positive": 72,
+    "n_samples": 10000,
+    "pr_auc": 0.9735052486406225,
+    "precision": 0.9883325230918814,
+    "recall": 0.7455078841217455,
+    "roc_auc": 0.8758682996758537,
+    "true_negative": 1747,
+    "true_positive": 6099
+  },
+  "promotion_statistics": {
+    "any_promotion": false,
+    "final_model_version": "v1.0",
+    "initial_model_version": "v1.0",
+    "promotion_rate_among_retrains": 0.0,
+    "promotions": 0,
+    "rejections": 18
+  },
+  "protocol": {
+    "adaptive_strategy": "PPAW-Exact only",
+    "authoritative_model_artefact": "current_model.joblib",
+    "drift_rule": "PSI AND KS AND Performance",
+    "eval_cadence": 500,
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "model_family": "XGBoost",
+    "ppaw_min_adaptive_rows": 500,
+    "ppaw_target_adaptive_share": 0.15,
+    "ppaw_target_prior": 0.06125480683346026,
+    "ppaw_weight_dynamism_cap": 10000.0,
+    "promotion_rule": "candidate_f1 > current_f1",
+    "random_state": 42,
+    "retrain_corpus": "original_train UNION entire_adaptive_dataset",
+    "window_size": 500
+  },
+  "report_dir": "reports/experiment_c/hard_validation_10k",
+  "retraining_statistics": {
+    "adaptive_cycles": 20,
+    "best_delta_f1_vs_deployed": -0.018549227908034482,
+    "drift_positive_cycles": 18,
+    "final_adaptive_dataset_size": 10000,
+    "final_model_version": "v1.0",
+    "mean_candidate_f1": 0.9038544932690655,
+    "mean_delta_f1_vs_deployed": -0.02008141869079842,
+    "median_candidate_f1": 0.9038776587932404,
+    "median_delta_f1_vs_deployed": -0.02005825316662352,
+    "promotions": 0,
+    "rejections": 18,
+    "retraining_events": 18,
+    "worst_delta_f1_vs_deployed": -0.022245954208807817
+  },
+  "runtime_statistics": {
+    "cycle_processing_time_total": 205.80275729999994,
+    "elapsed_seconds_total": 221.00222099999883,
+    "eval_cadence": 500,
+    "mean_cycle_seconds": 10.290137864999997,
+    "mean_non_retrain_cycle_seconds": 1.5308179000003292,
+    "mean_retrain_cycle_seconds": 11.263395638888849,
+    "n_cycles": 20,
+    "n_samples": 10000,
+    "window_size": 500
+  },
+  "scope": {
+    "magg_enabled": false,
+    "n_samples": 10000,
+    "ppaw_enabled": true,
+    "stop_after": "10_000th Hard sample",
+    "tier": "hard"
+  }
+}

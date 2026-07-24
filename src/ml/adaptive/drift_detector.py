@@ -4,6 +4,11 @@
 consumes ``PSICalculator``, ``KSTestCalculator``, and ``PerformanceMonitor``
 and applies the research decision rule for whether adaptive retraining should
 be recommended.
+
+Frozen decision rule (Notebook 09)
+----------------------------------
+Adaptive retraining is recommended only when PSI drift, KS significance, and
+performance degradation are all observed together (conjunctive AND).
 """
 
 from __future__ import annotations

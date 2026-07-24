@@ -2,6 +2,12 @@
 
 This module performs metric comparison only. It does not train, deploy,
 persist, or version models.
+
+Frozen promotion rule (Notebook 09)
+-----------------------------------
+Promotion is determined solely by validation / reference F1-score:
+``candidate_f1 > current_f1``. Accuracy, precision, recall, and ROC-AUC are
+reported for transparency only.
 """
 
 from __future__ import annotations

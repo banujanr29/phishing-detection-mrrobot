@@ -1,0 +1,36 @@
+{
+  "enable_magg": true,
+  "gate_threshold": 2000,
+  "n_cycles": 60,
+  "n_gate_checked": 58,
+  "n_drift_detected": 58,
+  "n_retrain_allowed_and_triggered": 15,
+  "n_retrain_suppressed_by_growth_gate": 43,
+  "suppression_rate_among_drift": 0.7413793103448276,
+  "retrain_rate_among_drift": 0.25862068965517243,
+  "suppression_reasons": {
+    "adaptive_growth_below_threshold: growth_since_last_retrain=500 < gate_threshold=2000": 15,
+    "adaptive_growth_below_threshold: growth_since_last_retrain=1000 < gate_threshold=2000": 14,
+    "adaptive_growth_below_threshold: growth_since_last_retrain=1500 < gate_threshold=2000": 14
+  },
+  "by_tier": {
+    "easy": {
+      "n_cycles": 20,
+      "n_drift": 20,
+      "n_retrain": 5,
+      "n_suppressed": 15
+    },
+    "hard": {
+      "n_cycles": 20,
+      "n_drift": 18,
+      "n_retrain": 5,
+      "n_suppressed": 13
+    },
+    "medium": {
+      "n_cycles": 20,
+      "n_drift": 20,
+      "n_retrain": 5,
+      "n_suppressed": 15
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "method": "percentile_bootstrap_deployed_validation_f1",
+  "model": "models/deployed/current_model.joblib",
+  "evaluation_set": "datasets/ml/validation.csv",
+  "feature_protocol": "FE v2 MODEL_FEATURE_COLUMNS (same as adaptive retraining_engine)",
+  "n_bootstrap": 2000,
+  "random_seed": 42,
+  "point_f1": 0.917112,
+  "bootstrap_f1_mean": 0.917089,
+  "bootstrap_f1_std": 0.002558,
+  "bootstrap_f1_p2_5": 0.912167,
+  "bootstrap_f1_p97_5": 0.922118,
+  "proposed_delta": 0.004945,
+  "delta_definition": "point_f1 - bootstrap_2.5th_percentile",
+  "note": "Computed BEFORE any Experiment E candidate results. Uses live deployed predictions on the frozen validation split (106,359 rows). Metadata-stored F1 (0.923936) reflects NB08 test evaluation; adaptive code paths score validation.csv directly at 0.917112 — DDAP evaluates both models live on the same frame."
+}

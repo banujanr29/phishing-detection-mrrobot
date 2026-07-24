@@ -54,9 +54,11 @@ def _build_pipeline(*, window_size: int) -> AdaptiveLearningPipeline:
         sliding_window=SlidingWindowManager(window_size=window_size),
         drift_detector=DriftDetector(),
         performance_monitor=PerformanceMonitor(),
-        retraining_engine=RetrainingEngine(),
+        retraining_engine=RetrainingEngine(enable_ppaw=False),
         model_comparator=ModelComparator(),
         version_manager=VersionManager(),
+        persist_experiment_artefacts=False,
+        feature_columns=["url_length"],
     )
 
 
@@ -149,7 +151,7 @@ class AdaptivePipelineSlidingWindowTests(unittest.TestCase):
         return pipeline.verify_prediction(record, true_label=true_label)
 
     def test_pipeline_integration_helpers(self) -> None:
-        pipeline = AdaptiveLearningPipeline.create_default()
+        pipeline = _build_pipeline(window_size=WINDOW_SIZE)
         self.assertEqual(pipeline.window_size(), WINDOW_SIZE)
         self.assertEqual(pipeline.get_recent_verified_samples(), [])
 
@@ -165,7 +167,7 @@ class AdaptivePipelineSlidingWindowTests(unittest.TestCase):
         self.assertEqual(recent[0]["verified_label"], 1)
 
     def test_duplicate_verify_does_not_duplicate_window(self) -> None:
-        pipeline = AdaptiveLearningPipeline.create_default()
+        pipeline = _build_pipeline(window_size=WINDOW_SIZE)
         record = pipeline.process_prediction(
             url="https://example.test/dup",
             features={"url_length": 40.0},

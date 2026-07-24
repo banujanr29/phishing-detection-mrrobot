@@ -1,0 +1,43 @@
+{
+  "document": "docs/NB09_Evaluation_Plan.md",
+  "created_at_utc": "2026-07-22",
+  "streams_frozen": true,
+  "adaptive_protocol_unchanged": true,
+  "primary_confound": {
+    "phishing_prevalence": {
+      "easy": 0.19758521100777363,
+      "medium": 0.234751520394921,
+      "hard": 0.851980966436805
+    },
+    "static_error_rate": {
+      "easy": 0.1956386213565058,
+      "medium": 0.2021298251863915,
+      "hard": 0.1687320288048042
+    },
+    "warning": "Hard has lowest static error but highest phishing prevalence; do not rank tiers by Accuracy."
+  },
+  "primary_research_metrics": [
+    "within_tier_delta_f1_adaptive_minus_static",
+    "within_tier_delta_recall",
+    "within_tier_delta_pr_auc",
+    "n_retrains_per_tier",
+    "n_promotions_per_tier",
+    "drift_trigger_composition"
+  ],
+  "supporting_metrics": [
+    "accuracy",
+    "precision",
+    "roc_auc",
+    "confusion_matrix",
+    "fp_fn",
+    "class_distribution",
+    "novelty_uncertainty_confidence",
+    "window_stats",
+    "adaptive_dataset_size",
+    "candidate_validation_metrics"
+  ],
+  "experimental_arms": [
+    "A0_static_champion",
+    "A1_adaptive_frozen_protocol"
+  ]
+}

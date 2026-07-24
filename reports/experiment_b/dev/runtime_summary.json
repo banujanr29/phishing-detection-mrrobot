@@ -1,0 +1,32 @@
+{
+  "runtime": {
+    "n_cycles": 60,
+    "total_cycle_processing_seconds": 232.633428799998,
+    "mean_cycle_seconds": 3.8772238133333,
+    "mean_retrain_cycle_seconds": 11.276649793333611,
+    "mean_non_retrain_cycle_seconds": 1.4107484866665294,
+    "sum_retrain_cycle_seconds": 169.14974690000417,
+    "sum_non_retrain_cycle_seconds": 63.483681899993826,
+    "mean_retraining_duration": 9.72739376666638
+  },
+  "by_tier": [
+    {
+      "tier": "easy",
+      "n_cycles": 20,
+      "sum_seconds": 73.60945140000149,
+      "mean_seconds": 3.6804725700000747
+    },
+    {
+      "tier": "hard",
+      "n_cycles": 20,
+      "sum_seconds": 80.27693189999991,
+      "mean_seconds": 4.013846594999995
+    },
+    {
+      "tier": "medium",
+      "n_cycles": 20,
+      "sum_seconds": 78.7470454999966,
+      "mean_seconds": 3.93735227499983
+    }
+  ]
+}

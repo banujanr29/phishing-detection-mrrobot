@@ -1,0 +1,17 @@
+section,metric,experiment_a_hard_10k,ppaw_hard_validation_10k,delta
+activity,adaptive_cycles,20.0,20.0,0.0
+activity,drift_positive_cycles,18.0,18.0,0.0
+activity,retraining_events,18.0,18.0,0.0
+activity,promotions,0.0,0.0,0.0
+activity,rejections,18.0,18.0,0.0
+prediction_metrics,accuracy,0.7846,0.7846,0.0
+prediction_metrics,precision,0.9883325230918814,0.9883325230918814,0.0
+prediction_metrics,recall,0.7455078841217455,0.7455078841217455,0.0
+prediction_metrics,f1,0.8499163879598662,0.8499163879598662,0.0
+prediction_metrics,roc_auc,0.8758682996758537,0.8758682996758537,0.0
+prediction_metrics,pr_auc,0.9735052486406225,0.9735052486406225,0.0
+candidate_quality,mean_candidate_f1,0.917329596137466,0.9038544932690655,-0.01347510286840048
+candidate_quality,mean_delta_f1_paired_by_row,0.0,-0.013475102868400412,-0.013475102868400412
+candidate_quality,median_delta_f1_paired_by_row,0.0,-0.013324927228789307,-0.013324927228789307
+candidate_quality,best_improvement_paired,,-0.01148254297782525,-0.01148254297782525
+candidate_quality,worst_degradation_paired,,-0.015320810607781121,-0.015320810607781121

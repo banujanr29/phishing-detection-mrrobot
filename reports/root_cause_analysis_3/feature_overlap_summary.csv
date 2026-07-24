@@ -1,0 +1,9 @@
+metric,value
+hard_rows,10000.0
+hard_unique_feature_vectors,4216.0
+pct_hard_vectors_in_original_train,0.6258
+pct_val_vectors_in_original_train,0.9870156733327692
+validation_unique_vectors,3702.0
+train_unique_vectors,15685.0
+label_conflicts_hard_vs_train_shared_vectors,257.0
+shared_vector_conflict_rate,0.20188531029065201

@@ -1,0 +1,15 @@
+{
+  "adaptive_cycles": 20,
+  "best_delta_f1_vs_deployed": -0.018549227908034482,
+  "drift_positive_cycles": 18,
+  "final_adaptive_dataset_size": 10000,
+  "final_model_version": "v1.0",
+  "mean_candidate_f1": 0.9038544932690655,
+  "mean_delta_f1_vs_deployed": -0.02008141869079842,
+  "median_candidate_f1": 0.9038776587932404,
+  "median_delta_f1_vs_deployed": -0.02005825316662352,
+  "promotions": 0,
+  "rejections": 18,
+  "retraining_events": 18,
+  "worst_delta_f1_vs_deployed": -0.022245954208807817
+}

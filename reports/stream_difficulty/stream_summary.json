@@ -1,0 +1,112 @@
+{
+  "created_at_utc": "2026-07-22T08:49:08.827283+00:00",
+  "notes": [
+    "Tertile partition of difficulty_score; no manual thresholds.",
+    "Within-tier order preserves original sample_index (no shuffle).",
+    "Adaptive learning / FE v2 / XGBoost were not modified."
+  ],
+  "outputs": {
+    "easy_stream": "reports/stream_difficulty/easy_stream.csv",
+    "hard_stream": "reports/stream_difficulty/hard_stream.csv",
+    "medium_stream": "reports/stream_difficulty/medium_stream.csv"
+  },
+  "partition": {
+    "partition_strategy": "difficulty_score_tertiles",
+    "percentile_cuts": {
+      "p33": 0.2387922673525568,
+      "p66": 0.4276039308135153
+    },
+    "shuffle": false,
+    "tie_policy": "rank(method='first') then qcut into 3 equal-count tiers",
+    "within_tier_order": "ascending sample_index (original external order preserved)"
+  },
+  "source_scores": "reports/stream_difficulty/sample_difficulty_scores.csv",
+  "streams": {
+    "easy": {
+      "average_novelty_percentile_vs_train": 0.2651412404737974,
+      "average_novelty_score": 0.3352227259748461,
+      "average_prediction_confidence": 0.9986716544515647,
+      "average_uncertainty": 0.0013283455484352162,
+      "class_distribution": {
+        "legitimate_0": 63069,
+        "phishing_1": 15530,
+        "phishing_rate": 0.19758521100777363
+      },
+      "error_rate": 0.1956386213565058,
+      "max_difficulty": 0.2387922673525568,
+      "mean_difficulty": 0.1332347930111163,
+      "median_difficulty": 0.1273229539237916,
+      "min_difficulty": 0.0331574182884581,
+      "n_samples": 78599,
+      "predicted_phishing_rate": 0.0019465896512678277,
+      "sample_index_range": {
+        "max": 235788,
+        "min": 3,
+        "monotonic_increasing": true
+      },
+      "tier": "easy"
+    },
+    "hard": {
+      "average_novelty_percentile_vs_train": 0.9465209179622892,
+      "average_novelty_score": 0.5903484258738492,
+      "average_prediction_confidence": 0.9432986972621991,
+      "average_uncertainty": 0.056701302737800816,
+      "class_distribution": {
+        "legitimate_0": 11634,
+        "phishing_1": 66964,
+        "phishing_rate": 0.851980966436805
+      },
+      "error_rate": 0.1687320288048042,
+      "max_difficulty": 0.7458007043933869,
+      "mean_difficulty": 0.501611110350045,
+      "median_difficulty": 0.4911008975201845,
+      "min_difficulty": 0.4276039308135153,
+      "n_samples": 78598,
+      "predicted_phishing_rate": 0.6954375429400239,
+      "sample_index_range": {
+        "max": 235793,
+        "min": 0,
+        "monotonic_increasing": true
+      },
+      "tier": "hard"
+    },
+    "medium": {
+      "average_novelty_percentile_vs_train": 0.643625947734039,
+      "average_novelty_score": 0.3880187203073829,
+      "average_prediction_confidence": 0.9918053681025853,
+      "average_uncertainty": 0.008194631897414532,
+      "class_distribution": {
+        "legitimate_0": 60147,
+        "phishing_1": 18451,
+        "phishing_rate": 0.234751520394921
+      },
+      "error_rate": 0.2021298251863915,
+      "max_difficulty": 0.4276039308135153,
+      "mean_difficulty": 0.3259102898157268,
+      "median_difficulty": 0.3215376824519038,
+      "min_difficulty": 0.2387922673525568,
+      "n_samples": 78598,
+      "predicted_phishing_rate": 0.03262169520852948,
+      "sample_index_range": {
+        "max": 235794,
+        "min": 1,
+        "monotonic_increasing": true
+      },
+      "tier": "medium"
+    }
+  },
+  "validation": {
+    "counts": {
+      "easy": 78599,
+      "hard": 78598,
+      "medium": 78598
+    },
+    "equal_count_tertiles": false,
+    "mean_difficulty_sequence": {
+      "easy": 0.1332347930111163,
+      "hard": 0.501611110350045,
+      "medium": 0.3259102898157268
+    },
+    "mean_difficulty_strictly_increasing": true
+  }
+}

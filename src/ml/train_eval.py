@@ -229,6 +229,8 @@ def train_model(
     model: BaseEstimator,
     X_train: pd.DataFrame | np.ndarray,
     y_train: pd.Series | np.ndarray,
+    *,
+    sample_weight: np.ndarray | pd.Series | None = None,
 ) -> tuple[BaseEstimator, float]:
     """Fit a cloned estimator and measure training time.
 
@@ -236,6 +238,8 @@ def train_model(
         model: Unfitted estimator instance.
         X_train: Training features (already scaled when required).
         y_train: Training labels.
+        sample_weight: Optional per-row weights (e.g. Experiment C PPAW).
+            When ``None``, behaviour is identical to the unweighted path.
 
     Returns:
         ``(fitted_model, training_seconds)``.
@@ -253,7 +257,18 @@ def train_model(
     )
     start = time.perf_counter()
     try:
-        estimator.fit(X_train, y)
+        if sample_weight is None:
+            estimator.fit(X_train, y)
+        else:
+            weights = np.asarray(sample_weight, dtype=float).ravel()
+            if weights.shape[0] != y.shape[0]:
+                raise TrainEvalError(
+                    "sample_weight length "
+                    f"{weights.shape[0]} does not match y length {y.shape[0]}."
+                )
+            estimator.fit(X_train, y, sample_weight=weights)
+    except TrainEvalError:
+        raise
     except Exception as exc:  # noqa: BLE001
         raise TrainEvalError(
             f"Training failed for {type(model).__name__}: {exc}"

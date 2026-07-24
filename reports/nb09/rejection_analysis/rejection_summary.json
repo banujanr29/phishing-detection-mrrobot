@@ -1,0 +1,115 @@
+{
+  "created_at_utc": "2026-07-22T10:55:43.157288+00:00",
+  "assumptions": {
+    "promotion_rule": "candidate_f1 > current_f1 (strict)",
+    "comparison_source": "reports/nb09/cycles/cycles_{tier}.csv",
+    "pr_auc_in_comparison_payload": false,
+    "pr_auc_note": "Frozen RetrainingEngine / ModelComparator payloads do not persist PR-AUC for candidates; PR-AUC deltas are therefore unavailable without re-training (which this analysis deliberately does not do)."
+  },
+  "summary": {
+    "n_retraining_events": 336,
+    "n_promotions": 0,
+    "n_rejections": 336,
+    "promotion_rule": "candidate_f1 > current_f1",
+    "candidates_consistently_underperformed_on_f1": true,
+    "any_exact_f1_ties": false,
+    "any_near_ties_abs_le_eps": false,
+    "near_tie_eps": 0.0001,
+    "average_delta_f1": -0.00690920698230435,
+    "average_delta_precision": -0.007671154620017833,
+    "average_delta_recall": -0.00624657384058763,
+    "average_delta_roc_auc": -0.009362071865604499,
+    "average_delta_pr_auc": null,
+    "delta_f1": {
+      "mean": -0.00690920698230435,
+      "std": 0.00046456958304423525,
+      "min": -0.011346838325659747,
+      "max": -0.0060164650589877855,
+      "median": -0.0068777554719327005,
+      "p05": -0.00727599457102468,
+      "p95": -0.0064201429157106915,
+      "n_positive": 0,
+      "n_zero": 0,
+      "n_negative": 336
+    },
+    "delta_precision": {
+      "mean": -0.007671154620017833,
+      "std": 0.0030656170095503883,
+      "min": -0.03462994415468601,
+      "max": -0.005574217498233391,
+      "median": -0.0067152471974096795,
+      "p05": -0.011072079825008296,
+      "p95": -0.006064516363960215,
+      "n_positive": 0,
+      "n_zero": 0,
+      "n_negative": 336
+    },
+    "delta_recall": {
+      "mean": -0.00624657384058763,
+      "std": 0.0021508935799388496,
+      "min": -0.008288564850345348,
+      "max": 0.008288564850345348,
+      "median": -0.007060629316960831,
+      "p05": -0.007828089025326168,
+      "p95": -0.0028012279355333902,
+      "n_positive": 6,
+      "n_zero": 2,
+      "n_negative": 328
+    },
+    "delta_roc_auc": {
+      "mean": -0.009362071865604499,
+      "std": 0.00254250126199138,
+      "min": -0.014278124219138877,
+      "max": -0.002852253813723782,
+      "median": -0.009291850620813558,
+      "p05": -0.013008119604418777,
+      "p95": -0.00450945493388738,
+      "n_positive": 0,
+      "n_zero": 0,
+      "n_negative": 336
+    },
+    "rejection_margin_distribution": {
+      "deficit_0.005_to_0.007": 229,
+      "deficit_0.007_to_0.010": 104,
+      "deficit_gt_0.010": 3,
+      "deficit_eps_to_0.005": 0,
+      "near_tie_non_positive": 0,
+      "would_promote_positive": 0
+    },
+    "dominant_failure_mode_counts": {
+      "f1_lost_both_sides_recall_larger_deficit": 218,
+      "f1_lost_both_sides_precision_larger_deficit": 110,
+      "f1_lost_despite_recall_gain_precision_drop_dominates": 6,
+      "f1_lost_precision_only": 2
+    },
+    "by_tier": {
+      "easy": {
+        "n_rejections": 157,
+        "average_delta_f1": -0.006866927618250093,
+        "average_delta_recall": -0.006501410268317577,
+        "average_delta_precision": -0.007272181479721309,
+        "mean_retraining_duration_seconds": 12.11684102866233
+      },
+      "medium": {
+        "n_rejections": 157,
+        "average_delta_f1": -0.006897069940661629,
+        "average_delta_recall": -0.006743868876820243,
+        "average_delta_precision": -0.007038282046344508,
+        "mean_retraining_duration_seconds": 13.75793476178338
+      },
+      "hard": {
+        "n_rejections": 22,
+        "average_delta_f1": -0.00729754224114186,
+        "average_delta_recall": -0.0008790902114002423,
+        "average_delta_precision": -0.015034780851529927,
+        "mean_retraining_duration_seconds": 15.5020108045457
+      }
+    },
+    "interpretation": {
+      "verdict": "Every candidate was rejected because validation F1 was strictly below the deployed F1; there were no F1 ties and no near-ties (eps=0.0001).",
+      "secondary_pattern": "Candidates typically underperformed on precision, recall, and ROC-AUC together; a minority improved recall but still lost F1 because precision fell."
+    }
+  },
+  "n_events": 336,
+  "table_path": "reports/nb09/rejection_analysis/rejection_events.csv"
+}

@@ -71,10 +71,17 @@ class VersionManagerTests(unittest.TestCase):
         self.assertIsNone(metadata["previous_version"])
         self.assertEqual(metadata["training_size"], len(self.train_v1))
         self.assertTrue(self.manager.current_model_path.exists())
+        self.assertTrue(self.manager.champion_mirror_path.exists())
+        self.assertEqual(
+            self.manager.current_model_path.stat().st_size,
+            self.manager.champion_mirror_path.stat().st_size,
+        )
         self.assertTrue(self.manager.current_metadata_path.exists())
         self.assertTrue(self.manager.current_baseline_path.exists())
         self.assertTrue(self.manager.versioned_baseline_path("v1.0").exists())
         self.assertEqual(list(self.archive_dir.iterdir()), [])
+        self.assertEqual(metadata["model_family"], "XGBoost")
+        self.assertEqual(metadata["authoritative_model_artefact"], "current_model.joblib")
 
         loaded = self.manager.get_current_model()
         self.assertTrue(hasattr(loaded, "predict"))

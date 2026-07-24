@@ -1,0 +1,12 @@
+{
+  "max_delta_f1": -0.006325034653292261,
+  "mean_delta_f1": -0.00679727502709973,
+  "median_delta_f1": -0.006816897133646749,
+  "min_delta_f1": -0.0072894964070086,
+  "n_candidates": 58,
+  "n_promotions": 0,
+  "n_rejections": 58,
+  "n_retrains": 58,
+  "promotion_rule": "candidate_f1 > current_f1",
+  "std_delta_f1": 0.00026030247582616207
+}
