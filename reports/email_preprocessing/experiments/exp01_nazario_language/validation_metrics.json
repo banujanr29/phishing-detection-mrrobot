@@ -1,0 +1,457 @@
+{
+  "primary_independent": {
+    "overall_accuracy_secondary": 0.9951648351648351,
+    "english_precision": 1.0,
+    "english_recall": 0.9923457901846016,
+    "english_f1": 0.9961581920903955,
+    "non_english_precision": 0.8450704225352113,
+    "non_english_recall": 1.0,
+    "non_english_f1": 0.916030534351145,
+    "false_english_count": 0,
+    "false_non_english_count": 11,
+    "abstention_count": 6,
+    "abstention_rate": 0.00263042525208242,
+    "confusion_matrix_labels": [
+      "ENGLISH",
+      "CONFIRMED_NON_ENGLISH",
+      "UNCERTAIN"
+    ],
+    "confusion_matrix": [
+      [
+        2204,
+        11,
+        6
+      ],
+      [
+        0,
+        60,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "supplementary_nazario_lineage": {
+    "overall_accuracy_secondary": 0.9519519519519519,
+    "english_precision": 0.9924406047516199,
+    "english_recall": 0.9445015416238438,
+    "english_f1": 0.9678778304370721,
+    "non_english_precision": 0.4383561643835616,
+    "non_english_recall": 0.7804878048780488,
+    "non_english_f1": 0.5614035087719298,
+    "false_english_count": 7,
+    "false_non_english_count": 41,
+    "abstention_count": 15,
+    "abstention_rate": 0.014792899408284023,
+    "confusion_matrix_labels": [
+      "ENGLISH",
+      "CONFIRMED_NON_ENGLISH",
+      "UNCERTAIN"
+    ],
+    "confusion_matrix": [
+      [
+        919,
+        41,
+        13
+      ],
+      [
+        7,
+        32,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "selected_policy": {
+    "policy_name": "english_conf_ge_0.70",
+    "english_min_confidence": 0.7,
+    "non_english_min_confidence": 0.0,
+    "insufficient_content_uncertain": true
+  },
+  "policy_selection_reason": "Selected english_conf_ge_0.70 because it limits false-English admissions to 0 while maintaining English precision 1.0000, English recall 0.9923, and abstention rate 0.0026.",
+  "primary_per_language_errors": [
+    {
+      "explicit_language": "no",
+      "record_count": 29,
+      "classified_english": 0,
+      "classified_non_english": 29,
+      "abstained": 0,
+      "correctly_detected_language": 29
+    },
+    {
+      "explicit_language": "ja",
+      "record_count": 15,
+      "classified_english": 0,
+      "classified_non_english": 15,
+      "abstained": 0,
+      "correctly_detected_language": 15
+    },
+    {
+      "explicit_language": "hu",
+      "record_count": 5,
+      "classified_english": 0,
+      "classified_non_english": 5,
+      "abstained": 0,
+      "correctly_detected_language": 5
+    },
+    {
+      "explicit_language": "fr",
+      "record_count": 4,
+      "classified_english": 0,
+      "classified_non_english": 4,
+      "abstained": 0,
+      "correctly_detected_language": 4
+    },
+    {
+      "explicit_language": "bn",
+      "record_count": 2,
+      "classified_english": 0,
+      "classified_non_english": 2,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "ar",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "ca",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "de",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "uk",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "zh-cn",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    }
+  ],
+  "primary_length_band_analysis": {
+    "quantile_33": 930.4000000000001,
+    "quantile_66": 1789.6000000000004,
+    "bands": {
+      "long": {
+        "record_count": 776,
+        "metrics": {
+          "overall_accuracy_secondary": 0.9935567010309279,
+          "english_precision": 1.0,
+          "english_recall": 0.9934725848563969,
+          "english_f1": 0.9967256057629339,
+          "non_english_precision": 0.6666666666666666,
+          "non_english_recall": 1.0,
+          "non_english_f1": 0.8,
+          "false_english_count": 0,
+          "false_non_english_count": 5,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "confusion_matrix_labels": [
+            "ENGLISH",
+            "CONFIRMED_NON_ENGLISH",
+            "UNCERTAIN"
+          ],
+          "confusion_matrix": [
+            [
+              761,
+              5,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "medium": {
+        "record_count": 752,
+        "metrics": {
+          "overall_accuracy_secondary": 0.9973404255319149,
+          "english_precision": 1.0,
+          "english_recall": 0.9972972972972973,
+          "english_f1": 0.9986468200270636,
+          "non_english_precision": 0.8571428571428571,
+          "non_english_recall": 1.0,
+          "non_english_f1": 0.9230769230769231,
+          "false_english_count": 0,
+          "false_non_english_count": 2,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "confusion_matrix_labels": [
+            "ENGLISH",
+            "CONFIRMED_NON_ENGLISH",
+            "UNCERTAIN"
+          ],
+          "confusion_matrix": [
+            [
+              738,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "short": {
+        "record_count": 753,
+        "metrics": {
+          "overall_accuracy_secondary": 0.9946452476572959,
+          "english_precision": 1.0,
+          "english_recall": 0.986013986013986,
+          "english_f1": 0.9929577464788732,
+          "non_english_precision": 0.9047619047619048,
+          "non_english_recall": 1.0,
+          "non_english_f1": 0.95,
+          "false_english_count": 0,
+          "false_non_english_count": 4,
+          "abstention_count": 6,
+          "abstention_rate": 0.00796812749003984,
+          "confusion_matrix_labels": [
+            "ENGLISH",
+            "CONFIRMED_NON_ENGLISH",
+            "UNCERTAIN"
+          ],
+          "confusion_matrix": [
+            [
+              705,
+              4,
+              6
+            ],
+            [
+              0,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "primary_noise_subgroup_analysis": {
+    "rfc2047_decoded": {
+      "record_count": 0
+    },
+    "html_stripped": {
+      "record_count": 98,
+      "metrics": {
+        "overall_accuracy_secondary": 0.9897959183673469,
+        "english_precision": 1.0,
+        "english_recall": 0.9896907216494846,
+        "english_f1": 0.9948186528497409,
+        "non_english_precision": 0.5,
+        "non_english_recall": 1.0,
+        "non_english_f1": 0.6666666666666666,
+        "false_english_count": 0,
+        "false_non_english_count": 1,
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "confusion_matrix_labels": [
+          "ENGLISH",
+          "CONFIRMED_NON_ENGLISH",
+          "UNCERTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            96,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "empty_subject": {
+      "record_count": 2,
+      "metrics": {
+        "overall_accuracy_secondary": 1.0,
+        "english_precision": 1.0,
+        "english_recall": 1.0,
+        "english_f1": 1.0,
+        "non_english_precision": 0.0,
+        "non_english_recall": 0.0,
+        "non_english_f1": 0.0,
+        "false_english_count": 0,
+        "false_non_english_count": 0,
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "confusion_matrix_labels": [
+          "ENGLISH",
+          "CONFIRMED_NON_ENGLISH",
+          "UNCERTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "insufficient_content": {
+      "record_count": 0
+    }
+  },
+  "supplementary_per_language_errors": [
+    {
+      "explicit_language": "pt",
+      "record_count": 11,
+      "classified_english": 0,
+      "classified_non_english": 10,
+      "abstained": 1,
+      "correctly_detected_language": 5
+    },
+    {
+      "explicit_language": "fr",
+      "record_count": 8,
+      "classified_english": 3,
+      "classified_non_english": 4,
+      "abstained": 1,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "da",
+      "record_count": 7,
+      "classified_english": 0,
+      "classified_non_english": 7,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "sv",
+      "record_count": 4,
+      "classified_english": 1,
+      "classified_non_english": 3,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "es",
+      "record_count": 3,
+      "classified_english": 0,
+      "classified_non_english": 3,
+      "abstained": 0,
+      "correctly_detected_language": 3
+    },
+    {
+      "explicit_language": "de",
+      "record_count": 2,
+      "classified_english": 0,
+      "classified_non_english": 2,
+      "abstained": 0,
+      "correctly_detected_language": 2
+    },
+    {
+      "explicit_language": "vi",
+      "record_count": 2,
+      "classified_english": 0,
+      "classified_non_english": 2,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "cy",
+      "record_count": 1,
+      "classified_english": 1,
+      "classified_non_english": 0,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "it",
+      "record_count": 1,
+      "classified_english": 1,
+      "classified_non_english": 0,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "lt",
+      "record_count": 1,
+      "classified_english": 1,
+      "classified_non_english": 0,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "nl",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    }
+  ],
+  "validation_gate_result": "VALIDATION_ACCEPTED",
+  "validation_gate_reason": "Validated procedure is sufficiently conservative for Nazario English eligibility (false_english=0, english_precision=1.0000, english_recall=0.9923, non_english_recall=1.0000, abstention_rate=0.0026)."
+}

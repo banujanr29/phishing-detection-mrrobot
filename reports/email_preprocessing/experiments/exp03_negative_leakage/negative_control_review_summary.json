@@ -1,0 +1,509 @@
+{
+  "experiment_id": "EXP_EMAIL_03",
+  "annotation_version": "exp03_negative_control_annotation_v1",
+  "execution_timestamp_utc": "2026-07-26T18:58:47+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "primary_reference_evidence": {
+    "review_sample_sha256": "af25a67209257f196004f8ce30a362ed7fe81c42469ffac519eae0e16a2b9d24",
+    "annotated_sha256": "63997a2d3c301d58ab1f7eb9e7e22422e592307b55aeeb68108d5022a34c1369",
+    "documented_prior_review_sample_sha256": "2d8c110c57ad8ba2b95d08196cfbcf8a77b23768fc141cf6eb723d738265ca5d",
+    "label_counts": {
+      "SAME_CONTENT_OR_TEMPLATE_STRONG": 116,
+      "RELATED_CONTENT_OR_TEMPLATE": 12,
+      "NOT_RELATED": 1,
+      "AMBIGUOUS": 21
+    }
+  },
+  "frozen_control_sample": {
+    "path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_control_pair_sample.csv",
+    "rows": 70,
+    "unique_pair_id": 70,
+    "sha256": "60fdd6b4027af6a3467ad874c77af1d5e2ed0577897aff94b0fb190323923ef0",
+    "sampling_seed": 45,
+    "overlap_with_primary_150": 0,
+    "stratum_distribution": {
+      "lower_boundary_probe": 22,
+      "same_subtype_spam_spam": 14,
+      "relaxed_blocking_probe": 14,
+      "below_threshold_probe": 9,
+      "same_source_hard_negative": 3,
+      "same_theme_different_template": 3,
+      "ham_spam_conflict_probe": 2,
+      "enron_ham_workplace_probe": 1,
+      "same_subtype_ham_ham": 1,
+      "cross_source_probe": 1
+    }
+  },
+  "pairs_successfully_resolved": 70,
+  "unresolved_record_ids": [],
+  "total_pairs": 70,
+  "sampling_seed": 45,
+  "label_counts": {
+    "AMBIGUOUS": 12,
+    "NOT_RELATED": 33,
+    "RELATED_CONTENT_OR_TEMPLATE": 8,
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": 17
+  },
+  "label_counts_by_sampling_stratum": {
+    "AMBIGUOUS": {
+      "below_threshold_probe": 3,
+      "cross_source_probe": 0,
+      "enron_ham_workplace_probe": 0,
+      "ham_spam_conflict_probe": 0,
+      "lower_boundary_probe": 6,
+      "relaxed_blocking_probe": 3,
+      "same_source_hard_negative": 0,
+      "same_subtype_ham_ham": 0,
+      "same_subtype_spam_spam": 0,
+      "same_theme_different_template": 0
+    },
+    "NOT_RELATED": {
+      "below_threshold_probe": 5,
+      "cross_source_probe": 0,
+      "enron_ham_workplace_probe": 1,
+      "ham_spam_conflict_probe": 0,
+      "lower_boundary_probe": 1,
+      "relaxed_blocking_probe": 5,
+      "same_source_hard_negative": 3,
+      "same_subtype_ham_ham": 1,
+      "same_subtype_spam_spam": 14,
+      "same_theme_different_template": 3
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "below_threshold_probe": 1,
+      "cross_source_probe": 0,
+      "enron_ham_workplace_probe": 0,
+      "ham_spam_conflict_probe": 0,
+      "lower_boundary_probe": 3,
+      "relaxed_blocking_probe": 4,
+      "same_source_hard_negative": 0,
+      "same_subtype_ham_ham": 0,
+      "same_subtype_spam_spam": 0,
+      "same_theme_different_template": 0
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "below_threshold_probe": 0,
+      "cross_source_probe": 1,
+      "enron_ham_workplace_probe": 0,
+      "ham_spam_conflict_probe": 2,
+      "lower_boundary_probe": 12,
+      "relaxed_blocking_probe": 2,
+      "same_source_hard_negative": 0,
+      "same_subtype_ham_ham": 0,
+      "same_subtype_spam_spam": 0,
+      "same_theme_different_template": 0
+    }
+  },
+  "label_counts_by_subtype_pair": {
+    "AMBIGUOUS": {
+      "HAM_HAM": 2,
+      "HAM_SPAM": 0,
+      "SPAM_SPAM": 10
+    },
+    "NOT_RELATED": {
+      "HAM_HAM": 9,
+      "HAM_SPAM": 0,
+      "SPAM_SPAM": 24
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "HAM_HAM": 3,
+      "HAM_SPAM": 0,
+      "SPAM_SPAM": 5
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "HAM_HAM": 3,
+      "HAM_SPAM": 2,
+      "SPAM_SPAM": 12
+    }
+  },
+  "label_counts_by_source_scope": {
+    "AMBIGUOUS": {
+      "cross_source": 0,
+      "within_source": 12
+    },
+    "NOT_RELATED": {
+      "cross_source": 0,
+      "within_source": 33
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "cross_source": 0,
+      "within_source": 8
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "cross_source": 1,
+      "within_source": 16
+    }
+  },
+  "label_counts_by_similarity_band": {
+    "AMBIGUOUS": {
+      "0.20_0.30": 2,
+      "0.30_0.40": 6,
+      "0.40_0.50": 0,
+      "0.70_0.80": 0,
+      "lt_0.20": 4
+    },
+    "NOT_RELATED": {
+      "0.20_0.30": 15,
+      "0.30_0.40": 5,
+      "0.40_0.50": 1,
+      "0.70_0.80": 0,
+      "lt_0.20": 12
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "0.20_0.30": 3,
+      "0.30_0.40": 4,
+      "0.40_0.50": 0,
+      "0.70_0.80": 0,
+      "lt_0.20": 1
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "0.20_0.30": 2,
+      "0.30_0.40": 12,
+      "0.40_0.50": 2,
+      "0.70_0.80": 1,
+      "lt_0.20": 0
+    }
+  },
+  "blind_similarity_diagnostics": {
+    "NOT_RELATED": {
+      "count": 33,
+      "min_similarity": 0.08046,
+      "median_similarity": 0.237288,
+      "max_similarity": 0.402439
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "count": 17,
+      "min_similarity": 0.263764,
+      "median_similarity": 0.343511,
+      "max_similarity": 0.7125
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "count": 8,
+      "min_similarity": 0.111111,
+      "median_similarity": 0.282539,
+      "max_similarity": 0.325424
+    },
+    "AMBIGUOUS": {
+      "count": 12,
+      "min_similarity": 0.116279,
+      "median_similarity": 0.2969035,
+      "max_similarity": 0.347458
+    }
+  },
+  "not_related_similarity_distribution": {
+    "count": 33,
+    "min_similarity": 0.08046,
+    "median_similarity": 0.237288,
+    "max_similarity": 0.402439
+  },
+  "strong_similarity_distribution": {
+    "count": 17,
+    "min_similarity": 0.263764,
+    "median_similarity": 0.343511,
+    "max_similarity": 0.7125
+  },
+  "highest_similarity_not_related_examples": [
+    {
+      "pair_id": "negative_control:ceas_08:020565::ceas_08:020225",
+      "similarity": 0.402439,
+      "sampling_stratum": "same_subtype_spam_spam",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:030571::ceas_08:023541",
+      "similarity": 0.381579,
+      "sampling_stratum": "same_theme_different_template",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:008177::ceas_08:029200",
+      "similarity": 0.330508,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Independent spam advertisements with different subjects and bodies; overlap limited to generic promotional language."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:020647::ceas_08:021002",
+      "similarity": 0.329412,
+      "sampling_stratum": "same_subtype_spam_spam",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:023553::ceas_08:021131",
+      "similarity": 0.325581,
+      "sampling_stratum": "same_source_hard_negative",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:012063::ceas_08:009443",
+      "similarity": 0.314607,
+      "sampling_stratum": "same_subtype_spam_spam",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:011441::ceas_08:011864",
+      "similarity": 0.295455,
+      "sampling_stratum": "below_threshold_probe",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:012473::ceas_08:014594",
+      "similarity": 0.284314,
+      "sampling_stratum": "relaxed_blocking_probe",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:029660::ceas_08:032331",
+      "similarity": 0.272727,
+      "sampling_stratum": "same_subtype_spam_spam",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:008286::ceas_08:011542",
+      "similarity": 0.265957,
+      "sampling_stratum": "same_subtype_spam_spam",
+      "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+    }
+  ],
+  "lowest_similarity_strong_examples": [
+    {
+      "pair_id": "negative_control:ceas_08:031970::ceas_08:032017",
+      "similarity": 0.263764,
+      "sampling_stratum": "relaxed_blocking_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:012096::ceas_08:013187",
+      "similarity": 0.264706,
+      "sampling_stratum": "relaxed_blocking_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:004397::ceas_08:017248",
+      "similarity": 0.333333,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:006750::ceas_08:028351",
+      "similarity": 0.337662,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:027900::ceas_08:028138",
+      "similarity": 0.341463,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:028351::ceas_08:028415",
+      "similarity": 0.342105,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:006750::ceas_08:012951",
+      "similarity": 0.342105,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:006750::ceas_08:007144",
+      "similarity": 0.342105,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:000463::ceas_08:025737",
+      "similarity": 0.343511,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    },
+    {
+      "pair_id": "negative_control:ceas_08:006718::ceas_08:028138",
+      "similarity": 0.345679,
+      "sampling_stratum": "lower_boundary_probe",
+      "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+    }
+  ],
+  "ham_spam_conflict_diagnostics": {
+    "ham_spam_pair_count_in_control_sample": 2,
+    "negative_label_semantic_conflict_count": 2,
+    "pairs": [
+      {
+        "pair_id": "negative_control:ceas_08:003025::ceas_08:005508",
+        "similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM"
+      },
+      {
+        "pair_id": "negative_control:ceas_08:004315::ceas_08:018305",
+        "similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM"
+      }
+    ]
+  },
+  "combined_reference_evidence": {
+    "primary_150_label_counts": {
+      "SAME_CONTENT_OR_TEMPLATE_STRONG": 116,
+      "RELATED_CONTENT_OR_TEMPLATE": 12,
+      "NOT_RELATED": 1,
+      "AMBIGUOUS": 21
+    },
+    "control_label_counts": {
+      "AMBIGUOUS": 12,
+      "NOT_RELATED": 33,
+      "RELATED_CONTENT_OR_TEMPLATE": 8,
+      "SAME_CONTENT_OR_TEMPLATE_STRONG": 17
+    },
+    "combined_label_counts": {
+      "SAME_CONTENT_OR_TEMPLATE_STRONG": 133,
+      "RELATED_CONTENT_OR_TEMPLATE": 20,
+      "NOT_RELATED": 34,
+      "AMBIGUOUS": 33
+    }
+  },
+  "negative_reference_evidence": {
+    "status": "READY_FOR_THRESHOLD_ANALYSIS",
+    "combined_not_related_count": 34,
+    "combined_strong_count": 133,
+    "combined_related_count": 20,
+    "combined_ambiguous_count": 33,
+    "control_not_related_count": 33,
+    "control_not_related_strata_covered": 8,
+    "control_not_related_similarity_min": 0.08046,
+    "control_not_related_similarity_median": 0.237288,
+    "control_not_related_similarity_max": 0.402439,
+    "has_mid_band_not_related_in_control": true,
+    "has_high_similarity_not_related_in_control": true,
+    "reasoning": "Combined primary and control reference annotations now provide sufficient genuine NOT_RELATED evidence across multiple hard-negative strata and similarity regions, alongside retained STRONG and RELATED references for false-split estimation.",
+    "insufficiency_reasons": []
+  },
+  "quality_audit": {
+    "high_similarity_not_related": [
+      {
+        "pair_id": "negative_control:ceas_08:020565::ceas_08:020225",
+        "similarity": 0.402439,
+        "sampling_stratum": "same_subtype_spam_spam",
+        "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:030571::ceas_08:023541",
+        "similarity": 0.381579,
+        "sampling_stratum": "same_theme_different_template",
+        "review_basis": "Different subjects with limited body overlap; similarity reflects generic source vocabulary rather than template identity."
+      }
+    ],
+    "ambiguous_cases": [
+      {
+        "pair_id": "negative_control:ceas_08:009486::ceas_08:009502",
+        "similarity": 0.347458,
+        "similarity_band": "0.30_0.40",
+        "sampling_stratum": "lower_boundary_probe",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:009486::ceas_08:024361",
+        "similarity": 0.336,
+        "similarity_band": "0.30_0.40",
+        "sampling_stratum": "lower_boundary_probe",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:009502::ceas_08:024361",
+        "similarity": 0.344538,
+        "similarity_band": "0.30_0.40",
+        "sampling_stratum": "lower_boundary_probe",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:002280::ceas_08:015189",
+        "similarity": 0.328,
+        "similarity_band": "0.30_0.40",
+        "sampling_stratum": "lower_boundary_probe",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:009502::ceas_08:024248",
+        "similarity": 0.336134,
+        "similarity_band": "0.30_0.40",
+        "sampling_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:024248::ceas_08:024361",
+        "similarity": 0.314961,
+        "similarity_band": "0.30_0.40",
+        "sampling_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:005725::ceas_08:030698",
+        "similarity": 0.278846,
+        "similarity_band": "0.20_0.30",
+        "sampling_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:006717::ceas_08:026505",
+        "similarity": 0.190476,
+        "similarity_band": "lt_0.20",
+        "sampling_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:009030::ceas_08:029506",
+        "similarity": 0.21573,
+        "similarity_band": "0.20_0.30",
+        "sampling_stratum": "relaxed_blocking_probe",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:038862::ceas_08:028313",
+        "similarity": 0.169492,
+        "similarity_band": "lt_0.20",
+        "sampling_stratum": "below_threshold_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:030898::ceas_08:010860",
+        "similarity": 0.116279,
+        "similarity_band": "lt_0.20",
+        "sampling_stratum": "below_threshold_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_control:ceas_08:030875::ceas_08:000901",
+        "similarity": 0.170732,
+        "similarity_band": "lt_0.20",
+        "sampling_stratum": "below_threshold_probe",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      }
+    ]
+  },
+  "threshold_selected": null,
+  "exp03_status": "NEGATIVE_CONTROL_REVIEW_COMPLETE_THRESHOLD_PENDING",
+  "annotation_integrity": {
+    "rows": 70,
+    "unique_pair_id": 70,
+    "missing_review_label": 0,
+    "missing_review_basis": 0,
+    "allowed_labels_only": true
+  },
+  "control_sample": {
+    "path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_control_pair_sample.csv",
+    "rows": 70,
+    "sha256": "60fdd6b4027af6a3467ad874c77af1d5e2ed0577897aff94b0fb190323923ef0"
+  },
+  "annotated_control_artifact": {
+    "path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_control_pair_annotated_v1.csv",
+    "rows": 70,
+    "sha256": "ccf360360b67f889079ae6097b6346d0b0d0c3e841d65caade2cc82b90468a31"
+  }
+}

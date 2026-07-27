@@ -1,0 +1,16 @@
+dataset_name,label_field,original_value,count,proportion
+nazario,label,1,1565,1.0
+phishfuzzer_original_seed_v1,Type,Phishing,1126,0.3412121212121212
+phishfuzzer_original_seed_v1,Type,Valid,1100,0.3333333333333333
+phishfuzzer_original_seed_v1,Type,Spam,1074,0.32545454545454544
+spamassassin,label,0,4091,0.7042520227233603
+spamassassin,label,1,1718,0.2957479772766397
+ceas_08,label,1,21842,0.5578484956837104
+ceas_08,label,0,17312,0.4421515043162895
+enron_csv,label,0,15791,0.5304867806631505
+enron_csv,label,1,13976,0.46951321933684953
+ling,label,0,2401,0.8398041273172437
+ling,label,1,458,0.1601958726827562
+nigerian_fraud,label,1,3332,1.0
+phishing_validation_emails,Email Type,Safe Email,1000,0.5
+phishing_validation_emails,Email Type,Phishing Email,1000,0.5

@@ -1,0 +1,7 @@
+variant_name,parameters,candidate_pair_count,increase_over_baseline_600,overlap_with_baseline,new_candidate_pairs,reviewed_strong_recovered,reviewed_strong_total,reviewed_related_recovered,reviewed_related_total,reviewed_combined_recovered,reviewed_combined_total,reviewed_not_related_introduced,reviewed_ambiguous_introduced,runtime_seconds,graph_edge_count_at_threshold_0_30,graph_largest_component_at_threshold_0_30,graph_components_gt_5,graph_components_gt_10
+baseline,{},600,0,600,0,120,120,35,40,155,160,0,0,0.627,600,26,9,3
+relaxed_shared_2,{'min_shared_shingles': 2},691,91,600,91,120,120,36,40,156,160,0,0,0.711,691,26,10,3
+broader_rare_df_16,{'max_rare_df': 16},840,240,600,240,120,120,36,40,156,160,0,4,0.797,840,26,9,4
+relaxed_posting_24,{'max_posting_list': 24},600,0,600,0,120,120,35,40,155,160,0,0,0.699,600,26,9,3
+combined_relaxed,"{'min_shared_shingles': 2, 'max_rare_df': 16, 'max_posting_list': 24}",870,270,600,270,120,120,38,40,158,160,0,4,0.794,870,26,10,4
+subject_exact_blocking,{},99,-501,94,5,30,120,0,40,30,160,0,0,0.116,99,5,0,0

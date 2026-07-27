@@ -1,0 +1,1856 @@
+{
+  "experiment_id": "EXP_EMAIL_02",
+  "experiment_name": "CAMPAIGN_GROUPING_VALIDATION",
+  "experiment_version": "1.5.0",
+  "execution_timestamp_utc": "2026-07-26T14:35:15+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "working_manifest_verification": {
+    "path": "datasets/processed/emails/email_record_manifest_v1_working.csv",
+    "sha256": "dbe88fbca66c21dcfdde7c7b2140223278d9fe5da15ca43a6571b51eedc2403a",
+    "row_count": 87786,
+    "unique_email_id": 87786,
+    "unique_source_record_id": 87786
+  },
+  "positive_population": {
+    "total": 1493,
+    "nazario": 1437,
+    "phishfuzzer_clear": 56
+  },
+  "near_duplicate_method": {
+    "text_representation": "conservative_normalize(subject) + newline + conservative_normalize(body)",
+    "normalization": "NFKC casefold, whitespace collapse (conservative_normalize)",
+    "tokenization": "word-level 5-gram shingles; short text -> single __token__ shingle",
+    "similarity_measure": "Jaccard index over shingle sets (symmetric)",
+    "blocking_strategy": "rare-shingle inverted index (1 < document frequency <= 8)",
+    "min_shared_blocking_shingles": 3,
+    "exploratory_min_jaccard": 0.3,
+    "candidate_generation_version": "email_near_dup_candidates_v1",
+    "subject_body_combined": true,
+    "empty_short_handling": "empty -> no shingles; very short -> single token shingle"
+  },
+  "similarity_distribution": {
+    "candidate_pair_count": 600,
+    "min": 0.3,
+    "median": 0.625,
+    "quartiles": {
+      "0.25": 0.44526975,
+      "0.5": 0.625,
+      "0.75": 0.7659055
+    },
+    "high_percentiles": {
+      "0.9": 0.8875642,
+      "0.95": 0.9294104499999999,
+      "0.99": 0.971014
+    },
+    "max": 1.0,
+    "counts_at_or_above_threshold": {
+      "0.6": 317,
+      "0.7": 212,
+      "0.75": 164,
+      "0.8": 126,
+      "0.85": 89,
+      "0.9": 50,
+      "0.95": 20
+    }
+  },
+  "similarity_band_counts": [
+    {
+      "similarity_band": "borderline",
+      "pair_count": 105
+    },
+    {
+      "similarity_band": "high",
+      "pair_count": 76
+    },
+    {
+      "similarity_band": "lower_control",
+      "pair_count": 283
+    },
+    {
+      "similarity_band": "moderate_high",
+      "pair_count": 86
+    },
+    {
+      "similarity_band": "very_high",
+      "pair_count": 50
+    }
+  ],
+  "pair_review_sample": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_sample.csv",
+    "rows": 142,
+    "sampling_seed": 42,
+    "target_size": 200,
+    "similarity_band_distribution": {
+      "borderline": 29,
+      "high": 29,
+      "lower_control": 28,
+      "moderate_high": 28,
+      "very_high": 28
+    },
+    "source_pair_distribution": {
+      "nazario_nazario": 140,
+      "phishfuzzer_phishfuzzer": 2
+    }
+  },
+  "prior_review_labels": {
+    "path": "datasets/processed/emails/email_near_duplicate_review_sample_v1.csv",
+    "exists": true,
+    "genuine_labels_found": false,
+    "label_count": 0,
+    "total_prior_sample_rows": 56,
+    "note": "Notebook 02 near-duplicate review sample contains candidate pairs only; human_review_label values are empty."
+  },
+  "genuine_reviewed_labels_found": false,
+  "genuine_reviewed_label_count": 0,
+  "system_artifact_review": {
+    "source_record_id": "nazario:000069",
+    "recommendation": "EXCLUDE_SYSTEM_ARTIFACT",
+    "basis": "Subject and body match the canonical mbox folder-internal placeholder text flagged in Notebook 01/02 artifact rules. The content is not phishing email prose."
+  },
+  "proposed_grouping_terminology": "LEAKAGE_GROUP",
+  "terminology_rationale": "Validated textual similarity supports partition-safe template grouping without claiming real-world attacker campaign attribution.",
+  "exp02_status": "CANDIDATE_GENERATION_EXTENSION_SUPPORTED",
+  "status_note": "Baseline blocking is strong but does not recover all score-eligible reviewed leakage-relevant pairs. Variant 'combined_relaxed' recovers 158/160 reviewed leakage-relevant pairs with +270 candidates. 2 reviewed pairs are BELOW_THRESHOLD_RELATED_OR_STRONG (Jaccard < 0.30); these are not recoverable without changing the frozen threshold.",
+  "threshold_selected": 0.3,
+  "remaining_work_before_corpus_v1": [
+    "Design controlled integration of supported candidate-generation extension before production grouping",
+    "Construct production leakage groups using validated threshold 0.30 and approved candidate mechanism",
+    "Resolve Notebook 02 system-artifact REVIEW_REQUIRED record",
+    "Freeze Email Corpus v1",
+    "Define leakage-safe train/validation/test partitions"
+  ],
+  "annotation_stage": {
+    "experiment_id": "EXP_EMAIL_02",
+    "annotation_version": "exp02_pair_annotation_v1",
+    "execution_timestamp_utc": "2026-07-26T14:52:09+00:00",
+    "frozen_pair_sample": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_sample.csv",
+      "rows": 142,
+      "unique_pair_id": 142,
+      "sha256": "e7e7afdda15f17be06ca78d21dde7fa3bacbe059aa92860f774d5f67127cb097",
+      "sampling_seed": 42
+    },
+    "pairs_successfully_resolved": 142,
+    "unresolved_record_ids": [],
+    "total_pairs": 142,
+    "label_counts": {
+      "AMBIGUOUS": 7,
+      "NOT_RELATED": 0,
+      "RELATED_TEMPLATE": 21,
+      "SAME_TEMPLATE_STRONG": 114
+    },
+    "label_counts_by_similarity_band": {
+      "AMBIGUOUS": {
+        "borderline": 0,
+        "high": 1,
+        "lower_control": 5,
+        "moderate_high": 1,
+        "very_high": 0
+      },
+      "RELATED_TEMPLATE": {
+        "borderline": 6,
+        "high": 0,
+        "lower_control": 13,
+        "moderate_high": 2,
+        "very_high": 0
+      },
+      "SAME_TEMPLATE_STRONG": {
+        "borderline": 23,
+        "high": 28,
+        "lower_control": 10,
+        "moderate_high": 25,
+        "very_high": 28
+      }
+    },
+    "label_counts_by_source_pair_stratum": {
+      "AMBIGUOUS": {
+        "nazario_nazario": 7,
+        "phishfuzzer_phishfuzzer": 0
+      },
+      "RELATED_TEMPLATE": {
+        "nazario_nazario": 21,
+        "phishfuzzer_phishfuzzer": 0
+      },
+      "SAME_TEMPLATE_STRONG": {
+        "nazario_nazario": 112,
+        "phishfuzzer_phishfuzzer": 2
+      }
+    },
+    "blind_similarity_diagnostics": {
+      "RELATED_TEMPLATE": {
+        "count": 21,
+        "median_similarity": 0.490196,
+        "min_similarity": 0.32,
+        "max_similarity": 0.739837
+      },
+      "SAME_TEMPLATE_STRONG": {
+        "count": 114,
+        "median_similarity": 0.7900860000000001,
+        "min_similarity": 0.30303,
+        "max_similarity": 1.0
+      },
+      "AMBIGUOUS": {
+        "count": 7,
+        "median_similarity": 0.34375,
+        "min_similarity": 0.305263,
+        "max_similarity": 0.816
+      }
+    },
+    "annotation_quality_audit": {
+      "high_similarity_not_related": [],
+      "low_similarity_same_template_strong": [
+        {
+          "pair_id": "positive_within_source:nazario:000021::nazario:000036",
+          "similarity_score": 0.647887,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000162::nazario:000216",
+          "similarity_score": 0.64881,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000211::nazario:000216",
+          "similarity_score": 0.656627,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000146::nazario:000198",
+          "similarity_score": 0.692308,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001413::nazario:001513",
+          "similarity_score": 0.681818,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000375::nazario:000379",
+          "similarity_score": 0.608,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001510::nazario:001524",
+          "similarity_score": 0.695122,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000528::nazario:000553",
+          "similarity_score": 0.666667,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000427::nazario:000428",
+          "similarity_score": 0.633333,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000017::nazario:000036",
+          "similarity_score": 0.647887,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001062::nazario:001097",
+          "similarity_score": 0.610465,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000451::nazario:000453",
+          "similarity_score": 0.66129,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000422::nazario:000556",
+          "similarity_score": 0.620155,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001302::nazario:001371",
+          "similarity_score": 0.669492,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000015::nazario:000036",
+          "similarity_score": 0.647887,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001055::nazario:001086",
+          "similarity_score": 0.658683,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001531::nazario:001541",
+          "similarity_score": 0.676923,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001043::nazario:001097",
+          "similarity_score": 0.625,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000103::nazario:000249",
+          "similarity_score": 0.61745,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000211::nazario:000219",
+          "similarity_score": 0.685535,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000245::nazario:000545",
+          "similarity_score": 0.683453,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000026::nazario:000227",
+          "similarity_score": 0.668122,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:phishfuzzer_original_seed_v1:000104::phishfuzzer_original_seed_v1:000250",
+          "similarity_score": 0.671756,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001100::nazario:001105",
+          "similarity_score": 0.459184,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000379::nazario:000791",
+          "similarity_score": 0.566176,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000420::nazario:000437",
+          "similarity_score": 0.322148,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000255::nazario:000258",
+          "similarity_score": 0.461187,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000171::nazario:000351",
+          "similarity_score": 0.354839,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000009::nazario:000156",
+          "similarity_score": 0.30303,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000379::nazario:000398",
+          "similarity_score": 0.531915,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000284::nazario:000455",
+          "similarity_score": 0.5625,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000420::nazario:000427",
+          "similarity_score": 0.587719,
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001034::nazario:001036",
+          "similarity_score": 0.411765,
+          "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+        }
+      ],
+      "ambiguous_cases": [
+        {
+          "pair_id": "positive_within_source:nazario:000246::nazario:000563",
+          "similarity_score": 0.816,
+          "similarity_band": "high",
+          "review_basis": "Mixed structural evidence: some shared fragments or openings are visible, but the relationship is not clear enough for a confident same-template or unrelated classification."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000363::nazario:000817",
+          "similarity_score": 0.438202,
+          "similarity_band": "lower_control",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000287::nazario:000665",
+          "similarity_score": 0.305263,
+          "similarity_band": "lower_control",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000051::nazario:000187",
+          "similarity_score": 0.34375,
+          "similarity_band": "lower_control",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000292::nazario:001494",
+          "similarity_score": 0.311828,
+          "similarity_band": "lower_control",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:001468::nazario:001535",
+          "similarity_score": 0.3083,
+          "similarity_band": "lower_control",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "positive_within_source:nazario:000246::nazario:000444",
+          "similarity_score": 0.769841,
+          "similarity_band": "moderate_high",
+          "review_basis": "Mixed structural evidence: some shared fragments or openings are visible, but the relationship is not clear enough for a confident same-template or unrelated classification."
+        }
+      ]
+    },
+    "exp02_status": "PAIR_REVIEW_COMPLETE_THRESHOLD_PENDING",
+    "threshold_selected": null,
+    "annotated_artifact": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+      "rows": 142,
+      "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2"
+    },
+    "annotation_integrity": {
+      "rows": 142,
+      "unique_pair_id": 142,
+      "missing_review_label": 0,
+      "missing_review_basis": 0,
+      "allowed_labels_only": true
+    },
+    "annotated_artifact_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+    "annotated_artifact_sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2"
+  },
+  "threshold_analysis_stage": {
+    "experiment_id": "EXP_EMAIL_02",
+    "threshold_analysis_version": "exp02_threshold_analysis_v1",
+    "execution_timestamp_utc": "2026-07-26T15:01:58+00:00",
+    "frozen_annotation": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+      "rows": 142,
+      "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2"
+    },
+    "annotation_distribution": {
+      "AMBIGUOUS": 7,
+      "RELATED_TEMPLATE": 21,
+      "SAME_TEMPLATE_STRONG": 114
+    },
+    "scorable_pair_count_excluding_ambiguous": 135,
+    "candidate_thresholds_evaluated": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "strict_template_retention": {
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/strict_template_threshold_analysis.csv",
+      "at_threshold_0.70": {
+        "same_template_strong_total": 114.0,
+        "same_template_strong_retained": 81.0,
+        "same_template_strong_missed": 33.0,
+        "retention_recall": 0.710526,
+        "false_split_count": 33.0,
+        "false_split_rate": 0.289474
+      },
+      "at_threshold_0.60": {
+        "same_template_strong_total": 114.0,
+        "same_template_strong_retained": 104.0,
+        "same_template_strong_missed": 10.0,
+        "retention_recall": 0.912281,
+        "false_split_count": 10.0,
+        "false_split_rate": 0.087719
+      }
+    },
+    "broad_leakage_retention": {
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/broad_leakage_threshold_analysis.csv",
+      "at_threshold_0.70": {
+        "same_template_strong_retained": 81.0,
+        "same_template_strong_missed": 33.0,
+        "related_template_retained": 2.0,
+        "related_template_missed": 19.0,
+        "combined_retained": 83.0,
+        "combined_missed": 52.0,
+        "combined_retention_recall": 0.614815
+      }
+    },
+    "low_similarity_strong_pair_analysis": {
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/low_similarity_strong_pair_analysis.csv",
+      "pair_count_below_0.70": 33,
+      "min_similarity": 0.30303
+    },
+    "jaccard_adequacy_assessment": {
+      "assessment": "Word-5-gram Jaccard on conservative-normalized subject+body is useful for ranking many same-template pairs, but it under-recalls content-identified strong templates at moderate thresholds. Low scores persist because of subject rewrites, tokenization sensitivity to URL/recipient substitutions, HTML/plain-text variation, and structural similarity not fully captured by 5-gram shingle overlap.",
+      "option_a_lower_threshold_may_retain_strong_templates": true,
+      "option_a_evidence": {
+        "retention_at_0.70": 0.710526,
+        "retention_at_0.60": 0.912281,
+        "retention_at_0.50": 0.947368,
+        "low_similarity_strong_pair_count_below_0.70": 33
+      },
+      "option_b_lowering_threshold_creates_unknown_false_merge_risk": true,
+      "option_b_reason": "No NOT_RELATED reference labels are available; false-merge rate cannot be estimated from the frozen 142-pair sample.",
+      "option_c_second_signal_may_be_needed": true,
+      "option_c_reason": "Cause analysis shows STRUCTURAL_SIMILARITY_NOT_CAPTURED and TOKENIZATION_SENSITIVITY across many low-Jaccard SAME_TEMPLATE_STRONG pairs.",
+      "option_d_blocking_may_miss_related_pairs": true,
+      "option_d_reason": "EXP02 threshold analysis is limited to the 600 blocking-generated candidate pairs among 1,493 positives; unrelated candidate-generation recall audit may still be required.",
+      "low_similarity_cause_counts": {
+        "SUBJECT_REWRITE": 29,
+        "STRUCTURAL_SIMILARITY_NOT_CAPTURED": 19,
+        "HTML_TEXT_VARIATION": 5,
+        "RECIPIENT_OR_URL_SUBSTITUTION": 12,
+        "PARAGRAPH_ADDITION_REMOVAL": 12,
+        "TOKENIZATION_SENSITIVITY": 7,
+        "OBFUSCATION": 7,
+        "SHORT_TEMPLATE": 1
+      }
+    },
+    "candidate_generation_limitation": {
+      "positive_universe_size": 1493,
+      "blocking_candidate_pair_count": 600,
+      "note": "Threshold diagnostics apply only to blocking-generated candidate pairs. They do not establish recall of all template-related pairs in the full positive universe.",
+      "additional_recall_audit_recommended": true
+    },
+    "negative_reference_evidence": {
+      "not_related_label_count": 0,
+      "status": "INSUFFICIENT",
+      "false_merge_rate_estimable": false,
+      "note": "With zero NOT_RELATED reference labels, false-merge rate, precision, specificity, and F1 cannot be interpreted from the frozen 142-pair sample."
+    },
+    "threshold_graph_diagnostics": {
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/threshold_graph_diagnostics.csv",
+      "note": "Descriptive connected-component statistics on candidate-pair edges only; no leakage groups assigned."
+    },
+    "negative_control_sample": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+      "rows": 102,
+      "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+      "sampling_seed": 43,
+      "overlap_with_original_sample": 0,
+      "stratum_distribution": {
+        "lower_boundary_probe": 22,
+        "same_brand_probe": 20,
+        "relaxed_blocking_probe": 20,
+        "below_threshold_random_probe": 20,
+        "generic_security_probe": 18,
+        "boilerplate_probe": 2
+      },
+      "similarity_score_summary": {
+        "min": 0.086957,
+        "median": 0.2281805,
+        "max": 0.61039
+      },
+      "review_labels_populated": false
+    },
+    "final_threshold_selected": false,
+    "exp02_status": "NEGATIVE_CONTROL_REVIEW_REQUIRED",
+    "status_note": "Positive-pair retention and false-split risk were quantified from frozen reference annotations. Negative-reference evidence remains insufficient; negative-control probes were prepared for independent content review."
+  },
+  "negative_reference_evidence": "READY_FOR_THRESHOLD_ANALYSIS",
+  "negative_control_annotation_stage": {
+    "experiment_id": "EXP_EMAIL_02",
+    "annotation_version": "exp02_negative_control_annotation_v1",
+    "execution_timestamp_utc": "2026-07-26T15:18:30+00:00",
+    "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "frozen_negative_control_sample": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+      "rows": 102,
+      "unique_pair_id": 102,
+      "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+      "documented_prior_sha256": "a700e1252e826ac0e4d88c343fb0b7c50fa869a521337195b044ad13b5e9c8d6",
+      "sampling_seed": 43,
+      "overlap_with_original_142": 0,
+      "stratum_distribution": {
+        "lower_boundary_probe": 22,
+        "same_brand_probe": 20,
+        "relaxed_blocking_probe": 20,
+        "below_threshold_random_probe": 20,
+        "generic_security_probe": 18,
+        "boilerplate_probe": 2
+      }
+    },
+    "pairs_successfully_resolved": 102,
+    "unresolved_record_ids": [],
+    "total_pairs": 102,
+    "label_counts": {
+      "AMBIGUOUS": 27,
+      "NOT_RELATED": 50,
+      "RELATED_TEMPLATE": 19,
+      "SAME_TEMPLATE_STRONG": 6
+    },
+    "label_counts_by_negative_control_stratum": {
+      "AMBIGUOUS": {
+        "below_threshold_random_probe": 4,
+        "boilerplate_probe": 0,
+        "generic_security_probe": 1,
+        "lower_boundary_probe": 9,
+        "relaxed_blocking_probe": 9,
+        "same_brand_probe": 4
+      },
+      "NOT_RELATED": {
+        "below_threshold_random_probe": 16,
+        "boilerplate_probe": 2,
+        "generic_security_probe": 14,
+        "lower_boundary_probe": 0,
+        "relaxed_blocking_probe": 6,
+        "same_brand_probe": 12
+      },
+      "RELATED_TEMPLATE": {
+        "below_threshold_random_probe": 0,
+        "boilerplate_probe": 0,
+        "generic_security_probe": 3,
+        "lower_boundary_probe": 10,
+        "relaxed_blocking_probe": 5,
+        "same_brand_probe": 1
+      },
+      "SAME_TEMPLATE_STRONG": {
+        "below_threshold_random_probe": 0,
+        "boilerplate_probe": 0,
+        "generic_security_probe": 0,
+        "lower_boundary_probe": 3,
+        "relaxed_blocking_probe": 0,
+        "same_brand_probe": 3
+      }
+    },
+    "label_counts_by_source_pair_stratum": {
+      "AMBIGUOUS": {
+        "nazario_nazario": 27
+      },
+      "NOT_RELATED": {
+        "nazario_nazario": 50
+      },
+      "RELATED_TEMPLATE": {
+        "nazario_nazario": 19
+      },
+      "SAME_TEMPLATE_STRONG": {
+        "nazario_nazario": 6
+      }
+    },
+    "label_counts_by_similarity_band": {
+      "AMBIGUOUS": {
+        "below_min": 11,
+        "borderline": 0,
+        "lower_control": 16
+      },
+      "NOT_RELATED": {
+        "below_min": 50,
+        "borderline": 0,
+        "lower_control": 0
+      },
+      "RELATED_TEMPLATE": {
+        "below_min": 2,
+        "borderline": 0,
+        "lower_control": 17
+      },
+      "SAME_TEMPLATE_STRONG": {
+        "below_min": 0,
+        "borderline": 1,
+        "lower_control": 5
+      }
+    },
+    "blind_similarity_diagnostics": {
+      "SAME_TEMPLATE_STRONG": {
+        "count": 6,
+        "min_similarity": 0.343284,
+        "median_similarity": 0.374296,
+        "max_similarity": 0.61039
+      },
+      "NOT_RELATED": {
+        "count": 50,
+        "min_similarity": 0.086957,
+        "median_similarity": 0.162696,
+        "max_similarity": 0.234899
+      },
+      "RELATED_TEMPLATE": {
+        "count": 19,
+        "min_similarity": 0.26,
+        "median_similarity": 0.35443,
+        "max_similarity": 0.402135
+      },
+      "AMBIGUOUS": {
+        "count": 27,
+        "min_similarity": 0.217647,
+        "median_similarity": 0.314196,
+        "max_similarity": 0.428058
+      }
+    },
+    "quality_audit": {
+      "high_similarity_not_related": [],
+      "low_similarity_same_template_strong": [
+        {
+          "pair_id": "negative_control_candidate:nazario:000856::nazario:000876",
+          "similarity_score": 0.343284,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+        }
+      ],
+      "same_brand_not_related": [
+        {
+          "pair_id": "negative_control_candidate:nazario:000302::nazario:000482",
+          "similarity_score": 0.208696,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000187::nazario:000459",
+          "similarity_score": 0.164794,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000415::nazario:000258",
+          "similarity_score": 0.165975,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001413::nazario:001426",
+          "similarity_score": 0.207921,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001413::nazario:001427",
+          "similarity_score": 0.212121,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000113::nazario:000151",
+          "similarity_score": 0.181818,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001513::nazario:001547",
+          "similarity_score": 0.164835,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000355::nazario:000503",
+          "similarity_score": 0.156627,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001427::nazario:001533",
+          "similarity_score": 0.163934,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000474::nazario:000151",
+          "similarity_score": 0.21345,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001560::nazario:001365",
+          "similarity_score": 0.152299,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000893::nazario:001282",
+          "similarity_score": 0.164948,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000520::nazario:000032",
+          "similarity_score": 0.182045,
+          "negative_control_stratum": "boilerplate_probe",
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000026::nazario:000032",
+          "similarity_score": 0.188482,
+          "negative_control_stratum": "generic_security_probe",
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000227::nazario:000429",
+          "similarity_score": 0.133005,
+          "negative_control_stratum": "generic_security_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000255::nazario:000404",
+          "similarity_score": 0.156934,
+          "negative_control_stratum": "generic_security_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001307::nazario:000450",
+          "similarity_score": 0.110236,
+          "negative_control_stratum": "generic_security_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000796::nazario:001330",
+          "similarity_score": 0.145,
+          "negative_control_stratum": "generic_security_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000243::nazario:000674",
+          "similarity_score": 0.194667,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000424::nazario:000674",
+          "similarity_score": 0.203911,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000176::nazario:000499",
+          "similarity_score": 0.211656,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000424::nazario:000482",
+          "similarity_score": 0.215569,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000062::nazario:000227",
+          "similarity_score": 0.113744,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000487::nazario:000108",
+          "similarity_score": 0.091146,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001544::nazario:001515",
+          "similarity_score": 0.094828,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000096::nazario:000439",
+          "similarity_score": 0.128492,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000482::nazario:000230",
+          "similarity_score": 0.207493,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000230::nazario:000228",
+          "similarity_score": 0.202817,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000415::nazario:000056",
+          "similarity_score": 0.125392,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000561::nazario:000402",
+          "similarity_score": 0.091228,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        }
+      ],
+      "generic_security_not_related": [
+        {
+          "pair_id": "negative_control_candidate:nazario:000026::nazario:000032",
+          "similarity_score": 0.188482,
+          "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000444::nazario:000852",
+          "similarity_score": 0.143646,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000963::nazario:000577",
+          "similarity_score": 0.184211,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001162::nazario:001076",
+          "similarity_score": 0.155556,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000963::nazario:000488",
+          "similarity_score": 0.180645,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000227::nazario:000429",
+          "similarity_score": 0.133005,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000681::nazario:000791",
+          "similarity_score": 0.161458,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000304::nazario:001312",
+          "similarity_score": 0.124088,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000255::nazario:000404",
+          "similarity_score": 0.156934,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001000::nazario:000373",
+          "similarity_score": 0.108108,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000240::nazario:000578",
+          "similarity_score": 0.126374,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001307::nazario:000450",
+          "similarity_score": 0.110236,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000855::nazario:000488",
+          "similarity_score": 0.132275,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000796::nazario:001330",
+          "similarity_score": 0.145,
+          "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+        }
+      ],
+      "relaxed_blocking_related": [
+        {
+          "pair_id": "negative_control_candidate:nazario:000187::nazario:000404",
+          "similarity_score": 0.295964,
+          "review_label": "RELATED_TEMPLATE",
+          "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000578::nazario:000601",
+          "similarity_score": 0.365517,
+          "review_label": "RELATED_TEMPLATE",
+          "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000148::nazario:000243",
+          "similarity_score": 0.36246,
+          "review_label": "RELATED_TEMPLATE",
+          "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000228::nazario:000287",
+          "similarity_score": 0.26,
+          "review_label": "RELATED_TEMPLATE",
+          "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000243::nazario:000424",
+          "similarity_score": 0.304217,
+          "review_label": "RELATED_TEMPLATE",
+          "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+        }
+      ],
+      "below_threshold_related": [],
+      "ambiguous_cases": [
+        {
+          "pair_id": "negative_control_candidate:nazario:000036::nazario:000066",
+          "similarity_score": 0.352381,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000835::nazario:001190",
+          "similarity_score": 0.314196,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000021::nazario:000066",
+          "similarity_score": 0.367925,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000477::nazario:001259",
+          "similarity_score": 0.317857,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000176::nazario:000227",
+          "similarity_score": 0.342282,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000015::nazario:000066",
+          "similarity_score": 0.367925,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001061::nazario:001069",
+          "similarity_score": 0.301887,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001517::nazario:001562",
+          "similarity_score": 0.357895,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000040::nazario:000434",
+          "similarity_score": 0.32342,
+          "negative_control_stratum": "lower_boundary_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000302::nazario:000026",
+          "similarity_score": 0.248447,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000651::nazario:000750",
+          "similarity_score": 0.428058,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000459::nazario:000582",
+          "similarity_score": 0.247232,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000151::nazario:000223",
+          "similarity_score": 0.224615,
+          "negative_control_stratum": "same_brand_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001518::nazario:000308",
+          "similarity_score": 0.310559,
+          "negative_control_stratum": "generic_security_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000245::nazario:000648",
+          "similarity_score": 0.348101,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000258::nazario:000674",
+          "similarity_score": 0.231746,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000310::nazario:000474",
+          "similarity_score": 0.217647,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000227::nazario:000434",
+          "similarity_score": 0.320158,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000246::nazario:000791",
+          "similarity_score": 0.374269,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000176::nazario:000230",
+          "similarity_score": 0.314642,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:001422::nazario:001541",
+          "similarity_score": 0.285714,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000648::nazario:000834",
+          "similarity_score": 0.343284,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000026::nazario:000310",
+          "similarity_score": 0.256329,
+          "negative_control_stratum": "relaxed_blocking_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000545::nazario:000587",
+          "similarity_score": 0.255034,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000422::nazario:000304",
+          "similarity_score": 0.27027,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000184::nazario:000342",
+          "similarity_score": 0.273973,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        },
+        {
+          "pair_id": "negative_control_candidate:nazario:000026::nazario:000424",
+          "similarity_score": 0.257235,
+          "negative_control_stratum": "below_threshold_random_probe",
+          "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+        }
+      ]
+    },
+    "candidate_generation_findings": {
+      "relaxed_blocking_related_pair_count": 5,
+      "below_threshold_related_pair_count": 0,
+      "implication": "Related template relationships observed among relaxed-blocking and below-threshold probes indicate that rare-shingle blocking with Jaccard >= 0.30 may miss some leakage-relevant pairs."
+    },
+    "negative_reference_evidence": {
+      "status": "READY_FOR_THRESHOLD_ANALYSIS",
+      "not_related_count": 50,
+      "not_related_strata_covered": 5,
+      "same_brand_not_related_count": 30,
+      "generic_security_not_related_count": 14,
+      "reasoning": "Sufficient genuine NOT_RELATED reference evidence exists across multiple probe strata, including similarity regions where false merges are most plausible.",
+      "insufficiency_reasons": []
+    },
+    "exp02_status": "NEGATIVE_CONTROL_REVIEW_COMPLETE_THRESHOLD_PENDING",
+    "threshold_selected": null,
+    "annotation_integrity": {
+      "rows": 102,
+      "unique_pair_id": 102,
+      "missing_review_label": 0,
+      "missing_review_basis": 0,
+      "allowed_labels_only": true
+    },
+    "annotated_artifact": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+      "rows": 102,
+      "sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11"
+    },
+    "annotated_artifact_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+    "annotated_artifact_sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11"
+  },
+  "combined_threshold_validation_stage": {
+    "experiment_id": "EXP_EMAIL_02",
+    "combined_validation_version": "exp02_combined_threshold_validation_v1",
+    "execution_timestamp_utc": "2026-07-26T15:48:19+00:00",
+    "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "frozen_inputs": {
+      "primary_reference": {
+        "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+        "rows": 142,
+        "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2",
+        "label_counts": {
+          "AMBIGUOUS": 7,
+          "RELATED_TEMPLATE": 21,
+          "SAME_TEMPLATE_STRONG": 114
+        }
+      },
+      "negative_control_reference": {
+        "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+        "rows": 102,
+        "sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11",
+        "label_counts": {
+          "AMBIGUOUS": 27,
+          "NOT_RELATED": 50,
+          "RELATED_TEMPLATE": 19,
+          "SAME_TEMPLATE_STRONG": 6
+        }
+      },
+      "combined_label_counts": {
+        "AMBIGUOUS": 34,
+        "NOT_RELATED": 50,
+        "RELATED_TEMPLATE": 40,
+        "SAME_TEMPLATE_STRONG": 120,
+        "TOTAL": 244
+      },
+      "reference_set_overlap": 0,
+      "negative_control_sample_provenance": {
+        "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+        "rows": 102,
+        "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+        "documented_prior_sha256": "a700e1252e826ac0e4d88c343fb0b7c50fa869a521337195b044ad13b5e9c8d6"
+      }
+    },
+    "combined_label_counts": {
+      "AMBIGUOUS": 34,
+      "NOT_RELATED": 50,
+      "RELATED_TEMPLATE": 40,
+      "SAME_TEMPLATE_STRONG": 120,
+      "TOTAL": 244
+    },
+    "reference_set_limitation": "The 142-pair primary sample is candidate-oriented; the 102-pair negative-control sample is false-merge-oriented. Combined metrics are descriptive for threshold validation, not estimates of natural pair prevalence.",
+    "candidate_thresholds_evaluated": [
+      0.085957,
+      0.162696,
+      0.2,
+      0.216647,
+      0.225,
+      0.235899,
+      0.25,
+      0.259,
+      0.275,
+      0.3,
+      0.30203,
+      0.325,
+      0.35,
+      0.374416,
+      0.375,
+      0.4,
+      0.45,
+      0.5,
+      0.6,
+      0.7,
+      0.740837,
+      0.781019,
+      0.8,
+      0.817,
+      0.9,
+      1.001
+    ],
+    "artifacts": {
+      "combined_threshold_validation_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_validation.csv",
+      "ambiguous_threshold_diagnostics_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/ambiguous_threshold_diagnostics.csv",
+      "combined_threshold_graph_diagnostics_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_graph_diagnostics.csv"
+    },
+    "target_a_strict_template": {
+      "positive_label": "SAME_TEMPLATE_STRONG",
+      "negative_label": "NOT_RELATED",
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_validation.csv",
+      "metrics_at_selected_threshold": {
+        "threshold": 0.3,
+        "strict_positive_total": 120.0,
+        "strict_negative_total": 50.0,
+        "strict_tp": 120.0,
+        "strict_fn": 0.0,
+        "strict_tn": 50.0,
+        "strict_fp": 0.0,
+        "strict_precision": 1.0,
+        "strict_recall": 1.0,
+        "strict_f1": 1.0,
+        "strict_specificity": 1.0,
+        "strict_false_merge_rate_fpr": 0.0,
+        "strict_false_split_rate_fnr": 0.0,
+        "broad_positive_total": 160.0,
+        "broad_negative_total": 50.0,
+        "broad_tp": 158.0,
+        "broad_fn": 2.0,
+        "broad_tn": 50.0,
+        "broad_fp": 0.0,
+        "broad_precision": 1.0,
+        "broad_recall": 0.9875,
+        "broad_f1": 0.993711,
+        "broad_specificity": 1.0,
+        "broad_false_merge_rate_fpr": 0.0,
+        "broad_false_split_rate_fnr": 0.0125,
+        "related_template_total": 40.0,
+        "related_template_merged": 38.0,
+        "related_template_not_merged": 2.0,
+        "related_template_retention": 0.95
+      }
+    },
+    "target_b_broad_leakage": {
+      "positive_labels": [
+        "SAME_TEMPLATE_STRONG",
+        "RELATED_TEMPLATE"
+      ],
+      "negative_label": "NOT_RELATED",
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_validation.csv",
+      "metrics_at_selected_threshold": {
+        "threshold": 0.3,
+        "strict_positive_total": 120.0,
+        "strict_negative_total": 50.0,
+        "strict_tp": 120.0,
+        "strict_fn": 0.0,
+        "strict_tn": 50.0,
+        "strict_fp": 0.0,
+        "strict_precision": 1.0,
+        "strict_recall": 1.0,
+        "strict_f1": 1.0,
+        "strict_specificity": 1.0,
+        "strict_false_merge_rate_fpr": 0.0,
+        "strict_false_split_rate_fnr": 0.0,
+        "broad_positive_total": 160.0,
+        "broad_negative_total": 50.0,
+        "broad_tp": 158.0,
+        "broad_fn": 2.0,
+        "broad_tn": 50.0,
+        "broad_fp": 0.0,
+        "broad_precision": 1.0,
+        "broad_recall": 0.9875,
+        "broad_f1": 0.993711,
+        "broad_specificity": 1.0,
+        "broad_false_merge_rate_fpr": 0.0,
+        "broad_false_split_rate_fnr": 0.0125,
+        "related_template_total": 40.0,
+        "related_template_merged": 38.0,
+        "related_template_not_merged": 2.0,
+        "related_template_retention": 0.95
+      }
+    },
+    "ambiguous_pair_analysis": {
+      "total_ambiguous": 34,
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/ambiguous_threshold_diagnostics.csv",
+      "metrics_at_selected_threshold": {
+        "threshold": 0.3,
+        "ambiguous_total": 34.0,
+        "ambiguous_merged": 23.0,
+        "ambiguous_not_merged": 11.0,
+        "ambiguous_merge_rate": 0.676471
+      }
+    },
+    "candidate_generation_recall": {
+      "candidate_generation_floor_jaccard": 0.3,
+      "blocking_candidate_pair_count": 600,
+      "leakage_relevant_reviewed_pair_coverage": {
+        "total": 160,
+        "present_in_blocking_candidates": 155,
+        "absent_below_candidate_floor_0_30": 2,
+        "absent_other": 3
+      },
+      "same_template_strong_below_candidate_floor": {
+        "count": 0,
+        "min_similarity": null,
+        "max_similarity": null
+      },
+      "related_template_below_candidate_floor": {
+        "count": 2,
+        "min_similarity": 0.26,
+        "max_similarity": 0.295964
+      },
+      "relaxed_blocking_related_below_floor_count": 2,
+      "relaxed_blocking_related_below_floor_pair_ids": [
+        "negative_control_candidate:nazario:000187::nazario:000404",
+        "negative_control_candidate:nazario:000228::nazario:000287"
+      ],
+      "implication": "Reviewed leakage-relevant pairs exist below the current 0.30 candidate-generation floor or outside blocking-generated candidates. Threshold selection alone cannot recover these relationships without a candidate-generation recall audit or limited mechanism extension.",
+      "audit_required_before_production_grouping": true
+    },
+    "graph_chaining_diagnostics": {
+      "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_graph_diagnostics.csv",
+      "positive_universe_size": 1493,
+      "metrics_at_selected_threshold": {
+        "threshold": 0.3,
+        "edge_count": 600,
+        "nodes_participating_in_edges": 509,
+        "connected_component_count": 167,
+        "largest_component_size": 26,
+        "singleton_component_count": 0,
+        "components_gt_2": 60,
+        "components_gt_5": 9,
+        "components_gt_10": 3,
+        "component_size_distribution": {
+          "2": 107,
+          "3": 29,
+          "4": 12,
+          "5": 10,
+          "7": 2,
+          "8": 1,
+          "9": 2,
+          "10": 1,
+          "11": 1,
+          "23": 1,
+          "26": 1
+        },
+        "mean_component_size": 3.0479,
+        "median_component_size": 2.0,
+        "top_component_sizes": [
+          26,
+          23,
+          11,
+          10,
+          9,
+          9,
+          8,
+          7,
+          7,
+          5
+        ]
+      }
+    },
+    "threshold_decision": {
+      "decision_status": "CANDIDATE_GENERATION_RECALL_AUDIT_REQUIRED",
+      "final_threshold_selected": true,
+      "final_threshold": 0.3,
+      "decision_rationale": "Among false-merge-safe thresholds, 0.30 aligns with the current candidate-generation floor while retaining all reviewed SAME_TEMPLATE_STRONG pairs. Reviewed NOT_RELATED pairs span similarity <= 0.235; reviewed SAME_TEMPLATE_STRONG minimum=0.303. At threshold 0.300: strict recall=1.000, false-split rate=0.000, false-merge rate=0.000. Broad leakage recall=0.988; related-template retention=0.950. Ambiguous merge rate=0.676 (23/34 pairs). Local stability: strict-recall delta=0.000, FPR delta=0.000. Graph at threshold: 600 edges, largest component=26. A substantial fraction of ambiguous reviewed pairs would merge at this threshold; residual template-identity uncertainty remains documented. Reviewed leakage-relevant pairs exist below the 0.30 blocking floor or outside blocking-generated candidates (including relaxed-blocking RELATED_TEMPLATE probes). The relationship threshold is supported by combined reference evidence, but production grouping requires candidate-generation recall audit before integration.",
+      "not_related_similarity_max": 0.234899,
+      "same_template_strong_similarity_min": 0.30303,
+      "candidate_floor_jaccard": 0.3,
+      "selection_criteria": {
+        "prioritize_false_merge_control": true,
+        "prefer_candidate_floor_alignment_when_equivalent": true,
+        "do_not_optimize_f1_alone": true,
+        "reference_sets_not_population_random_sample": true
+      }
+    },
+    "exp02_status": "CANDIDATE_GENERATION_RECALL_AUDIT_REQUIRED"
+  },
+  "candidate_generation_recall_audit": {
+    "experiment_id": "EXP_EMAIL_02",
+    "audit_version": "exp02_candidate_generation_recall_audit_v1",
+    "execution_timestamp_utc": "2026-07-26T15:58:47+00:00",
+    "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "frozen_evidence": {
+      "primary_reference": {
+        "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+        "rows": 142,
+        "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2",
+        "label_counts": {
+          "AMBIGUOUS": 7,
+          "RELATED_TEMPLATE": 21,
+          "SAME_TEMPLATE_STRONG": 114
+        }
+      },
+      "negative_control_reference": {
+        "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+        "rows": 102,
+        "sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11",
+        "label_counts": {
+          "AMBIGUOUS": 27,
+          "NOT_RELATED": 50,
+          "RELATED_TEMPLATE": 19,
+          "SAME_TEMPLATE_STRONG": 6
+        }
+      },
+      "combined_label_counts": {
+        "AMBIGUOUS": 34,
+        "NOT_RELATED": 50,
+        "RELATED_TEMPLATE": 40,
+        "SAME_TEMPLATE_STRONG": 120,
+        "TOTAL": 244
+      },
+      "reference_set_overlap": 0,
+      "negative_control_sample_provenance": {
+        "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+        "rows": 102,
+        "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+        "documented_prior_sha256": "a700e1252e826ac0e4d88c343fb0b7c50fa869a521337195b044ad13b5e9c8d6"
+      },
+      "frozen_threshold": 0.3,
+      "threshold_assessment_sha256": "839e13271de34a8e8217528e818b128c10997bc9775bd8126bc857fd32a1ebda",
+      "threshold_decision_status": "CANDIDATE_GENERATION_RECALL_AUDIT_REQUIRED",
+      "positive_universe_size": 1493,
+      "baseline_blocking_candidate_count": 600,
+      "prior_recall_finding": {
+        "candidate_generation_floor_jaccard": 0.3,
+        "blocking_candidate_pair_count": 600,
+        "leakage_relevant_reviewed_pair_coverage": {
+          "total": 160,
+          "present_in_blocking_candidates": 155,
+          "absent_below_candidate_floor_0_30": 2,
+          "absent_other": 3
+        },
+        "same_template_strong_below_candidate_floor": {
+          "count": 0,
+          "min_similarity": null,
+          "max_similarity": null
+        },
+        "related_template_below_candidate_floor": {
+          "count": 2,
+          "min_similarity": 0.26,
+          "max_similarity": 0.295964
+        },
+        "relaxed_blocking_related_below_floor_count": 2,
+        "relaxed_blocking_related_below_floor_pair_ids": [
+          "negative_control_candidate:nazario:000187::nazario:000404",
+          "negative_control_candidate:nazario:000228::nazario:000287"
+        ],
+        "implication": "Reviewed leakage-relevant pairs exist below the current 0.30 candidate-generation floor or outside blocking-generated candidates. Threshold selection alone cannot recover these relationships without a candidate-generation recall audit or limited mechanism extension.",
+        "audit_required_before_production_grouping": true
+      }
+    },
+    "frozen_relationship_threshold": 0.3,
+    "threshold_changed": false,
+    "artifacts": {
+      "failure_analysis_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_failure_analysis.csv",
+      "variant_evaluation_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_variant_evaluation.csv",
+      "exact_recall_audit_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_exact_recall_audit.csv",
+      "recall_summary_json": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_recall_summary.json"
+    },
+    "reviewed_reference_candidate_recall": {
+      "same_template_strong": {
+        "reviewed_total": 120,
+        "recovered_in_blocking_candidates": 120,
+        "missed_pair_ids": [],
+        "reviewed_reference_candidate_recall": 1.0
+      },
+      "related_template": {
+        "reviewed_total": 40,
+        "recovered_in_blocking_candidates": 35,
+        "missed_pair_ids": [
+          "negative_control_candidate:nazario:000243::nazario:000310",
+          "negative_control_candidate:nazario:000187::nazario:000404",
+          "negative_control_candidate:nazario:000578::nazario:000601",
+          "negative_control_candidate:nazario:000228::nazario:000287",
+          "negative_control_candidate:nazario:000243::nazario:000424"
+        ],
+        "reviewed_reference_candidate_recall": 0.875
+      },
+      "combined_leakage_relevant": {
+        "reviewed_total": 160,
+        "recovered_in_blocking_candidates": 155,
+        "missed_pair_ids": [
+          "negative_control_candidate:nazario:000243::nazario:000310",
+          "negative_control_candidate:nazario:000187::nazario:000404",
+          "negative_control_candidate:nazario:000578::nazario:000601",
+          "negative_control_candidate:nazario:000228::nazario:000287",
+          "negative_control_candidate:nazario:000243::nazario:000424"
+        ],
+        "reviewed_reference_candidate_recall": 0.96875
+      }
+    },
+    "failure_analysis_summary": {
+      "blocking_miss_pair_ids": [
+        "negative_control_candidate:nazario:000243::nazario:000310",
+        "negative_control_candidate:nazario:000578::nazario:000601",
+        "negative_control_candidate:nazario:000243::nazario:000424"
+      ],
+      "below_threshold_pair_ids": [
+        "negative_control_candidate:nazario:000187::nazario:000404",
+        "negative_control_candidate:nazario:000228::nazario:000287"
+      ]
+    },
+    "exact_score_recall_audit": {
+      "positive_universe_size": 1493,
+      "within_source_unordered_pairs_compared": 1033306,
+      "total_within_source_pairs": 1113778,
+      "pairs_with_jaccard_ge_0_30": 899,
+      "found_by_baseline_blocking": 600,
+      "missed_by_baseline_blocking": 299,
+      "score_level_candidate_recall": 0.667408,
+      "missed_score_min": 0.301887,
+      "missed_score_median": 0.425197,
+      "missed_score_max": 0.93578,
+      "runtime_seconds": 55.199,
+      "note": "Exact within-source all-pairs oracle used as experiment-only diagnostic. Cross-source pairs excluded to mirror current candidate generation scope."
+    },
+    "variant_evaluation": [
+      {
+        "variant_name": "baseline",
+        "parameters": {},
+        "candidate_pair_count": 600,
+        "increase_over_baseline_600": 0,
+        "overlap_with_baseline": 600,
+        "new_candidate_pairs": 0,
+        "reviewed_strong_recovered": 120,
+        "reviewed_strong_total": 120,
+        "reviewed_related_recovered": 35,
+        "reviewed_related_total": 40,
+        "reviewed_combined_recovered": 155,
+        "reviewed_combined_total": 160,
+        "reviewed_not_related_introduced": 0,
+        "reviewed_ambiguous_introduced": 0,
+        "runtime_seconds": 0.627,
+        "graph_edge_count_at_threshold_0_30": 600,
+        "graph_largest_component_at_threshold_0_30": 26,
+        "graph_components_gt_5": 9,
+        "graph_components_gt_10": 3
+      },
+      {
+        "variant_name": "relaxed_shared_2",
+        "parameters": {
+          "min_shared_shingles": 2
+        },
+        "candidate_pair_count": 691,
+        "increase_over_baseline_600": 91,
+        "overlap_with_baseline": 600,
+        "new_candidate_pairs": 91,
+        "reviewed_strong_recovered": 120,
+        "reviewed_strong_total": 120,
+        "reviewed_related_recovered": 36,
+        "reviewed_related_total": 40,
+        "reviewed_combined_recovered": 156,
+        "reviewed_combined_total": 160,
+        "reviewed_not_related_introduced": 0,
+        "reviewed_ambiguous_introduced": 0,
+        "runtime_seconds": 0.711,
+        "graph_edge_count_at_threshold_0_30": 691,
+        "graph_largest_component_at_threshold_0_30": 26,
+        "graph_components_gt_5": 10,
+        "graph_components_gt_10": 3
+      },
+      {
+        "variant_name": "broader_rare_df_16",
+        "parameters": {
+          "max_rare_df": 16
+        },
+        "candidate_pair_count": 840,
+        "increase_over_baseline_600": 240,
+        "overlap_with_baseline": 600,
+        "new_candidate_pairs": 240,
+        "reviewed_strong_recovered": 120,
+        "reviewed_strong_total": 120,
+        "reviewed_related_recovered": 36,
+        "reviewed_related_total": 40,
+        "reviewed_combined_recovered": 156,
+        "reviewed_combined_total": 160,
+        "reviewed_not_related_introduced": 0,
+        "reviewed_ambiguous_introduced": 4,
+        "runtime_seconds": 0.797,
+        "graph_edge_count_at_threshold_0_30": 840,
+        "graph_largest_component_at_threshold_0_30": 26,
+        "graph_components_gt_5": 9,
+        "graph_components_gt_10": 4
+      },
+      {
+        "variant_name": "relaxed_posting_24",
+        "parameters": {
+          "max_posting_list": 24
+        },
+        "candidate_pair_count": 600,
+        "increase_over_baseline_600": 0,
+        "overlap_with_baseline": 600,
+        "new_candidate_pairs": 0,
+        "reviewed_strong_recovered": 120,
+        "reviewed_strong_total": 120,
+        "reviewed_related_recovered": 35,
+        "reviewed_related_total": 40,
+        "reviewed_combined_recovered": 155,
+        "reviewed_combined_total": 160,
+        "reviewed_not_related_introduced": 0,
+        "reviewed_ambiguous_introduced": 0,
+        "runtime_seconds": 0.699,
+        "graph_edge_count_at_threshold_0_30": 600,
+        "graph_largest_component_at_threshold_0_30": 26,
+        "graph_components_gt_5": 9,
+        "graph_components_gt_10": 3
+      },
+      {
+        "variant_name": "combined_relaxed",
+        "parameters": {
+          "min_shared_shingles": 2,
+          "max_rare_df": 16,
+          "max_posting_list": 24
+        },
+        "candidate_pair_count": 870,
+        "increase_over_baseline_600": 270,
+        "overlap_with_baseline": 600,
+        "new_candidate_pairs": 270,
+        "reviewed_strong_recovered": 120,
+        "reviewed_strong_total": 120,
+        "reviewed_related_recovered": 38,
+        "reviewed_related_total": 40,
+        "reviewed_combined_recovered": 158,
+        "reviewed_combined_total": 160,
+        "reviewed_not_related_introduced": 0,
+        "reviewed_ambiguous_introduced": 4,
+        "runtime_seconds": 0.794,
+        "graph_edge_count_at_threshold_0_30": 870,
+        "graph_largest_component_at_threshold_0_30": 26,
+        "graph_components_gt_5": 10,
+        "graph_components_gt_10": 4
+      },
+      {
+        "variant_name": "subject_exact_blocking",
+        "parameters": {},
+        "candidate_pair_count": 99,
+        "increase_over_baseline_600": -501,
+        "overlap_with_baseline": 94,
+        "new_candidate_pairs": 5,
+        "reviewed_strong_recovered": 30,
+        "reviewed_strong_total": 120,
+        "reviewed_related_recovered": 0,
+        "reviewed_related_total": 40,
+        "reviewed_combined_recovered": 30,
+        "reviewed_combined_total": 160,
+        "reviewed_not_related_introduced": 0,
+        "reviewed_ambiguous_introduced": 0,
+        "runtime_seconds": 0.116,
+        "graph_edge_count_at_threshold_0_30": 99,
+        "graph_largest_component_at_threshold_0_30": 5,
+        "graph_components_gt_5": 0,
+        "graph_components_gt_10": 0
+      }
+    ],
+    "graph_diagnostics": {
+      "baseline_at_0_30": {
+        "edge_count": 600,
+        "nodes_participating_in_edges": 509,
+        "connected_component_count": 167,
+        "largest_component_size": 26,
+        "singleton_component_count": 0,
+        "components_gt_2": 60,
+        "components_gt_5": 9,
+        "components_gt_10": 3,
+        "component_size_distribution": {
+          "2": 107,
+          "3": 29,
+          "4": 12,
+          "5": 10,
+          "7": 2,
+          "8": 1,
+          "9": 2,
+          "10": 1,
+          "11": 1,
+          "23": 1,
+          "26": 1
+        },
+        "mean_component_size": 3.0479,
+        "median_component_size": 2.0,
+        "top_component_sizes": [
+          26,
+          23,
+          11,
+          10,
+          9,
+          9,
+          8,
+          7,
+          7,
+          5
+        ]
+      },
+      "best_extension_variant": "combined_relaxed",
+      "best_extension_at_0_30": {
+        "edge_count": 870,
+        "nodes_participating_in_edges": 517,
+        "connected_component_count": 168,
+        "largest_component_size": 26,
+        "singleton_component_count": 0,
+        "components_gt_2": 60,
+        "components_gt_5": 10,
+        "components_gt_10": 4,
+        "component_size_distribution": {
+          "2": 108,
+          "3": 28,
+          "4": 12,
+          "5": 10,
+          "6": 1,
+          "7": 2,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 2,
+          "24": 1,
+          "26": 1
+        },
+        "mean_component_size": 3.0774,
+        "median_component_size": 2.0,
+        "top_component_sizes": [
+          26,
+          24,
+          11,
+          11,
+          10,
+          9,
+          8,
+          7,
+          7,
+          6
+        ]
+      }
+    },
+    "decision": {
+      "decision_status": "CANDIDATE_GENERATION_EXTENSION_SUPPORTED",
+      "recommended_candidate_mechanism": "combined_relaxed",
+      "blocking_miss_count": 3,
+      "below_threshold_count": 2,
+      "reviewed_reference_semantic_recall": {
+        "same_template_strong": {
+          "reviewed_total": 120,
+          "recovered_in_blocking_candidates": 120,
+          "missed_pair_ids": [],
+          "reviewed_reference_candidate_recall": 1.0
+        },
+        "related_template": {
+          "reviewed_total": 40,
+          "recovered_in_blocking_candidates": 35,
+          "missed_pair_ids": [
+            "negative_control_candidate:nazario:000243::nazario:000310",
+            "negative_control_candidate:nazario:000187::nazario:000404",
+            "negative_control_candidate:nazario:000578::nazario:000601",
+            "negative_control_candidate:nazario:000228::nazario:000287",
+            "negative_control_candidate:nazario:000243::nazario:000424"
+          ],
+          "reviewed_reference_candidate_recall": 0.875
+        },
+        "combined_leakage_relevant": {
+          "reviewed_total": 160,
+          "recovered_in_blocking_candidates": 155,
+          "missed_pair_ids": [
+            "negative_control_candidate:nazario:000243::nazario:000310",
+            "negative_control_candidate:nazario:000187::nazario:000404",
+            "negative_control_candidate:nazario:000578::nazario:000601",
+            "negative_control_candidate:nazario:000228::nazario:000287",
+            "negative_control_candidate:nazario:000243::nazario:000424"
+          ],
+          "reviewed_reference_candidate_recall": 0.96875
+        }
+      },
+      "score_level_recall": {
+        "positive_universe_size": 1493,
+        "within_source_unordered_pairs_compared": 1033306,
+        "total_within_source_pairs": 1113778,
+        "pairs_with_jaccard_ge_0_30": 899,
+        "found_by_baseline_blocking": 600,
+        "missed_by_baseline_blocking": 299,
+        "score_level_candidate_recall": 0.667408,
+        "missed_score_min": 0.301887,
+        "missed_score_median": 0.425197,
+        "missed_score_max": 0.93578,
+        "runtime_seconds": 55.199,
+        "note": "Exact within-source all-pairs oracle used as experiment-only diagnostic. Cross-source pairs excluded to mirror current candidate generation scope."
+      },
+      "decision_rationale": "Baseline blocking is strong but does not recover all score-eligible reviewed leakage-relevant pairs. Variant 'combined_relaxed' recovers 158/160 reviewed leakage-relevant pairs with +270 candidates. 2 reviewed pairs are BELOW_THRESHOLD_RELATED_OR_STRONG (Jaccard < 0.30); these are not recoverable without changing the frozen threshold.",
+      "frozen_relationship_threshold": 0.3,
+      "threshold_changed": false
+    },
+    "exp02_status": "CANDIDATE_GENERATION_EXTENSION_SUPPORTED"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "benign_count": 41813,
+  "chronological_ordering_rule": "first_seen ascending, then source_row_index ascending (original slice order)",
+  "columns": [
+    "url",
+    "first_seen",
+    "label",
+    "source_row_index",
+    "stream_index",
+    "phiusiil_raw_overlap",
+    "phiusiil_normalized_overlap"
+  ],
+  "fe_v2_audit_summary": {
+    "cross_dataset_fe_v2_label_conflicts": 851,
+    "extraction_success_rate": 1.0,
+    "failed_url_count": 0,
+    "failed_urls_sample": [],
+    "feature_vector_redundancy": 0.5160419849600191,
+    "fraction_vectors_seen_in_train": 0.28204924700886924,
+    "fraction_vectors_unseen_in_train": 0.7179507529911308,
+    "rows_with_vectors_seen_in_train": 14215,
+    "unique_fe_v2_vectors": 24391
+  },
+  "fe_vector_collisions_not_removed": true,
+  "final_rows": 50241,
+  "final_temporal_range": {
+    "end": "2022-12-02 23:59:53",
+    "start": "2022-12-01 00:00:00"
+  },
+  "frozen_at_utc": "2026-07-24T12:08:38.888719+00:00",
+  "leakage_policy": "Remove row if raw URL OR normalize_url(URL) overlaps train|validation|test",
+  "original_temporal_range": {
+    "end": "2022-12-02 23:59:59",
+    "rationale": "After full-corpus temporal audit, 2022-12-01 through 2022-12-02 yields ~50,000 benign+phishing rows in chronological order with both classes represented (late-2022, pre-2023 partial year). Selected by timestamp only \u2014 not model difficulty or performance.",
+    "start": "2022-12-01 00:00:00"
+  },
+  "parquet_sha256": "496adde22e57a4f7e5f0e90d5f534f2de4d47b6b701775b5fd6b80fe257e8640",
+  "phishing_count": 8428,
+  "phiusiil_normalized_overlap_rows": 321,
+  "phiusiil_overlap_not_removed": true,
+  "phiusiil_raw_overlap_rows": 54,
+  "post_clean_normalized_internal_overlap": 0,
+  "post_clean_raw_internal_overlap": 0,
+  "pre_clean_rows": 50399,
+  "prevalence": 0.16775143806850978,
+  "removed_both_raw_and_normalized": 0,
+  "removed_normalized_only": 158,
+  "removed_normalized_overlap_rows": 158,
+  "removed_raw_only": 0,
+  "removed_raw_overlap_rows": 0,
+  "source_dataset": "DeepInstinct/DeepURLBench",
+  "source_slice_metadata": {
+    "acquisition_date": "2026-07-24T11:39:14.891656+00:00",
+    "acquisition_method": "Hugging Face parquet remote row-group reads via fsspec HTTP + pyarrow column pruning (columns: first_seen/label for scan; url/first_seen/label for slice). Full 1.09 GB file not stored in project.",
+    "benign_count": 41964,
+    "duplicate_statistics": {
+      "duplicate_normalized_url_rows": 4068,
+      "exact_duplicate_url_label_rows": 0,
+      "exact_duplicate_url_rows": 0,
+      "normalized_urls_with_conflicting_labels": 0,
+      "rows": 50399,
+      "rows_with_conflicting_labels": 0,
+      "rows_with_normalized_label_conflicts": 0,
+      "unique_normalized_urls": 48318,
+      "unique_raw_urls": 50399,
+      "urls_with_conflicting_labels": 0
+    },
+    "excluded_labels": [
+      "malware"
+    ],
+    "fe_v2_statistics": {
+      "cross_dataset_fe_v2_label_conflicts": 851,
+      "extraction_success_rate": 1.0,
+      "failed_url_count": 0,
+      "failed_urls_sample": [],
+      "feature_vector_redundancy": 0.5160419849600191,
+      "fraction_vectors_seen_in_train": 0.28204924700886924,
+      "fraction_vectors_unseen_in_train": 0.7179507529911308,
+      "rows_with_vectors_seen_in_train": 14215,
+      "unique_fe_v2_vectors": 24391
+    },
+    "final_row_count": 50399,
+    "label_mapping": {
+      "benign": 0,
+      "phishing": 1
+    },
+    "overlap_statistics": {
+      "normalized_overlap_any_internal": 158,
+      "normalized_overlap_fraction_any_internal": 0.003134982836961051,
+      "normalized_overlap_phiusiil": 338,
+      "normalized_overlap_test": 12,
+      "normalized_overlap_train": 134,
+      "normalized_overlap_validation": 12,
+      "raw_overlap_any_internal": 0,
+      "raw_overlap_fraction_any_internal": 0.0,
+      "raw_overlap_phiusiil": 69,
+      "raw_overlap_test": 0,
+      "raw_overlap_train": 0,
+      "raw_overlap_validation": 0,
+      "rows": 50399
+    },
+    "overlap_stop_triggered": false,
+    "phishing_count": 8435,
+    "pre_clean_row_count": 50399,
+    "prevalence": 0.16736443183396496,
+    "selected_temporal_range": {
+      "end": "2022-12-02 23:59:59",
+      "rationale": "After full-corpus temporal audit, 2022-12-01 through 2022-12-02 yields ~50,000 benign+phishing rows in chronological order with both classes represented (late-2022, pre-2023 partial year). Selected by timestamp only \u2014 not model difficulty or performance.",
+      "start": "2022-12-01 00:00:00"
+    },
+    "source_dataset": "DeepInstinct/DeepURLBench",
+    "source_url": "https://huggingface.co/datasets/DeepInstinct/DeepURLBench"
+  },
+  "source_slice_parquet": "data/external/deepurlbench/deepurlbench_external_50k.parquet",
+  "source_url": "https://huggingface.co/datasets/DeepInstinct/DeepURLBench",
+  "tie_break_rule": "source_row_index from the pre-clean audited parquet row order; does not use label, prediction, confidence, difficulty, FE vector, or phishing status",
+  "unique_rows_removed": 158
+}

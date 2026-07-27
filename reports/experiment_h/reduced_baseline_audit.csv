@@ -1,0 +1,3 @@
+corpus,total_rows,benign_rows,phishing_rows,benign_pct,phishing_pct,benign_phishing_ratio,unique_fe_vectors,benign_unique_vectors,phishing_unique_vectors,feature_vector_redundancy_pct
+O_full,850868,798749,52119,0.9387460804731169,0.06125391952688314,15.325485907250714,15685,1850,14285,98.15658833097496
+O_reduced,200000,147881,52119,0.739405,0.260595,2.837372167539669,15685,1850,14285,92.1575

@@ -1,0 +1,966 @@
+---
+description: Permanent rules for the Email Phishing Detection Pipeline
+globs: "notebooks/emails/**,src/email_pipeline/**,datasets/processed/emails/**,reports/email_*/**,scripts/*email*"
+alwaysApply: false
+---
+
+# Email Phishing Detection Pipeline — Project Rules
+
+These rules define the permanent methodological, implementation,
+reproducibility, and safety constraints for the email pipeline of the
+Final Year Project.
+
+Follow these rules whenever working on email-pipeline files.
+
+---
+
+## 1. Research Objective
+
+The email pipeline is part of an adaptive phishing detection framework.
+
+The objective is to develop a defensible phishing-email classifier and
+later evaluate adaptive-learning behaviour under controlled experiments.
+
+Research validity takes priority over maximizing headline performance.
+
+Do not make methodological decisions merely because they improve model
+metrics.
+
+---
+
+## 2. Pipeline Separation
+
+The email pipeline and URL pipeline are separate research pipelines.
+
+Email work must not modify URL-pipeline:
+
+- notebooks
+- datasets
+- processed artifacts
+- reports
+- source code
+- models
+- configurations
+- experiment outputs
+
+unless explicitly instructed.
+
+---
+
+## 3. Stage-Gated Workflow
+
+The email pipeline follows a controlled sequence.
+
+Current broad structure:
+
+01 Dataset Study
+02 Preprocessing
+EXP01 Nazario Language Validation
+EXP02 Leakage / Template Grouping
+03 Corpus v1
+04 Leakage-Safe Data Split
+05 Feature Engineering
+06 Baseline
+07 Positive-Data Sufficiency
+08 Class-Ratio Study, if required
+Later Adaptive-Learning Experiments
+
+Do not automatically proceed to the next stage.
+
+Complete the explicitly requested stage and STOP.
+
+A successful stage does not authorize the next stage.
+
+---
+
+## 4. Existing Frozen Evidence
+
+Treat explicitly frozen artifacts as immutable evidence.
+
+Never silently:
+
+- regenerate
+- overwrite
+- resample
+- relabel
+- reorder identities where identity matters
+- modify hashes
+- replace records
+
+If a frozen artifact fails an expected integrity check, STOP and report
+the mismatch.
+
+Do not repair frozen research evidence silently.
+
+---
+
+## 5. Raw Data Immutability
+
+Files under raw email datasets are read-only research inputs.
+
+Never modify raw datasets.
+
+Any transformation must create a derived artifact.
+
+---
+
+## 6. Working vs Frozen Artifacts
+
+Respect the distinction between:
+
+WORKING
+PROVISIONAL
+EXPERIMENTAL
+FROZEN
+PRODUCTION
+
+Do not describe a working or experimental artifact as frozen unless the
+current task explicitly freezes it.
+
+Do not use experimental evidence as production eligibility until an
+explicit integration step authorizes it.
+
+---
+
+## 7. Labels Must Preserve Meaning
+
+Never reinterpret dataset labels based only on their numeric values.
+
+For example:
+
+label = 1
+
+does not automatically mean phishing.
+
+Dataset-specific semantics must be preserved.
+
+Spam, phishing, fraud/scam, legitimate email, and uncertain records are
+different concepts unless an explicitly approved methodology maps them.
+
+Never silently convert spam/fraud into phishing positives.
+
+---
+
+## 8. Positive Phishing Evidence
+
+Phishing-positive training records must come from explicitly approved
+phishing evidence.
+
+Current methodological distinction includes concepts such as:
+
+REAL_PHISHING_POOL
+
+SUPPLEMENTARY_PHISHING_POOL
+
+QUARANTINED
+
+EXCLUDED
+
+Do not expand positive membership merely to increase positive count or
+improve class balance.
+
+More data is not automatically better data.
+
+---
+
+## 9. Class Imbalance
+
+Do not automatically balance the dataset.
+
+Never automatically apply:
+
+- random undersampling
+- random oversampling
+- SMOTE
+- synthetic phishing generation
+- fixed 1:1 balancing
+- arbitrary class caps
+
+Class composition is a research decision.
+
+Preserve natural eligible counts until a specific experiment or
+methodology authorizes sampling.
+
+Accuracy alone must not be used to justify class composition.
+
+---
+
+## 10. Data Sufficiency
+
+Do not assume that approximately 1,400–1,500 phishing positives are
+either sufficient or insufficient.
+
+Positive-data sufficiency must be determined empirically.
+
+The planned positive-data sufficiency experiment studies model
+performance as campaign/leakage-safe fractions of the positive training
+pool increase.
+
+Do not seek additional phishing datasets merely because the positive
+count appears small.
+
+Do not avoid additional data merely because the existing count appears
+large.
+
+The decision must follow experimental evidence.
+
+---
+
+## 11. Leakage Prevention
+
+Train/test leakage prevention is mandatory.
+
+Near-identical or template-related phishing emails must not be allowed to
+inflate evaluation performance by appearing across different dataset
+partitions.
+
+Grouping is for:
+
+partition leakage control
+
+not necessarily real-world campaign attribution.
+
+Prefer terminology:
+
+LEAKAGE_GROUP
+
+unless real campaign provenance is actually established.
+
+Do not claim that a leakage group represents the same criminal campaign
+without evidence.
+
+---
+
+## 12. EXP02 Similarity Rules
+
+Jaccard similarity is evidence from an automated representation.
+
+It is not ground truth.
+
+Never infer automatically:
+
+high Jaccard = same template
+
+low Jaccard = unrelated
+
+Threshold selection must be supported by frozen content-based reference
+annotations.
+
+Content annotation must remain conceptually independent from threshold
+optimization.
+
+---
+
+## 13. EXP02 Annotation Labels
+
+When reviewing phishing-pair relationships, use the approved schema:
+
+SAME_TEMPLATE_STRONG
+
+RELATED_TEMPLATE
+
+NOT_RELATED
+
+AMBIGUOUS
+
+Interpretation:
+
+SAME_TEMPLATE_STRONG:
+clear same underlying phishing template or close mutation.
+
+RELATED_TEMPLATE:
+meaningful template-family relationship, but insufficient evidence for
+strong identity.
+
+NOT_RELATED:
+independent substantive templates despite possible shared brand,
+keywords, goal, boilerplate, or generic phishing language.
+
+AMBIGUOUS:
+insufficient evidence for a defensible relationship decision.
+
+Never force ambiguous records into another category.
+
+---
+
+## 14. Annotation Must Be Content-Based
+
+Template annotations must be based primarily on actual email content.
+
+Relevant evidence can include:
+
+- substantive wording
+- distinctive shared phrases
+- paragraph sequence
+- narrative structure
+- CTA structure
+- template skeleton
+- substitutions
+- HTML/text variants
+- obfuscation
+- repeated structural patterns
+
+Do not assign labels primarily from:
+
+- Jaccard score
+- sampling stratum
+- brand alone
+- phishing goal alone
+- generic security terminology
+- expected experimental outcome
+
+Avoid circular validation.
+
+---
+
+## 15. Negative-Control Semantics
+
+A negative-control candidate is not automatically negative ground truth.
+
+False-merge probes must be independently content-reviewed.
+
+They may legitimately become:
+
+SAME_TEMPLATE_STRONG
+RELATED_TEMPLATE
+NOT_RELATED
+AMBIGUOUS
+
+Never manufacture NOT_RELATED records to make threshold evaluation
+possible.
+
+If negative evidence is insufficient, report that limitation.
+
+---
+
+## 16. Threshold Selection
+
+Never select a final similarity threshold unless the current authorized
+experiment explicitly requests threshold selection and the available
+evidence supports it.
+
+Do not optimize thresholds using unsupported metrics.
+
+For example, when no genuine negative reference evidence exists:
+
+do not claim
+
+precision = 1
+specificity = 1
+false-merge rate = 0
+
+because those quantities are not empirically established.
+
+---
+
+## 17. Transitive Chaining
+
+Leakage grouping may use graph relationships.
+
+A threshold edge:
+
+A ↔ B
+B ↔ C
+
+can indirectly place:
+
+A, B, C
+
+inside one component even if A ↔ C is weak.
+
+Therefore transitive chaining must be evaluated before final grouping.
+
+Do not assume connected components are automatically valid simply
+because pairwise edges exceed a threshold.
+
+---
+
+## 18. Candidate-Generation Limitation
+
+Evaluation of generated candidate pairs does not automatically prove
+candidate-generation recall over the entire positive universe.
+
+Always distinguish:
+
+pair-classification quality
+
+from
+
+candidate-generation recall.
+
+If relevant relationships are found outside the normal candidate
+generation system, document the limitation before production grouping.
+
+---
+
+## 19. Language Policy
+
+Language eligibility must use approved evidence.
+
+Do not infer English solely from:
+
+country
+organization
+dataset name
+sample inspection
+
+Approved evidence may include:
+
+- explicit record metadata
+- approved source-level documentation
+- validated detector evidence
+- reviewed experiment evidence
+
+Current Nazario language decisions must come from the frozen EXP01
+language evidence when production integration requires them.
+
+Do not rerun or reinterpret EXP01 unless explicitly requested.
+
+---
+
+## 20. Deduplication
+
+Do not silently delete duplicate records.
+
+Deduplication decisions must remain traceable through manifests,
+canonical-record decisions, or exclusion reasons.
+
+Exact duplicates, normalized duplicates, near duplicates, and leakage
+groups are different concepts.
+
+Do not collapse them into one rule.
+
+---
+
+## 21. System Artifacts
+
+Records established as dataset/system artifacts must be documented
+separately from ordinary language, duplicate, or phishing-quality
+exclusions.
+
+Do not silently remove them.
+
+---
+
+## 22. Train / Validation / Test Discipline
+
+Do not create train/validation/test partitions until explicitly
+authorized.
+
+Once partitions are frozen:
+
+- do not resplit for different models
+- do not move records to improve results
+- do not use test performance for model selection
+- do not tune thresholds on the final test set
+- do not allow leakage groups across partitions
+
+Validation is for model/method decisions.
+
+The final test set is for final confirmation.
+
+---
+
+## 23. Test-Set Protection
+
+The final test set must remain untouched during:
+
+feature selection
+hyperparameter tuning
+positive-data sufficiency decisions
+class-ratio decisions
+adaptive-policy selection
+
+Do not repeatedly inspect test performance and then modify methodology.
+
+---
+
+## 24. Feature Engineering
+
+Do not begin phishing-classifier feature engineering before the
+authorized feature-engineering stage.
+
+Features must be reproducible and suitable for inference-time
+availability.
+
+Avoid features that leak:
+
+labels
+dataset source identity
+future information
+partition identity
+
+unless source is being used explicitly for diagnostics rather than model
+input.
+
+---
+
+## 25. Source Shortcut Risk
+
+Dataset-source shortcuts are a known methodological risk.
+
+The classifier must not succeed merely because:
+
+Nazario looks different from CEAS
+
+or
+
+one source contains distinctive formatting unrelated to phishing.
+
+Where appropriate, report performance by source/provenance slices.
+
+Do not deliberately expose source identifiers to the classifier as
+predictive features.
+
+---
+
+## 26. Baseline Integrity
+
+The baseline must be credible.
+
+Do not intentionally weaken the baseline so that adaptive learning later
+appears more effective.
+
+Do not reduce baseline training data solely to manufacture larger
+adaptive gains.
+
+Any baseline-size reduction must be experimentally justified.
+
+---
+
+## 27. Positive-Data Sufficiency Experiment
+
+The positive-data sufficiency experiment varies training-positive
+availability while preserving appropriate controls.
+
+It must use leakage-safe grouping.
+
+Validation and test sets remain fixed.
+
+The experiment should determine whether performance:
+
+- saturates
+- continues improving
+- plateaus at an inadequate level
+
+Do not decide the answer before running the experiment.
+
+---
+
+## 28. Class-Ratio Experiment
+
+Class-ratio effects are separate from positive-data sufficiency.
+
+Do not mix these questions unnecessarily.
+
+When studying positive-data sufficiency, keep the negative strategy fixed
+according to the approved methodology.
+
+When studying class ratio, vary negative composition/size explicitly.
+
+---
+
+## 29. Adaptive Learning
+
+Do not implement adaptive-learning experiments before the baseline and
+required controls are frozen.
+
+Adaptive-learning evaluation must distinguish genuine adaptation from:
+
+- repeated exposure to old patterns
+- data leakage
+- simple accumulation of duplicate samples
+- class-ratio changes
+- baseline weakening
+
+---
+
+## 30. PPAW
+
+Prior-Preserving Adaptive Weighting (PPAW) is an experimental adaptive
+strategy.
+
+Do not silently alter its mathematical definition or promotion policy.
+
+If PPAW is implemented later, preserve the approved:
+
+feature representation
+model family
+promotion rule
+drift logic
+training-corpus membership rules
+
+unless a separately authorized experiment changes them.
+
+---
+
+## 31. Reproducibility
+
+Research artifacts should record enough metadata to reproduce important
+results.
+
+Where applicable record:
+
+- experiment ID
+- methodology/policy version
+- input paths
+- input SHA-256
+- output SHA-256
+- row counts
+- random seeds
+- thresholds
+- package versions
+- Python version
+- execution timestamp
+- important configuration
+
+Do not fabricate reproducibility metadata.
+
+---
+
+## 32. Determinism
+
+Use deterministic behaviour where practical.
+
+Random operations should use explicit seeds.
+
+Do not resample a frozen experiment simply because rerunning produces a
+different sample.
+
+Once a research sample is frozen, consume it.
+
+---
+
+## 33. Notebook Reproducibility
+
+Research notebooks should execute top-to-bottom.
+
+Avoid hidden state dependencies.
+
+Prefer reusable logic under:
+
+src/email_pipeline/
+
+or:
+
+src/email_pipeline/experiments/
+
+with notebooks serving as transparent research records and orchestration.
+
+Do not duplicate large amounts of inconsistent logic across notebook
+cells.
+
+---
+
+## 34. Experiment Isolation
+
+Experiment-specific code belongs under:
+
+src/email_pipeline/experiments/
+
+Experiment notebooks belong under:
+
+notebooks/emails/experiments/
+
+Experiment reports should remain under an appropriate experiment-specific
+report directory.
+
+Do not mix experimental logic into production preprocessing unless an
+explicit integration step authorizes it.
+
+---
+
+## 35. Production Mutation
+
+An experiment must not mutate production artifacts unless the task is
+explicitly an integration step.
+
+In particular, do not automatically modify:
+
+email_record_manifest_v1_working.csv
+
+production eligibility
+
+Corpus v1
+
+production grouping
+
+from an exploratory experiment.
+
+---
+
+## 36. Corpus v1
+
+Corpus v1 is a major frozen research artifact.
+
+Do not construct or freeze it until explicitly authorized.
+
+Before freezing, required preprocessing and leakage-control decisions
+must be resolved sufficiently for the approved methodology.
+
+Once frozen, record its identity and integrity metadata.
+
+---
+
+## 37. No Silent Methodology Changes
+
+Never silently change:
+
+thresholds
+normalization
+tokenization
+label mappings
+language policy
+dedup rules
+candidate generation
+sampling rules
+class composition
+split policy
+feature definitions
+model family
+evaluation metrics
+
+If a change is required, document:
+
+what changed
+why
+what previous results it invalidates, if anything.
+
+---
+
+## 38. Research Limitations
+
+Unexpected findings are valid results.
+
+Examples:
+
+- insufficient negative evidence
+- poor candidate-generation recall
+- weak Jaccard representation
+- class imbalance
+- inadequate positive diversity
+- source shortcuts
+- poor model performance
+
+Do not manipulate methodology to hide an inconvenient result.
+
+Document the limitation and design the next justified experiment.
+
+---
+
+## 39. Documentation Style
+
+Write project artifacts as normal research work produced within this
+project.
+
+Do not mention:
+
+- Cursor
+- Composer
+- ChatGPT
+- AI assistant
+- prompts
+- "the user"
+- needing human intervention
+
+Use natural research terminology such as:
+
+- content review
+- reference annotation
+- methodology decision
+- quality-control review
+- evidence assessment
+- experiment
+- validation
+- manual review where methodologically accurate
+
+Do not falsely claim external expert review.
+
+Do not fabricate authors, reviewers, approvals, or provenance.
+
+---
+
+## 40. Preserve Research History
+
+When updating:
+
+methodology.md
+experiment_summary.json
+notebooks
+
+preserve important previous stages and decisions.
+
+Do not rewrite history to make later results appear expected.
+
+If a previous estimate was corrected, document the corrected value.
+
+---
+
+## 41. Reports vs Decisions
+
+A diagnostic report does not automatically authorize a production
+decision.
+
+Keep separate:
+
+evidence generation
+
+methodological decision
+
+production integration
+
+For example:
+
+experiment shows threshold behaviour
+        ↓
+threshold is reviewed/selected
+        ↓
+grouping is constructed
+        ↓
+production preprocessing integrates grouping
+
+Do not collapse these stages unless explicitly authorized.
+
+---
+
+## 42. Scope Discipline
+
+Perform only the requested stage.
+
+Do not proactively start later experiments because prerequisites appear
+complete.
+
+Do not train models during preprocessing.
+
+Do not split data during a grouping experiment.
+
+Do not balance data during Corpus construction unless explicitly
+authorized.
+
+STOP when the requested stage is complete.
+
+---
+
+## 43. Git / Repository Discipline
+
+Do not delete unrelated files.
+
+Do not make broad repository refactors during a research experiment.
+
+Do not commit automatically unless explicitly requested.
+
+Keep modifications scoped to the current task.
+
+Report created and modified files after substantial work.
+
+---
+
+## 44. Failure Behaviour
+
+If an essential prerequisite is missing:
+
+STOP clearly.
+
+Do not fabricate:
+
+files
+labels
+hashes
+metrics
+review decisions
+model results
+thresholds
+
+Prefer a documented blocked status over an invalid result.
+
+---
+
+## 45. Current Email-Pipeline Research State
+
+Before beginning a task, inspect existing artifacts rather than assuming
+this section is perfectly current.
+
+At the time this rule was established, the broad state was:
+
+Notebook 01:
+dataset study completed.
+
+Notebook 02:
+preprocessing and approved language-policy integration completed.
+
+EXP_EMAIL_01:
+Nazario language validation completed and integrated through an explicit
+Notebook 02 integration stage.
+
+Current provisional phishing population after Notebook 02:
+
+REAL_PHISHING_POOL ≈ 1,437
+SUPPLEMENTARY_PHISHING_POOL ≈ 56
+combined ≈ 1,493
+
+Current provisional negative population:
+
+≈ 63,099
+
+These counts are historical context, not permanent constants.
+Always prefer current frozen/working artifacts when later stages change
+the corpus.
+
+EXP_EMAIL_02:
+leakage/template-grouping validation is in progress.
+
+The original frozen reference review contains:
+
+142 pairs
+
+with:
+
+SAME_TEMPLATE_STRONG = 114
+RELATED_TEMPLATE = 21
+NOT_RELATED = 0
+AMBIGUOUS = 7
+
+A second frozen false-merge-probe / negative-control sample contains:
+
+102 pairs
+
+and awaits or is undergoing content annotation depending on current
+repository state.
+
+No final leakage threshold was selected when this rule was established.
+
+No final leakage groups were constructed.
+
+Corpus v1 was not yet frozen.
+
+---
+
+## 46. Source of Truth
+
+Repository artifacts are the source of truth for current execution state.
+
+Before continuing an experiment:
+
+1. inspect the relevant experiment summary
+2. inspect methodology
+3. verify frozen artifacts where applicable
+4. verify expected hashes where supplied
+5. continue from the latest completed stage
+
+Do not rely solely on this rule's Current State section if newer
+experiment evidence exists.
+
+---
+
+## 47. Final Principle
+
+Prefer:
+
+evidence → decision → integration → freeze
+
+over:
+
+assumption → implementation → favorable result
+
+The objective is a reproducible and defensible final-year research
+project, not simply the highest possible classifier score.

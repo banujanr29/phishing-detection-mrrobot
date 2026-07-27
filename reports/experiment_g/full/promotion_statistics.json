@@ -1,0 +1,7 @@
+{
+  "n_evaluations": 97,
+  "n_promotions_f": 59,
+  "n_promotions_g_counterfactual": 43,
+  "n_rejections_f": 38,
+  "n_rejections_g_counterfactual": 54
+}

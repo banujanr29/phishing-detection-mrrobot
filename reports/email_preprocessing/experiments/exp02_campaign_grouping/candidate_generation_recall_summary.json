@@ -1,0 +1,413 @@
+{
+  "experiment_id": "EXP_EMAIL_02",
+  "audit_version": "exp02_candidate_generation_recall_audit_v1",
+  "execution_timestamp_utc": "2026-07-26T15:58:47+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "frozen_evidence": {
+    "primary_reference": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+      "rows": 142,
+      "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2",
+      "label_counts": {
+        "AMBIGUOUS": 7,
+        "RELATED_TEMPLATE": 21,
+        "SAME_TEMPLATE_STRONG": 114
+      }
+    },
+    "negative_control_reference": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+      "rows": 102,
+      "sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11",
+      "label_counts": {
+        "AMBIGUOUS": 27,
+        "NOT_RELATED": 50,
+        "RELATED_TEMPLATE": 19,
+        "SAME_TEMPLATE_STRONG": 6
+      }
+    },
+    "combined_label_counts": {
+      "AMBIGUOUS": 34,
+      "NOT_RELATED": 50,
+      "RELATED_TEMPLATE": 40,
+      "SAME_TEMPLATE_STRONG": 120,
+      "TOTAL": 244
+    },
+    "reference_set_overlap": 0,
+    "negative_control_sample_provenance": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+      "rows": 102,
+      "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+      "documented_prior_sha256": "a700e1252e826ac0e4d88c343fb0b7c50fa869a521337195b044ad13b5e9c8d6"
+    },
+    "frozen_threshold": 0.3,
+    "threshold_assessment_sha256": "839e13271de34a8e8217528e818b128c10997bc9775bd8126bc857fd32a1ebda",
+    "threshold_decision_status": "CANDIDATE_GENERATION_RECALL_AUDIT_REQUIRED",
+    "positive_universe_size": 1493,
+    "baseline_blocking_candidate_count": 600,
+    "prior_recall_finding": {
+      "candidate_generation_floor_jaccard": 0.3,
+      "blocking_candidate_pair_count": 600,
+      "leakage_relevant_reviewed_pair_coverage": {
+        "total": 160,
+        "present_in_blocking_candidates": 155,
+        "absent_below_candidate_floor_0_30": 2,
+        "absent_other": 3
+      },
+      "same_template_strong_below_candidate_floor": {
+        "count": 0,
+        "min_similarity": null,
+        "max_similarity": null
+      },
+      "related_template_below_candidate_floor": {
+        "count": 2,
+        "min_similarity": 0.26,
+        "max_similarity": 0.295964
+      },
+      "relaxed_blocking_related_below_floor_count": 2,
+      "relaxed_blocking_related_below_floor_pair_ids": [
+        "negative_control_candidate:nazario:000187::nazario:000404",
+        "negative_control_candidate:nazario:000228::nazario:000287"
+      ],
+      "implication": "Reviewed leakage-relevant pairs exist below the current 0.30 candidate-generation floor or outside blocking-generated candidates. Threshold selection alone cannot recover these relationships without a candidate-generation recall audit or limited mechanism extension.",
+      "audit_required_before_production_grouping": true
+    }
+  },
+  "frozen_relationship_threshold": 0.3,
+  "threshold_changed": false,
+  "artifacts": {
+    "failure_analysis_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_failure_analysis.csv",
+    "variant_evaluation_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_variant_evaluation.csv",
+    "exact_recall_audit_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_exact_recall_audit.csv",
+    "recall_summary_json": "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_recall_summary.json"
+  },
+  "reviewed_reference_candidate_recall": {
+    "same_template_strong": {
+      "reviewed_total": 120,
+      "recovered_in_blocking_candidates": 120,
+      "missed_pair_ids": [],
+      "reviewed_reference_candidate_recall": 1.0
+    },
+    "related_template": {
+      "reviewed_total": 40,
+      "recovered_in_blocking_candidates": 35,
+      "missed_pair_ids": [
+        "negative_control_candidate:nazario:000243::nazario:000310",
+        "negative_control_candidate:nazario:000187::nazario:000404",
+        "negative_control_candidate:nazario:000578::nazario:000601",
+        "negative_control_candidate:nazario:000228::nazario:000287",
+        "negative_control_candidate:nazario:000243::nazario:000424"
+      ],
+      "reviewed_reference_candidate_recall": 0.875
+    },
+    "combined_leakage_relevant": {
+      "reviewed_total": 160,
+      "recovered_in_blocking_candidates": 155,
+      "missed_pair_ids": [
+        "negative_control_candidate:nazario:000243::nazario:000310",
+        "negative_control_candidate:nazario:000187::nazario:000404",
+        "negative_control_candidate:nazario:000578::nazario:000601",
+        "negative_control_candidate:nazario:000228::nazario:000287",
+        "negative_control_candidate:nazario:000243::nazario:000424"
+      ],
+      "reviewed_reference_candidate_recall": 0.96875
+    }
+  },
+  "failure_analysis_summary": {
+    "blocking_miss_pair_ids": [
+      "negative_control_candidate:nazario:000243::nazario:000310",
+      "negative_control_candidate:nazario:000578::nazario:000601",
+      "negative_control_candidate:nazario:000243::nazario:000424"
+    ],
+    "below_threshold_pair_ids": [
+      "negative_control_candidate:nazario:000187::nazario:000404",
+      "negative_control_candidate:nazario:000228::nazario:000287"
+    ]
+  },
+  "exact_score_recall_audit": {
+    "positive_universe_size": 1493,
+    "within_source_unordered_pairs_compared": 1033306,
+    "total_within_source_pairs": 1113778,
+    "pairs_with_jaccard_ge_0_30": 899,
+    "found_by_baseline_blocking": 600,
+    "missed_by_baseline_blocking": 299,
+    "score_level_candidate_recall": 0.667408,
+    "missed_score_min": 0.301887,
+    "missed_score_median": 0.425197,
+    "missed_score_max": 0.93578,
+    "runtime_seconds": 55.199,
+    "note": "Exact within-source all-pairs oracle used as experiment-only diagnostic. Cross-source pairs excluded to mirror current candidate generation scope."
+  },
+  "variant_evaluation": [
+    {
+      "variant_name": "baseline",
+      "parameters": {},
+      "candidate_pair_count": 600,
+      "increase_over_baseline_600": 0,
+      "overlap_with_baseline": 600,
+      "new_candidate_pairs": 0,
+      "reviewed_strong_recovered": 120,
+      "reviewed_strong_total": 120,
+      "reviewed_related_recovered": 35,
+      "reviewed_related_total": 40,
+      "reviewed_combined_recovered": 155,
+      "reviewed_combined_total": 160,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 0,
+      "runtime_seconds": 0.627,
+      "graph_edge_count_at_threshold_0_30": 600,
+      "graph_largest_component_at_threshold_0_30": 26,
+      "graph_components_gt_5": 9,
+      "graph_components_gt_10": 3
+    },
+    {
+      "variant_name": "relaxed_shared_2",
+      "parameters": {
+        "min_shared_shingles": 2
+      },
+      "candidate_pair_count": 691,
+      "increase_over_baseline_600": 91,
+      "overlap_with_baseline": 600,
+      "new_candidate_pairs": 91,
+      "reviewed_strong_recovered": 120,
+      "reviewed_strong_total": 120,
+      "reviewed_related_recovered": 36,
+      "reviewed_related_total": 40,
+      "reviewed_combined_recovered": 156,
+      "reviewed_combined_total": 160,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 0,
+      "runtime_seconds": 0.711,
+      "graph_edge_count_at_threshold_0_30": 691,
+      "graph_largest_component_at_threshold_0_30": 26,
+      "graph_components_gt_5": 10,
+      "graph_components_gt_10": 3
+    },
+    {
+      "variant_name": "broader_rare_df_16",
+      "parameters": {
+        "max_rare_df": 16
+      },
+      "candidate_pair_count": 840,
+      "increase_over_baseline_600": 240,
+      "overlap_with_baseline": 600,
+      "new_candidate_pairs": 240,
+      "reviewed_strong_recovered": 120,
+      "reviewed_strong_total": 120,
+      "reviewed_related_recovered": 36,
+      "reviewed_related_total": 40,
+      "reviewed_combined_recovered": 156,
+      "reviewed_combined_total": 160,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 4,
+      "runtime_seconds": 0.797,
+      "graph_edge_count_at_threshold_0_30": 840,
+      "graph_largest_component_at_threshold_0_30": 26,
+      "graph_components_gt_5": 9,
+      "graph_components_gt_10": 4
+    },
+    {
+      "variant_name": "relaxed_posting_24",
+      "parameters": {
+        "max_posting_list": 24
+      },
+      "candidate_pair_count": 600,
+      "increase_over_baseline_600": 0,
+      "overlap_with_baseline": 600,
+      "new_candidate_pairs": 0,
+      "reviewed_strong_recovered": 120,
+      "reviewed_strong_total": 120,
+      "reviewed_related_recovered": 35,
+      "reviewed_related_total": 40,
+      "reviewed_combined_recovered": 155,
+      "reviewed_combined_total": 160,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 0,
+      "runtime_seconds": 0.699,
+      "graph_edge_count_at_threshold_0_30": 600,
+      "graph_largest_component_at_threshold_0_30": 26,
+      "graph_components_gt_5": 9,
+      "graph_components_gt_10": 3
+    },
+    {
+      "variant_name": "combined_relaxed",
+      "parameters": {
+        "min_shared_shingles": 2,
+        "max_rare_df": 16,
+        "max_posting_list": 24
+      },
+      "candidate_pair_count": 870,
+      "increase_over_baseline_600": 270,
+      "overlap_with_baseline": 600,
+      "new_candidate_pairs": 270,
+      "reviewed_strong_recovered": 120,
+      "reviewed_strong_total": 120,
+      "reviewed_related_recovered": 38,
+      "reviewed_related_total": 40,
+      "reviewed_combined_recovered": 158,
+      "reviewed_combined_total": 160,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 4,
+      "runtime_seconds": 0.794,
+      "graph_edge_count_at_threshold_0_30": 870,
+      "graph_largest_component_at_threshold_0_30": 26,
+      "graph_components_gt_5": 10,
+      "graph_components_gt_10": 4
+    },
+    {
+      "variant_name": "subject_exact_blocking",
+      "parameters": {},
+      "candidate_pair_count": 99,
+      "increase_over_baseline_600": -501,
+      "overlap_with_baseline": 94,
+      "new_candidate_pairs": 5,
+      "reviewed_strong_recovered": 30,
+      "reviewed_strong_total": 120,
+      "reviewed_related_recovered": 0,
+      "reviewed_related_total": 40,
+      "reviewed_combined_recovered": 30,
+      "reviewed_combined_total": 160,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 0,
+      "runtime_seconds": 0.116,
+      "graph_edge_count_at_threshold_0_30": 99,
+      "graph_largest_component_at_threshold_0_30": 5,
+      "graph_components_gt_5": 0,
+      "graph_components_gt_10": 0
+    }
+  ],
+  "graph_diagnostics": {
+    "baseline_at_0_30": {
+      "edge_count": 600,
+      "nodes_participating_in_edges": 509,
+      "connected_component_count": 167,
+      "largest_component_size": 26,
+      "singleton_component_count": 0,
+      "components_gt_2": 60,
+      "components_gt_5": 9,
+      "components_gt_10": 3,
+      "component_size_distribution": {
+        "2": 107,
+        "3": 29,
+        "4": 12,
+        "5": 10,
+        "7": 2,
+        "8": 1,
+        "9": 2,
+        "10": 1,
+        "11": 1,
+        "23": 1,
+        "26": 1
+      },
+      "mean_component_size": 3.0479,
+      "median_component_size": 2.0,
+      "top_component_sizes": [
+        26,
+        23,
+        11,
+        10,
+        9,
+        9,
+        8,
+        7,
+        7,
+        5
+      ]
+    },
+    "best_extension_variant": "combined_relaxed",
+    "best_extension_at_0_30": {
+      "edge_count": 870,
+      "nodes_participating_in_edges": 517,
+      "connected_component_count": 168,
+      "largest_component_size": 26,
+      "singleton_component_count": 0,
+      "components_gt_2": 60,
+      "components_gt_5": 10,
+      "components_gt_10": 4,
+      "component_size_distribution": {
+        "2": 108,
+        "3": 28,
+        "4": 12,
+        "5": 10,
+        "6": 1,
+        "7": 2,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 2,
+        "24": 1,
+        "26": 1
+      },
+      "mean_component_size": 3.0774,
+      "median_component_size": 2.0,
+      "top_component_sizes": [
+        26,
+        24,
+        11,
+        11,
+        10,
+        9,
+        8,
+        7,
+        7,
+        6
+      ]
+    }
+  },
+  "decision": {
+    "decision_status": "CANDIDATE_GENERATION_EXTENSION_SUPPORTED",
+    "recommended_candidate_mechanism": "combined_relaxed",
+    "blocking_miss_count": 3,
+    "below_threshold_count": 2,
+    "reviewed_reference_semantic_recall": {
+      "same_template_strong": {
+        "reviewed_total": 120,
+        "recovered_in_blocking_candidates": 120,
+        "missed_pair_ids": [],
+        "reviewed_reference_candidate_recall": 1.0
+      },
+      "related_template": {
+        "reviewed_total": 40,
+        "recovered_in_blocking_candidates": 35,
+        "missed_pair_ids": [
+          "negative_control_candidate:nazario:000243::nazario:000310",
+          "negative_control_candidate:nazario:000187::nazario:000404",
+          "negative_control_candidate:nazario:000578::nazario:000601",
+          "negative_control_candidate:nazario:000228::nazario:000287",
+          "negative_control_candidate:nazario:000243::nazario:000424"
+        ],
+        "reviewed_reference_candidate_recall": 0.875
+      },
+      "combined_leakage_relevant": {
+        "reviewed_total": 160,
+        "recovered_in_blocking_candidates": 155,
+        "missed_pair_ids": [
+          "negative_control_candidate:nazario:000243::nazario:000310",
+          "negative_control_candidate:nazario:000187::nazario:000404",
+          "negative_control_candidate:nazario:000578::nazario:000601",
+          "negative_control_candidate:nazario:000228::nazario:000287",
+          "negative_control_candidate:nazario:000243::nazario:000424"
+        ],
+        "reviewed_reference_candidate_recall": 0.96875
+      }
+    },
+    "score_level_recall": {
+      "positive_universe_size": 1493,
+      "within_source_unordered_pairs_compared": 1033306,
+      "total_within_source_pairs": 1113778,
+      "pairs_with_jaccard_ge_0_30": 899,
+      "found_by_baseline_blocking": 600,
+      "missed_by_baseline_blocking": 299,
+      "score_level_candidate_recall": 0.667408,
+      "missed_score_min": 0.301887,
+      "missed_score_median": 0.425197,
+      "missed_score_max": 0.93578,
+      "runtime_seconds": 55.199,
+      "note": "Exact within-source all-pairs oracle used as experiment-only diagnostic. Cross-source pairs excluded to mirror current candidate generation scope."
+    },
+    "decision_rationale": "Baseline blocking is strong but does not recover all score-eligible reviewed leakage-relevant pairs. Variant 'combined_relaxed' recovers 158/160 reviewed leakage-relevant pairs with +270 candidates. 2 reviewed pairs are BELOW_THRESHOLD_RELATED_OR_STRONG (Jaccard < 0.30); these are not recoverable without changing the frozen threshold.",
+    "frozen_relationship_threshold": 0.3,
+    "threshold_changed": false
+  },
+  "exp02_status": "CANDIDATE_GENERATION_EXTENSION_SUPPORTED"
+}

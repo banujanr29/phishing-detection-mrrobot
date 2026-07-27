@@ -1,0 +1,27 @@
+{
+  "milestone": "email_language_and_exp02_v2",
+  "date_utc": "2026-07-26",
+  "prior_milestone": "email_preprocessing_v1",
+  "prior_project_report": "docs/Project_Report_v18.pdf",
+  "report_markdown": "reports/email/Milestone_Report_Email_Language_and_EXP02_v2.md",
+  "project_report_md": "docs/Project_Report_v19.md",
+  "project_report_pdf": "docs/Project_Report_v19.pdf",
+  "figures": [
+    "reports/email/figures/email_milestone_timeline_v19.png",
+    "reports/email/figures/email_exp01_language_decisions.png",
+    "reports/email/figures/email_review_required_reduction.png",
+    "reports/email/figures/email_provisional_pools_v2.png",
+    "reports/email/figures/email_exp02_similarity_distribution.png",
+    "reports/email/figures/email_exp02_annotation_labels.png",
+    "reports/email/figures/email_exp02_annotation_by_band.png",
+    "reports/email/figures/email_exp02_annotation_workflow.png"
+  ],
+  "experiment_artifacts": [
+    "reports/email/experiment_artifacts/exp01_nazario_language",
+    "reports/email/experiment_artifacts/exp02_campaign_grouping"
+  ],
+  "exp01_status": "COMPLETE",
+  "exp02_status": "PAIR_REVIEW_COMPLETE_THRESHOLD_PENDING",
+  "notebook02_status": "LANGUAGE_POLICY_INTEGRATED",
+  "threshold_selected": null
+}

@@ -1,0 +1,181 @@
+{
+  "activity": {
+    "n_evaluations": 97,
+    "n_promotions": 59,
+    "stream_rows": 50241
+  },
+  "analysis": {
+    "architecture_verdict": "INCONCLUSIVE",
+    "block_outcomes": {
+      "g_losses": 8,
+      "g_wins": 69,
+      "ties": 1
+    },
+    "c2_summary": {
+      "aggregate_c2_delta_f1_weighted": 0.04101476710025309,
+      "n_evaluations_with_c2": 76,
+      "n_g_eq_f": 39,
+      "n_g_gt_f": 33,
+      "n_g_lt_f": 4,
+      "total_c2_support_rows": 874
+    },
+    "category_aggregate": [
+      {
+        "mean_prevalence": 0.2227865796831314,
+        "memory_category": "C1_recent_seen",
+        "n_evaluations_with_support": 97,
+        "total_row_count": 21460,
+        "weighted_delta_f1": 0.0022596348129957674,
+        "weighted_f_candidate_f1": 0.43854572567840255,
+        "weighted_g_candidate_f1": 0.44080536049139846
+      },
+      {
+        "mean_prevalence": 0.2940503432494279,
+        "memory_category": "C2_replay_only",
+        "n_evaluations_with_support": 76,
+        "total_row_count": 874,
+        "weighted_delta_f1": 0.04101476710025309,
+        "weighted_f_candidate_f1": 0.4213991033340381,
+        "weighted_g_candidate_f1": 0.4624138704342912
+      },
+      {
+        "mean_prevalence": 0.22419252691576946,
+        "memory_category": "C3_old_not_replayed",
+        "n_evaluations_with_support": 65,
+        "total_row_count": 1579,
+        "weighted_delta_f1": 0.008835442324714777,
+        "weighted_f_candidate_f1": 0.34109375147225124,
+        "weighted_g_candidate_f1": 0.34992919379696596
+      },
+      {
+        "mean_prevalence": 0.11461341359254891,
+        "memory_category": "C4_never_seen_adaptively",
+        "n_evaluations_with_support": 97,
+        "total_row_count": 24587,
+        "weighted_delta_f1": 0.014030846520306707,
+        "weighted_f_candidate_f1": 0.23710207771482286,
+        "weighted_g_candidate_f1": 0.25113292423512956
+      }
+    ],
+    "coverage_phases": {
+      "early": {
+        "mean_novel_vector_fraction": 0.8525023201905964,
+        "mean_old_vector_coverage": 0.7593151194939244,
+        "n_evaluations": 26
+      },
+      "late": {
+        "mean_novel_vector_fraction": 0.8308224541680989,
+        "mean_old_vector_coverage": 0.18735123958228736,
+        "n_evaluations": 26
+      },
+      "middle": {
+        "mean_novel_vector_fraction": 0.8489268948013008,
+        "mean_old_vector_coverage": 0.2974952151231446,
+        "n_evaluations": 26
+      }
+    },
+    "dev_full_replication": "REPLICATED",
+    "elapsed_seconds": 3882.8618060999997,
+    "figures": [
+      "f_vs_g_recent_f1_over_time.png",
+      "paired_delta_recent_f1_over_time.png",
+      "paired_delta_recent_f1_distribution.png",
+      "recent_f1_volatility_comparison.png",
+      "historical_f1_vs_v10_over_time.png",
+      "replay_temporal_composition_stacked.png",
+      "replay_fe_vector_coverage_over_time.png",
+      "c1_c4_f1_comparison.png",
+      "c1_c4_support_counts.png",
+      "replay_novel_vector_fraction_over_time.png",
+      "c2_vs_c3_comparison.png",
+      "training_runtime_comparison.png"
+    ],
+    "full_g_decision": null,
+    "historical_drift": {
+      "final_deployed_f1": 0.9041297935103245,
+      "final_f_candidate_hist_f1": 0.9036550308008213,
+      "final_g_candidate_hist_f1": 0.8983498349834983,
+      "max_deployed_degradation_vs_v10": -0.013738510398365489,
+      "v10_baseline": 0.9171118666019104
+    },
+    "leakage_ok": true,
+    "low_f1_blocks": {
+      "f_candidate": 26,
+      "g_candidate": 22,
+      "threshold": 0.2
+    },
+    "n_saturated_evaluations": 78,
+    "n_valid_evaluations": 97,
+    "primary_endpoint": {
+      "bootstrap_ci_high": 0.02544483580952912,
+      "bootstrap_ci_low": 0.015531234973977981,
+      "max": 0.07553611437106578,
+      "mean": 0.020543903743492034,
+      "median": 0.021281652066616558,
+      "min": -0.04375696767001115,
+      "n_bootstrap": 2000,
+      "n_evaluations": 78,
+      "q1": 0.004783491346439711,
+      "q3": 0.0334217035683776,
+      "random_seed": 42,
+      "std": 0.021561318641606486
+    },
+    "recent_summary": {
+      "f_mean": 0.31931260200453637,
+      "f_median": 0.2824074074074074,
+      "f_std": 0.17595152678098294,
+      "g_mean": 0.33583244212816904,
+      "g_median": 0.3076923076923077,
+      "g_std": 0.17802783007308295
+    },
+    "replay_hypothesis_verdict": "STRONGLY SUPPORTED",
+    "stage": "full",
+    "verdict_classification": "STRONGLY SUPPORTED",
+    "volatility": {
+      "f_candidate": {
+        "mean_adjacent_abs_delta": 0.14620101488319937,
+        "std": 0.17595152678098294
+      },
+      "g_candidate": {
+        "mean_adjacent_abs_delta": 0.1472136559206295,
+        "std": 0.17802783007308295
+      },
+      "non_inferior": true
+    }
+  },
+  "created_at_utc": "2026-07-25T13:20:58.612564+00:00",
+  "elapsed_seconds": 3882.8618060999997,
+  "protocol": {
+    "comparison_tier": "tier_1_coupled_counterfactual",
+    "decision_threshold": 0.5,
+    "eval_cadence": 500,
+    "experiment": "G_replay_memory_full",
+    "experiment_type": "coupled_f_vs_g_counterfactual",
+    "f_retraining_corpus": "original_train \u222a latest W=10000 eligible adaptive rows",
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "frozen_stream_metadata_path": "data/external/deepurlbench/deepurlbench_external_frozen_metadata.json",
+    "frozen_stream_path": "data/external/deepurlbench/deepurlbench_external_frozen.parquet",
+    "frozen_stream_sha256": "496adde22e57a4f7e5f0e90d5f534f2de4d47b6b701775b5fd6b80fe257e8640",
+    "g_dev_max_rows": 50241,
+    "g_retraining_corpus": "original_train \u222a latest W=10000 \u222a replay M=5000 from A_old",
+    "magg_enabled": false,
+    "model_family": "XGBoost",
+    "phiusiil_history_excluded": true,
+    "ppaw_enabled": false,
+    "promotion_rule": "overlap_count==0 AND candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta (F-candidate only; G is counterfactual for deployment)",
+    "random_state": 42,
+    "recent_holdout_size": 500,
+    "replay_algorithm": "stratified_chronological_reservoir",
+    "replay_memory_size": 5000,
+    "replay_seed": 42,
+    "rwr_window_size": 10000,
+    "shuffle": false,
+    "stability_f1_tolerance": 0.004945,
+    "stability_f1_tolerance_rationale": "\u03b4=0.004945 established during Experiment E DDAP development; unchanged in G to isolate replay memory as the sole candidate-training factor.",
+    "starting_deployed_version": "v1.0",
+    "window_size": 500,
+    "xgb_model_continuation": false,
+    "xgb_train_from_scratch": true
+  }
+}

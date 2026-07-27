@@ -1,0 +1,6 @@
+tier,outcome,count,mean,median,min,max
+easy,rejected,19,0.23578947368421055,0.246,0.114,0.272
+hard,promoted,8,0.8292499999999999,0.828,0.818,0.844
+hard,rejected,10,0.8102,0.813,0.722,0.854
+medium,promoted,1,0.148,0.148,0.148,0.148
+medium,rejected,19,0.27052631578947367,0.27,0.182,0.318

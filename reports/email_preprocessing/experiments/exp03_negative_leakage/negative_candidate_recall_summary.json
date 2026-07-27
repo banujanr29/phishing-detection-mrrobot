@@ -1,0 +1,364 @@
+{
+  "experiment_id": "EXP_EMAIL_03",
+  "audit_version": "exp03_negative_candidate_generation_recall_audit_v1",
+  "execution_timestamp_utc": "2026-07-27T07:00:36+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "frozen_evidence": {
+    "primary_annotated_sha256": "63997a2d3c301d58ab1f7eb9e7e22422e592307b55aeeb68108d5022a34c1369",
+    "control_annotated_sha256": "ccf360360b67f889079ae6097b6346d0b0d0c3e841d65caade2cc82b90468a31",
+    "threshold_assessment_sha256": "97013c571aec84ad3775ca7565bca52077fcd3ce68019726bef6f5ab96d90332",
+    "combined_reference_counts": {
+      "AMBIGUOUS": 33,
+      "NOT_RELATED": 34,
+      "RELATED_CONTENT_OR_TEMPLATE": 20,
+      "SAME_CONTENT_OR_TEMPLATE_STRONG": 133,
+      "TOTAL": 220
+    },
+    "frozen_relationship_threshold": 0.403439
+  },
+  "current_mechanism": {
+    "name": "combined_relaxed",
+    "parameters": {
+      "min_shared_shingles": 2,
+      "max_rare_df": 16,
+      "max_posting_list": 24
+    },
+    "candidate_floor_jaccard": 0.3,
+    "candidate_pair_count": 43266,
+    "runtime_seconds": 63.719
+  },
+  "reviewed_reference_candidate_recall": {
+    "same_content_or_template_strong": {
+      "reviewed_total": 133,
+      "recovered_in_blocking_candidates": 131,
+      "missed_pair_ids": [
+        "negative_control:ceas_08:012096::ceas_08:013187",
+        "negative_control:ceas_08:031970::ceas_08:032017"
+      ],
+      "reviewed_reference_candidate_recall": 0.984962
+    },
+    "related_content_or_template": {
+      "reviewed_total": 20,
+      "recovered_in_blocking_candidates": 16,
+      "missed_pair_ids": [
+        "negative_control:ceas_08:005994::ceas_08:021040",
+        "negative_control:ceas_08:002325::ceas_08:006203",
+        "negative_control:ceas_08:019387::ceas_08:026641",
+        "negative_control:ceas_08:005192::ceas_08:015267"
+      ],
+      "reviewed_reference_candidate_recall": 0.8
+    },
+    "combined_leakage_relevant": {
+      "reviewed_total": 153,
+      "recovered_in_blocking_candidates": 147,
+      "missed_pair_ids": [
+        "negative_control:ceas_08:012096::ceas_08:013187",
+        "negative_control:ceas_08:005994::ceas_08:021040",
+        "negative_control:ceas_08:002325::ceas_08:006203",
+        "negative_control:ceas_08:031970::ceas_08:032017",
+        "negative_control:ceas_08:019387::ceas_08:026641",
+        "negative_control:ceas_08:005192::ceas_08:015267"
+      ],
+      "reviewed_reference_candidate_recall": 0.960784
+    },
+    "not_related_descriptive": {
+      "reviewed_total": 34,
+      "included_in_blocking_candidates": 2,
+      "candidate_inclusion_rate": 0.058824
+    },
+    "ambiguous_descriptive": {
+      "reviewed_total": 33,
+      "included_in_blocking_candidates": 27,
+      "candidate_inclusion_rate": 0.818182
+    }
+  },
+  "threshold_eligible_reference_recall": {
+    "same_content_or_template_strong": {
+      "threshold_eligible_total": 110,
+      "recovered_in_blocking_candidates": 110,
+      "missed_pair_ids": [],
+      "threshold_eligible_reference_recall": 1.0
+    },
+    "related_content_or_template": {
+      "threshold_eligible_total": 8,
+      "recovered_in_blocking_candidates": 8,
+      "missed_pair_ids": [],
+      "threshold_eligible_reference_recall": 1.0
+    },
+    "combined_leakage_relevant": {
+      "threshold_eligible_total": 118,
+      "recovered_in_blocking_candidates": 118,
+      "missed_pair_ids": [],
+      "threshold_eligible_reference_recall": 1.0
+    }
+  },
+  "missed_pair_classifications": [
+    {
+      "pair_id": "negative_control:ceas_08:012096::ceas_08:013187",
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "jaccard_similarity": 0.264706,
+      "failure_type": "BELOW_CANDIDATE_FLOOR",
+      "failure_reason": "JACCARD_BELOW_0_30_CANDIDATE_FLOOR|STRUCTURAL_SIMILARITY_NOT_CAPTURED_BY_SHINGLES"
+    },
+    {
+      "pair_id": "negative_control:ceas_08:005994::ceas_08:021040",
+      "review_label": "RELATED_CONTENT_OR_TEMPLATE",
+      "jaccard_similarity": 0.254398,
+      "failure_type": "BELOW_CANDIDATE_FLOOR",
+      "failure_reason": "JACCARD_BELOW_0_30_CANDIDATE_FLOOR|INSUFFICIENT_SHARED_RARE_SHINGLES|FEWER_THAN_MIN_SHARED_BLOCKING_SHINGLES"
+    },
+    {
+      "pair_id": "negative_control:ceas_08:002325::ceas_08:006203",
+      "review_label": "RELATED_CONTENT_OR_TEMPLATE",
+      "jaccard_similarity": 0.227273,
+      "failure_type": "BELOW_CANDIDATE_FLOOR",
+      "failure_reason": "JACCARD_BELOW_0_30_CANDIDATE_FLOOR"
+    },
+    {
+      "pair_id": "negative_control:ceas_08:031970::ceas_08:032017",
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "jaccard_similarity": 0.263764,
+      "failure_type": "BELOW_CANDIDATE_FLOOR",
+      "failure_reason": "JACCARD_BELOW_0_30_CANDIDATE_FLOOR|STRUCTURAL_SIMILARITY_NOT_CAPTURED_BY_SHINGLES"
+    },
+    {
+      "pair_id": "negative_control:ceas_08:019387::ceas_08:026641",
+      "review_label": "RELATED_CONTENT_OR_TEMPLATE",
+      "jaccard_similarity": 0.215686,
+      "failure_type": "BELOW_CANDIDATE_FLOOR",
+      "failure_reason": "JACCARD_BELOW_0_30_CANDIDATE_FLOOR"
+    },
+    {
+      "pair_id": "negative_control:ceas_08:005192::ceas_08:015267",
+      "review_label": "RELATED_CONTENT_OR_TEMPLATE",
+      "jaccard_similarity": 0.111111,
+      "failure_type": "BELOW_CANDIDATE_FLOOR",
+      "failure_reason": "JACCARD_BELOW_0_30_CANDIDATE_FLOOR|INSUFFICIENT_SHARED_RARE_SHINGLES"
+    }
+  ],
+  "score_level_audit": {
+    "overall_audit_type": "MIXED_EXACT_AND_HIGH_COVERAGE_ESTIMATE",
+    "source_audits": [
+      {
+        "source_dataset": "ling",
+        "audit_type": "EXACT",
+        "universe_size": 2859,
+        "within_source_unordered_pairs_compared": 4085511,
+        "pairs_with_jaccard_ge_0_403439": 336,
+        "found_by_baseline_blocking": 246,
+        "missed_by_baseline_blocking": 90,
+        "score_level_candidate_recall": 0.732143,
+        "runtime_seconds": 208.075
+      },
+      {
+        "source_dataset": "spamassassin",
+        "audit_type": "HIGH_COVERAGE_ESTIMATE",
+        "universe_size": 5802,
+        "oracle_raw_pair_count": 2116,
+        "estimated_pairs_with_jaccard_ge_0_403439": 1562,
+        "found_by_baseline_blocking": 1460,
+        "estimated_missed_by_baseline_blocking": 102,
+        "estimated_score_level_candidate_recall": 0.934699,
+        "runtime_seconds": 1.462,
+        "note": "Relaxed inverted-index oracle (min_shared=1, max_rare_df=32). Estimate only \u2014 not an exact all-pairs enumeration."
+      },
+      {
+        "source_dataset": "enron_csv",
+        "audit_type": "REFERENCE_ONLY",
+        "universe_size": 15474,
+        "note": "Full exact or high-coverage score-level enumeration omitted for computational cost at this source scale; reviewed-reference and threshold-eligible recall provide primary evidence."
+      },
+      {
+        "source_dataset": "ceas_08",
+        "audit_type": "REFERENCE_ONLY",
+        "universe_size": 38964,
+        "note": "Full exact or high-coverage score-level enumeration omitted for computational cost at this source scale; reviewed-reference and threshold-eligible recall provide primary evidence."
+      }
+    ]
+  },
+  "variant_evaluations": [
+    {
+      "variant_name": "combined_relaxed_baseline",
+      "parameters": {
+        "min_shared_shingles": 2,
+        "max_rare_df": 16,
+        "max_posting_list": 24
+      },
+      "candidate_pair_count": 43266,
+      "increase_over_baseline_43266": 0,
+      "candidate_density_vs_universe": 2.173e-05,
+      "runtime_seconds": 43.585,
+      "reviewed_strong_recovered": 131,
+      "reviewed_strong_total": 133,
+      "reviewed_related_recovered": 16,
+      "reviewed_related_total": 20,
+      "reviewed_combined_recovered": 147,
+      "reviewed_combined_total": 153,
+      "threshold_eligible_strong_recovered": 110,
+      "threshold_eligible_strong_total": 110,
+      "threshold_eligible_related_recovered": 8,
+      "threshold_eligible_related_total": 8,
+      "threshold_eligible_combined_recovered": 118,
+      "threshold_eligible_combined_total": 118,
+      "reviewed_not_related_introduced": 0,
+      "reviewed_ambiguous_introduced": 0,
+      "graph_edge_count_at_threshold_0_403439": 32924,
+      "graph_largest_component_at_threshold_0_403439": 237,
+      "graph_components_gt_5": 441,
+      "graph_components_gt_10": 185,
+      "graph_components_gt_50": 10,
+      "graph_components_gt_100": 4
+    }
+  ],
+  "graph_comparison_at_threshold_0_403439": [
+    {
+      "variant_name": "combined_relaxed_baseline",
+      "candidate_pair_count": 43266,
+      "runtime_seconds": 43.585,
+      "graph_edge_count_at_threshold_0_403439": 32924,
+      "graph_largest_component_at_threshold_0_403439": 237,
+      "graph_components_gt_5": 441,
+      "graph_components_gt_10": 185,
+      "graph_components_gt_50": 10,
+      "graph_components_gt_100": 4,
+      "threshold_eligible_combined_recall": 1.0
+    }
+  ],
+  "source_subtype_findings": {
+    "miss_concentration_by_source": {
+      "ceas_08": {
+        "total_missed_leakage_relevant": 6,
+        "blocking_miss_count": 0,
+        "below_candidate_floor_count": 6
+      }
+    },
+    "miss_concentration_by_subtype_pair": {
+      "HAM_HAM": {
+        "BELOW_CANDIDATE_FLOOR": 2
+      },
+      "SPAM_SPAM": {
+        "BELOW_CANDIDATE_FLOOR": 4
+      }
+    },
+    "threshold_eligible_blocking_miss_count": 0,
+    "threshold_eligible_blocking_miss_pair_ids": []
+  },
+  "ham_spam_semantic_conflict_findings": {
+    "count": 6,
+    "note": "HAM vs SPAM near-identical template pairs indicate dataset label-semantic inconsistency. Not relabelled; not ordinary false merges.",
+    "pairs": [
+      {
+        "pair_id": "negative_within_source:ceas_08:003025::ceas_08:018305",
+        "jaccard_similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM",
+        "reference_set": "primary_150"
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004793::ceas_08:028699",
+        "jaccard_similarity": 0.707173,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM",
+        "reference_set": "primary_150"
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004315::ceas_08:005508",
+        "jaccard_similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM",
+        "reference_set": "primary_150"
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:012072::ceas_08:014062",
+        "jaccard_similarity": 0.764706,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits.",
+        "subtype_a": "SPAM",
+        "subtype_b": "HAM",
+        "reference_set": "primary_150"
+      },
+      {
+        "pair_id": "negative_control:ceas_08:003025::ceas_08:005508",
+        "jaccard_similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM",
+        "reference_set": "negative_control_70"
+      },
+      {
+        "pair_id": "negative_control:ceas_08:004315::ceas_08:018305",
+        "jaccard_similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM",
+        "reference_set": "negative_control_70"
+      }
+    ]
+  },
+  "decision": {
+    "negative_candidate_generation_status": "CURRENT_MECHANISM_SUPPORTED",
+    "recommended_candidate_mechanism": "combined_relaxed",
+    "blocking_miss_count": 0,
+    "below_candidate_floor_count": 6,
+    "below_relationship_threshold_count": 0,
+    "threshold_eligible_reference_recall": {
+      "same_content_or_template_strong": {
+        "threshold_eligible_total": 110,
+        "recovered_in_blocking_candidates": 110,
+        "missed_pair_ids": [],
+        "threshold_eligible_reference_recall": 1.0
+      },
+      "related_content_or_template": {
+        "threshold_eligible_total": 8,
+        "recovered_in_blocking_candidates": 8,
+        "missed_pair_ids": [],
+        "threshold_eligible_reference_recall": 1.0
+      },
+      "combined_leakage_relevant": {
+        "threshold_eligible_total": 118,
+        "recovered_in_blocking_candidates": 118,
+        "missed_pair_ids": [],
+        "threshold_eligible_reference_recall": 1.0
+      }
+    },
+    "reviewed_reference_recall": {
+      "combined": 0.9607843137254902
+    },
+    "decision_rationale": "Baseline combined_relaxed blocking recovers 147/153 reviewed leakage-relevant pairs (96.1%). Threshold-eligible reference recall (Jaccard >= 0.403439) is 118/118 (100.0%). 6 reviewed leakage-relevant pairs fall below the 0.30 candidate floor; these would not link at the frozen relationship threshold even if recovered. No evaluated extension materially improves threshold-eligible recall without unacceptable candidate growth or graph chaining. Score-level audits: ling (EXACT): recall=0.732143; spamassassin (HIGH_COVERAGE_ESTIMATE): recall=0.934699; enron_csv (REFERENCE_ONLY): recall=None; ceas_08 (REFERENCE_ONLY): recall=None.",
+    "frozen_relationship_threshold": 0.403439,
+    "relationship_threshold_changed": false
+  },
+  "negative_candidate_generation_status": "CURRENT_MECHANISM_SUPPORTED",
+  "exp03_status": "NEGATIVE_CANDIDATE_GENERATION_VALIDATED_INTEGRATION_PENDING",
+  "limitations": [
+    "Reviewed 220-pair reference is stratified exploratory evidence, not a random sample.",
+    "Score-level audit uses EXACT enumeration for Ling only; larger sources use HIGH_COVERAGE_ESTIMATE oracles.",
+    "Candidate floor (0.30) differs from relationship threshold (0.403439); pairs between these values are acceptable non-edges.",
+    "Six reviewed leakage-relevant pairs below candidate floor would require floor lowering, not threshold change.",
+    "Threshold and candidate mechanism remain EXP03 evidence until separately authorized for Notebook 02."
+  ],
+  "reproducibility_metadata": {
+    "module": "email_pipeline.experiments.exp03_negative_candidate_generation_recall_audit",
+    "audit_version": "exp03_negative_candidate_generation_recall_audit_v1",
+    "eligible_negative_universe_count": 63099,
+    "frozen_primary_annotated_path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_pair_review_annotated_v1.csv",
+    "frozen_control_annotated_path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_control_pair_annotated_v1.csv",
+    "frozen_threshold_assessment_path": "reports/email_preprocessing/experiments/exp03_negative_leakage/final_negative_threshold_assessment.json"
+  },
+  "artifact_paths": {
+    "negative_candidate_recall_failure_analysis_csv": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_candidate_recall_failure_analysis.csv",
+    "negative_candidate_variant_evaluation_csv": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_candidate_variant_evaluation.csv",
+    "negative_candidate_graph_comparison_csv": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_candidate_graph_comparison.csv",
+    "negative_candidate_score_recall_audit_csv": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_candidate_score_recall_audit.csv",
+    "negative_candidate_recall_summary_json": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_candidate_recall_summary.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "n_saturated_evaluations": 78,
+  "primary_delta_recent_h_adaptive_minus_baseline": {
+    "bootstrap_ci_high": 0.11524586300112312,
+    "bootstrap_ci_low": 0.08716943771454949,
+    "max": 0.2886232681298599,
+    "mean": 0.10196189548983231,
+    "median": 0.10062900984284505,
+    "min": -0.2425063199711087,
+    "n_bootstrap": 2000,
+    "n_evaluations": 78,
+    "random_seed": 42,
+    "std": 0.06288497963842268
+  },
+  "stability_guard": 0.03,
+  "stability_pass_rate": 1.0
+}

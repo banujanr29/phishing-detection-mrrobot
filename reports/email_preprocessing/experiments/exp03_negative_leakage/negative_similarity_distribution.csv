@@ -1,0 +1,7 @@
+scope,pair_count,min_similarity,median_similarity,max_similarity
+all_candidates,43266,0.3,0.627119,1.0
+source_scope:cross_source,9,0.7125,0.7125,0.7125
+source_scope:within_source,43257,0.3,0.626866,1.0
+subtype_pair:HAM_HAM,17156,0.3,0.5265285,1.0
+subtype_pair:HAM_SPAM,6,0.414508,0.414508,0.764706
+subtype_pair:SPAM_SPAM,26104,0.3,0.701493,0.999324

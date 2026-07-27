@@ -1,0 +1,2 @@
+variant_name,candidate_pair_count,runtime_seconds,graph_edge_count_at_threshold_0_403439,graph_largest_component_at_threshold_0_403439,graph_components_gt_5,graph_components_gt_10,graph_components_gt_50,graph_components_gt_100,threshold_eligible_combined_recall
+combined_relaxed_baseline,43266,43.585,32924,237,441,185,10,4,1.0

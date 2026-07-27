@@ -1,0 +1,7 @@
+{
+  "frozen_at_utc": "2026-07-25T14:07:29.098774+00:00",
+  "historical_final_sha256": "b3f1f81a9bedbf9e75e1230fc5a8155a3d7583619e4466aec7f4cc7c4a68f827",
+  "recent_final_sha256": "aef8ca5b9caad10ea784bf33fb6956be8a5b4a22e64e69c0f289dda74240efed",
+  "mixed_final_sha256": "74ae14e3bd7e71bb33fdd7b6a3898cda101f11b5f8fde4e69e0f44acccbe8f89",
+  "source_test_csv_sha256": "1d1c2821c5459357c22b156a476627e34f0e82b81958bf05d03081b63cae63eb"
+}

@@ -1,0 +1,101 @@
+{
+  "activity": {
+    "n_cycles": 100,
+    "n_ddap_evaluations": 97,
+    "n_promotions": 59,
+    "n_retrains": 98,
+    "stream_rows": 50241
+  },
+  "analysis": {
+    "experiment_e_comparison": {
+      "experiment_e": {
+        "dataset": "PhiUSIIL tiered stream",
+        "evaluations": 57,
+        "mean_delta_historical_f1": 8.819781468362211e-05,
+        "mean_delta_recent_f1": 0.000565344139110527,
+        "promotions": 9
+      },
+      "experiment_f": {
+        "dataset": "DeepURLBench external frozen stream",
+        "evaluations": 97,
+        "mean_delta_historical_f1": -7.488357870701168e-05,
+        "mean_delta_recent_f1": 0.005684607436394504,
+        "promotions": 59
+      },
+      "note": "Descriptive comparison only \u2014 distributions differ; promotion counts are not directly comparable."
+    },
+    "figures_generated": [
+      "prevalence_over_blocks.png",
+      "drift_events.png",
+      "delta_recent_f1.png",
+      "recent_holdout_f1.png",
+      "historical_f1.png",
+      "plasticity_vs_stability.png",
+      "promotion_timeline.png",
+      "historical_f1_versions.png",
+      "promotion_fp_fn.png",
+      "fe_seen_unseen.png"
+    ],
+    "leakage_violations": 0,
+    "max_historical_degradation_from_v1_0": 0.013738510398365489,
+    "not_safe_to_claim": [
+      "DDAP generalized successfully across phishing datasets without qualification.",
+      "External promotions prove practical deployment benefit on DeepURLBench.",
+      "PhiUSIIL overlap rows were excluded from the primary external stream."
+    ],
+    "safe_to_claim": [
+      "The frozen DDAP framework was externally evaluated on an independent chronological URL dataset without retuning.",
+      "Experiment F used a leakage-cleaned DeepURLBench stream with zero internal train/val/test URL overlap.",
+      "Starting model was original supervised champion v1.0 (\u03b4=0.004945 frozen from Experiment E)."
+    ],
+    "sequential_delta_accumulation": true,
+    "verdict_classification": "MODERATE EXTERNAL SUPPORT"
+  },
+  "created_at_utc": "2026-07-24T12:57:52.806340+00:00",
+  "ddap_config": {
+    "decision_threshold": 0.5,
+    "enable_fpr_guard": false,
+    "recent_holdout_size": 500,
+    "rwr_window_size": 10000,
+    "stability_f1_tolerance": 0.004945,
+    "stability_fpr_tolerance": null
+  },
+  "elapsed_seconds": 2585.645100099995,
+  "final_model_version": "v1.59",
+  "promotion_statistics": {
+    "mean_delta_historical_f1": -7.488357870701168e-05,
+    "mean_delta_recent_f1": 0.005684607436394504,
+    "n_evaluations": 97,
+    "n_invalid_leakage": 0,
+    "n_promotions": 59,
+    "n_valid_evaluations": 97,
+    "promotion_rule": "overlap_count==0 AND candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta",
+    "recent_holdout_size": 500,
+    "stability_f1_tolerance": 0.004945
+  },
+  "protocol": {
+    "decision_threshold": 0.5,
+    "eval_cadence": 500,
+    "experiment": "F_external_DDAP",
+    "experiment_type": "external_validation",
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "frozen_stream_metadata_path": "data/external/deepurlbench/deepurlbench_external_frozen_metadata.json",
+    "frozen_stream_path": "data/external/deepurlbench/deepurlbench_external_frozen.parquet",
+    "magg_enabled": false,
+    "model_family": "XGBoost",
+    "phiusiil_history_excluded": true,
+    "ppaw_enabled": false,
+    "promotion_rule": "overlap_count==0 AND candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta",
+    "random_state": 42,
+    "recent_holdout_size": 500,
+    "retraining_corpus": "original_train \u222a latest W=10000 eligible external adaptive rows",
+    "rwr_window_size": 10000,
+    "shuffle": false,
+    "stability_f1_tolerance": 0.004945,
+    "stability_f1_tolerance_rationale": "\u03b4=0.004945 established during Experiment E DDAP development; carried forward unchanged so DeepURLBench remains external validation, not a tuning dataset.",
+    "starting_deployed_version": "v1.0",
+    "window_size": 500
+  },
+  "starting_model_version": "v1.0"
+}

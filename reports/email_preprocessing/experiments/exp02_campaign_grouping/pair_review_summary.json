@@ -1,0 +1,306 @@
+{
+  "experiment_id": "EXP_EMAIL_02",
+  "annotation_version": "exp02_pair_annotation_v1",
+  "execution_timestamp_utc": "2026-07-26T14:52:09+00:00",
+  "frozen_pair_sample": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_sample.csv",
+    "rows": 142,
+    "unique_pair_id": 142,
+    "sha256": "e7e7afdda15f17be06ca78d21dde7fa3bacbe059aa92860f774d5f67127cb097",
+    "sampling_seed": 42
+  },
+  "pairs_successfully_resolved": 142,
+  "unresolved_record_ids": [],
+  "total_pairs": 142,
+  "label_counts": {
+    "AMBIGUOUS": 7,
+    "NOT_RELATED": 0,
+    "RELATED_TEMPLATE": 21,
+    "SAME_TEMPLATE_STRONG": 114
+  },
+  "label_counts_by_similarity_band": {
+    "AMBIGUOUS": {
+      "borderline": 0,
+      "high": 1,
+      "lower_control": 5,
+      "moderate_high": 1,
+      "very_high": 0
+    },
+    "RELATED_TEMPLATE": {
+      "borderline": 6,
+      "high": 0,
+      "lower_control": 13,
+      "moderate_high": 2,
+      "very_high": 0
+    },
+    "SAME_TEMPLATE_STRONG": {
+      "borderline": 23,
+      "high": 28,
+      "lower_control": 10,
+      "moderate_high": 25,
+      "very_high": 28
+    }
+  },
+  "label_counts_by_source_pair_stratum": {
+    "AMBIGUOUS": {
+      "nazario_nazario": 7,
+      "phishfuzzer_phishfuzzer": 0
+    },
+    "RELATED_TEMPLATE": {
+      "nazario_nazario": 21,
+      "phishfuzzer_phishfuzzer": 0
+    },
+    "SAME_TEMPLATE_STRONG": {
+      "nazario_nazario": 112,
+      "phishfuzzer_phishfuzzer": 2
+    }
+  },
+  "blind_similarity_diagnostics": {
+    "RELATED_TEMPLATE": {
+      "count": 21,
+      "median_similarity": 0.490196,
+      "min_similarity": 0.32,
+      "max_similarity": 0.739837
+    },
+    "SAME_TEMPLATE_STRONG": {
+      "count": 114,
+      "median_similarity": 0.7900860000000001,
+      "min_similarity": 0.30303,
+      "max_similarity": 1.0
+    },
+    "AMBIGUOUS": {
+      "count": 7,
+      "median_similarity": 0.34375,
+      "min_similarity": 0.305263,
+      "max_similarity": 0.816
+    }
+  },
+  "annotation_quality_audit": {
+    "high_similarity_not_related": [],
+    "low_similarity_same_template_strong": [
+      {
+        "pair_id": "positive_within_source:nazario:000021::nazario:000036",
+        "similarity_score": 0.647887,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000162::nazario:000216",
+        "similarity_score": 0.64881,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000211::nazario:000216",
+        "similarity_score": 0.656627,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000146::nazario:000198",
+        "similarity_score": 0.692308,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001413::nazario:001513",
+        "similarity_score": 0.681818,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000375::nazario:000379",
+        "similarity_score": 0.608,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001510::nazario:001524",
+        "similarity_score": 0.695122,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000528::nazario:000553",
+        "similarity_score": 0.666667,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000427::nazario:000428",
+        "similarity_score": 0.633333,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000017::nazario:000036",
+        "similarity_score": 0.647887,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001062::nazario:001097",
+        "similarity_score": 0.610465,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000451::nazario:000453",
+        "similarity_score": 0.66129,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000422::nazario:000556",
+        "similarity_score": 0.620155,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001302::nazario:001371",
+        "similarity_score": 0.669492,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000015::nazario:000036",
+        "similarity_score": 0.647887,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001055::nazario:001086",
+        "similarity_score": 0.658683,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001531::nazario:001541",
+        "similarity_score": 0.676923,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001043::nazario:001097",
+        "similarity_score": 0.625,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000103::nazario:000249",
+        "similarity_score": 0.61745,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000211::nazario:000219",
+        "similarity_score": 0.685535,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000245::nazario:000545",
+        "similarity_score": 0.683453,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000026::nazario:000227",
+        "similarity_score": 0.668122,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:phishfuzzer_original_seed_v1:000104::phishfuzzer_original_seed_v1:000250",
+        "similarity_score": 0.671756,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001100::nazario:001105",
+        "similarity_score": 0.459184,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000379::nazario:000791",
+        "similarity_score": 0.566176,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000420::nazario:000437",
+        "similarity_score": 0.322148,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000255::nazario:000258",
+        "similarity_score": 0.461187,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000171::nazario:000351",
+        "similarity_score": 0.354839,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000009::nazario:000156",
+        "similarity_score": 0.30303,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000379::nazario:000398",
+        "similarity_score": 0.531915,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000284::nazario:000455",
+        "similarity_score": 0.5625,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000420::nazario:000427",
+        "similarity_score": 0.587719,
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001034::nazario:001036",
+        "similarity_score": 0.411765,
+        "review_basis": "Body text follows the same template skeleton with only minor substitutions; subject wording varies but the underlying message structure is the same."
+      }
+    ],
+    "ambiguous_cases": [
+      {
+        "pair_id": "positive_within_source:nazario:000246::nazario:000563",
+        "similarity_score": 0.816,
+        "similarity_band": "high",
+        "review_basis": "Mixed structural evidence: some shared fragments or openings are visible, but the relationship is not clear enough for a confident same-template or unrelated classification."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000363::nazario:000817",
+        "similarity_score": 0.438202,
+        "similarity_band": "lower_control",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000287::nazario:000665",
+        "similarity_score": 0.305263,
+        "similarity_band": "lower_control",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000051::nazario:000187",
+        "similarity_score": 0.34375,
+        "similarity_band": "lower_control",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000292::nazario:001494",
+        "similarity_score": 0.311828,
+        "similarity_band": "lower_control",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:001468::nazario:001535",
+        "similarity_score": 0.3083,
+        "similarity_band": "lower_control",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "positive_within_source:nazario:000246::nazario:000444",
+        "similarity_score": 0.769841,
+        "similarity_band": "moderate_high",
+        "review_basis": "Mixed structural evidence: some shared fragments or openings are visible, but the relationship is not clear enough for a confident same-template or unrelated classification."
+      }
+    ]
+  },
+  "exp02_status": "PAIR_REVIEW_COMPLETE_THRESHOLD_PENDING",
+  "threshold_selected": null,
+  "annotated_artifact": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+    "rows": 142,
+    "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2"
+  },
+  "annotation_integrity": {
+    "rows": 142,
+    "unique_pair_id": 142,
+    "missing_review_label": 0,
+    "missing_review_basis": 0,
+    "allowed_labels_only": true
+  }
+}

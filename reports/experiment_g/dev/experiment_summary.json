@@ -1,0 +1,122 @@
+{
+  "activity": {
+    "n_evaluations": 49,
+    "n_promotions": 28,
+    "stream_rows": 25000
+  },
+  "analysis": {
+    "category_aggregate": [
+      {
+        "memory_category": "C1_recent_seen",
+        "n_evaluations_with_support": 49,
+        "total_row_count": 11950,
+        "weighted_delta_f1": 0.0017335044306604883,
+        "weighted_f_candidate_f1": 0.3870274054522438,
+        "weighted_g_candidate_f1": 0.38876090988290424
+      },
+      {
+        "memory_category": "C2_replay_only",
+        "n_evaluations_with_support": 28,
+        "total_row_count": 300,
+        "weighted_delta_f1": 0.048032858209328795,
+        "weighted_f_candidate_f1": 0.5467868124210675,
+        "weighted_g_candidate_f1": 0.5948196706303963
+      },
+      {
+        "memory_category": "C3_old_not_replayed",
+        "n_evaluations_with_support": 17,
+        "total_row_count": 154,
+        "weighted_delta_f1": 0.0055126983216509644,
+        "weighted_f_candidate_f1": 0.57911522399352,
+        "weighted_g_candidate_f1": 0.584627922315171
+      },
+      {
+        "memory_category": "C4_never_seen_adaptively",
+        "n_evaluations_with_support": 49,
+        "total_row_count": 12096,
+        "weighted_delta_f1": 0.007720910242707155,
+        "weighted_f_candidate_f1": 0.23219630665453195,
+        "weighted_g_candidate_f1": 0.23991721689723905
+      }
+    ],
+    "elapsed_seconds": 1704.6919890999998,
+    "figures": [
+      "f_vs_g_recent_f1_over_time.png",
+      "paired_delta_recent_f1_over_time.png",
+      "paired_delta_recent_f1_distribution.png",
+      "recent_f1_volatility_comparison.png",
+      "historical_f1_vs_v10_over_time.png",
+      "replay_temporal_composition_stacked.png",
+      "replay_fe_vector_coverage_over_time.png",
+      "c1_c4_f1_comparison.png",
+      "c1_c4_support_counts.png",
+      "replay_novel_vector_fraction_over_time.png"
+    ],
+    "full_g_decision": "PROCEED TO FULL G",
+    "low_f1_blocks": {
+      "f_candidate": 17,
+      "g_candidate": 15,
+      "threshold": 0.2
+    },
+    "n_saturated_evaluations": 30,
+    "n_valid_evaluations": 49,
+    "primary_endpoint": {
+      "bootstrap_ci_high": 0.024778029532114932,
+      "bootstrap_ci_low": 0.009334533405157273,
+      "max": 0.054564633678557795,
+      "mean": 0.017218486649594796,
+      "median": 0.01682722873132861,
+      "min": -0.04375696767001115,
+      "n_bootstrap": 2000,
+      "n_evaluations": 30,
+      "random_seed": 42,
+      "std": 0.021651372589216393
+    },
+    "verdict_classification": "SUPPORT H_G",
+    "volatility": {
+      "f_candidate": {
+        "mean_adjacent_abs_delta": 0.1558568286500015,
+        "std": 0.1877059812909672
+      },
+      "g_candidate": {
+        "mean_adjacent_abs_delta": 0.15732521891249054,
+        "std": 0.19052896943323713
+      }
+    }
+  },
+  "created_at_utc": "2026-07-25T11:09:52.762435+00:00",
+  "elapsed_seconds": 1704.6919890999998,
+  "protocol": {
+    "comparison_tier": "tier_1_coupled_counterfactual",
+    "decision_threshold": 0.5,
+    "eval_cadence": 500,
+    "experiment": "G_replay_memory_dev",
+    "experiment_type": "coupled_f_vs_g_counterfactual",
+    "f_retraining_corpus": "original_train \u222a latest W=10000 eligible adaptive rows",
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "frozen_stream_metadata_path": "data/external/deepurlbench/deepurlbench_external_frozen_metadata.json",
+    "frozen_stream_path": "data/external/deepurlbench/deepurlbench_external_frozen.parquet",
+    "frozen_stream_sha256": "496adde22e57a4f7e5f0e90d5f534f2de4d47b6b701775b5fd6b80fe257e8640",
+    "g_dev_max_rows": 25000,
+    "g_retraining_corpus": "original_train \u222a latest W=10000 \u222a replay M=5000 from A_old",
+    "magg_enabled": false,
+    "model_family": "XGBoost",
+    "phiusiil_history_excluded": true,
+    "ppaw_enabled": false,
+    "promotion_rule": "overlap_count==0 AND candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta (F-candidate only; G is counterfactual for deployment)",
+    "random_state": 42,
+    "recent_holdout_size": 500,
+    "replay_algorithm": "stratified_chronological_reservoir",
+    "replay_memory_size": 5000,
+    "replay_seed": 42,
+    "rwr_window_size": 10000,
+    "shuffle": false,
+    "stability_f1_tolerance": 0.004945,
+    "stability_f1_tolerance_rationale": "\u03b4=0.004945 established during Experiment E DDAP development; unchanged in G to isolate replay memory as the sole candidate-training factor.",
+    "starting_deployed_version": "v1.0",
+    "window_size": 500,
+    "xgb_model_continuation": false,
+    "xgb_train_from_scratch": true
+  }
+}

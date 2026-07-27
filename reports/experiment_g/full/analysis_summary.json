@@ -1,0 +1,139 @@
+{
+  "architecture_verdict": "INCONCLUSIVE",
+  "block_outcomes": {
+    "g_losses": 8,
+    "g_wins": 69,
+    "ties": 1
+  },
+  "c2_summary": {
+    "aggregate_c2_delta_f1_weighted": 0.04101476710025309,
+    "n_evaluations_with_c2": 76,
+    "n_g_eq_f": 39,
+    "n_g_gt_f": 33,
+    "n_g_lt_f": 4,
+    "total_c2_support_rows": 874
+  },
+  "category_aggregate": [
+    {
+      "mean_prevalence": 0.2227865796831314,
+      "memory_category": "C1_recent_seen",
+      "n_evaluations_with_support": 97,
+      "total_row_count": 21460,
+      "weighted_delta_f1": 0.0022596348129957674,
+      "weighted_f_candidate_f1": 0.43854572567840255,
+      "weighted_g_candidate_f1": 0.44080536049139846
+    },
+    {
+      "mean_prevalence": 0.2940503432494279,
+      "memory_category": "C2_replay_only",
+      "n_evaluations_with_support": 76,
+      "total_row_count": 874,
+      "weighted_delta_f1": 0.04101476710025309,
+      "weighted_f_candidate_f1": 0.4213991033340381,
+      "weighted_g_candidate_f1": 0.4624138704342912
+    },
+    {
+      "mean_prevalence": 0.22419252691576946,
+      "memory_category": "C3_old_not_replayed",
+      "n_evaluations_with_support": 65,
+      "total_row_count": 1579,
+      "weighted_delta_f1": 0.008835442324714777,
+      "weighted_f_candidate_f1": 0.34109375147225124,
+      "weighted_g_candidate_f1": 0.34992919379696596
+    },
+    {
+      "mean_prevalence": 0.11461341359254891,
+      "memory_category": "C4_never_seen_adaptively",
+      "n_evaluations_with_support": 97,
+      "total_row_count": 24587,
+      "weighted_delta_f1": 0.014030846520306707,
+      "weighted_f_candidate_f1": 0.23710207771482286,
+      "weighted_g_candidate_f1": 0.25113292423512956
+    }
+  ],
+  "coverage_phases": {
+    "early": {
+      "mean_novel_vector_fraction": 0.8525023201905964,
+      "mean_old_vector_coverage": 0.7593151194939244,
+      "n_evaluations": 26
+    },
+    "late": {
+      "mean_novel_vector_fraction": 0.8308224541680989,
+      "mean_old_vector_coverage": 0.18735123958228736,
+      "n_evaluations": 26
+    },
+    "middle": {
+      "mean_novel_vector_fraction": 0.8489268948013008,
+      "mean_old_vector_coverage": 0.2974952151231446,
+      "n_evaluations": 26
+    }
+  },
+  "dev_full_replication": "REPLICATED",
+  "elapsed_seconds": 3882.8618060999997,
+  "figures": [
+    "f_vs_g_recent_f1_over_time.png",
+    "paired_delta_recent_f1_over_time.png",
+    "paired_delta_recent_f1_distribution.png",
+    "recent_f1_volatility_comparison.png",
+    "historical_f1_vs_v10_over_time.png",
+    "replay_temporal_composition_stacked.png",
+    "replay_fe_vector_coverage_over_time.png",
+    "c1_c4_f1_comparison.png",
+    "c1_c4_support_counts.png",
+    "replay_novel_vector_fraction_over_time.png",
+    "c2_vs_c3_comparison.png",
+    "training_runtime_comparison.png"
+  ],
+  "full_g_decision": null,
+  "historical_drift": {
+    "final_deployed_f1": 0.9041297935103245,
+    "final_f_candidate_hist_f1": 0.9036550308008213,
+    "final_g_candidate_hist_f1": 0.8983498349834983,
+    "max_deployed_degradation_vs_v10": -0.013738510398365489,
+    "v10_baseline": 0.9171118666019104
+  },
+  "leakage_ok": true,
+  "low_f1_blocks": {
+    "f_candidate": 26,
+    "g_candidate": 22,
+    "threshold": 0.2
+  },
+  "n_saturated_evaluations": 78,
+  "n_valid_evaluations": 97,
+  "primary_endpoint": {
+    "bootstrap_ci_high": 0.02544483580952912,
+    "bootstrap_ci_low": 0.015531234973977981,
+    "max": 0.07553611437106578,
+    "mean": 0.020543903743492034,
+    "median": 0.021281652066616558,
+    "min": -0.04375696767001115,
+    "n_bootstrap": 2000,
+    "n_evaluations": 78,
+    "q1": 0.004783491346439711,
+    "q3": 0.0334217035683776,
+    "random_seed": 42,
+    "std": 0.021561318641606486
+  },
+  "recent_summary": {
+    "f_mean": 0.31931260200453637,
+    "f_median": 0.2824074074074074,
+    "f_std": 0.17595152678098294,
+    "g_mean": 0.33583244212816904,
+    "g_median": 0.3076923076923077,
+    "g_std": 0.17802783007308295
+  },
+  "replay_hypothesis_verdict": "STRONGLY SUPPORTED",
+  "stage": "full",
+  "verdict_classification": "STRONGLY SUPPORTED",
+  "volatility": {
+    "f_candidate": {
+      "mean_adjacent_abs_delta": 0.14620101488319937,
+      "std": 0.17595152678098294
+    },
+    "g_candidate": {
+      "mean_adjacent_abs_delta": 0.1472136559206295,
+      "std": 0.17802783007308295
+    },
+    "non_inferior": true
+  }
+}

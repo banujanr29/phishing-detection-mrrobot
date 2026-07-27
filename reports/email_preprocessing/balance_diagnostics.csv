@@ -1,0 +1,2 @@
+phishing_vs_non_phishing,legitimate_vs_spam,negative_source_composition,positive_provenance_composition,largest_negative_source,largest_negative_source_share
+"{'phishing': 2645, 'non_phishing': 82571}","{'legitimate': 40433, 'spam': 38814}","{'ceas_08': 38964, 'enron_csv': 29424, 'spamassassin': 5802, 'ling': 2859}","{'nazario': 1552, 'phishfuzzer_clear_phishing': 62}",ceas_08,0.5057041622863373

@@ -1,0 +1,11 @@
+{
+  "elapsed_seconds": 3882.8618060999997,
+  "mean_f_train_seconds": 10.811843691836732,
+  "mean_g_overhead_pct": -0.086657825677706,
+  "mean_g_train_seconds": 10.781307581632676,
+  "n_evaluations": 97,
+  "stage": "full",
+  "stream_rows": 50241,
+  "total_f_train_seconds": 1059.5606817999997,
+  "total_g_train_seconds": 1056.5681430000022
+}

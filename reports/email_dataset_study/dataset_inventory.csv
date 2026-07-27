@@ -1,0 +1,25 @@
+dataset_name,path,exists,size_bytes,size_mb,sha256,hash_status,status,analysis_depth,n_rows,n_columns,columns_json,load_status
+nazario,datasets/raw/emails/Nazario.csv,True,7811841.0,7.45,b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184,sha256_ok,PRIMARY_CANDIDATE,full,1565,7,"[""sender"", ""receiver"", ""date"", ""subject"", ""body"", ""urls"", ""label""]",ok
+phishfuzzer_original_seed_v1,datasets/raw/emails/PhishFuzzer_emails_original_seed_v1.json,True,8218997.0,7.8382,394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765,sha256_ok,PARTIAL_CANDIDATE,full,3300,13,"[""No."", ""Subject"", ""Body"", ""Sender"", ""URL"", ""File"", ""Type"", ""Created by"", ""Source"", ""Year"", ""Motivation"", ""Original_ID"", ""Language""]",ok
+spamassassin,datasets/raw/emails/SpamAssasin.csv,True,14879195.0,14.1899,3bfe8f8abff89f69a98456be50413c2fcb20a476141116dd84ee1507b980c00e,sha256_ok,PRIMARY_NEGATIVE_CANDIDATE,full,5809,7,"[""sender"", ""receiver"", ""date"", ""subject"", ""body"", ""label"", ""urls""]",ok
+ceas_08,datasets/raw/emails/CEAS_08.csv,True,67902056.0,64.7564,22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074,sha256_ok,PRIMARY_NEGATIVE_CANDIDATE,full,39154,7,"[""sender"", ""receiver"", ""date"", ""subject"", ""body"", ""label"", ""urls""]",ok
+enron_csv,datasets/raw/emails/Enron.csv,True,44837129.0,42.76,11f28a5bdd3603f1829681ab6b55071b5f9af781b4e6694e39216b2996a96883,sha256_ok,PRIMARY_NEGATIVE_CANDIDATE,full,29767,3,"[""subject"", ""body"", ""label""]",ok
+ling,datasets/raw/emails/Ling.csv,True,9337509.0,8.9049,9407c9e022accc6c831e54c5226b99b30ac4ae07682e63f5d483ed0ec17ff23c,sha256_ok,PRIMARY_NEGATIVE_CANDIDATE,full,2859,3,"[""subject"", ""body"", ""label""]",ok
+nigerian_fraud,datasets/raw/emails/Nigerian_Fraud.csv,True,9192393.0,8.7665,f5d6930763cae6feeae6484131c79655a7440abbb97d6f51eab757aea4e6ab4b,sha256_ok,HOLDOUT,full,3332,7,"[""sender"", ""receiver"", ""date"", ""subject"", ""body"", ""urls"", ""label""]",ok
+phishing_validation_emails,datasets/raw/emails/Phishing_validation_emails.csv,True,203107.0,0.1937,ad15f63cb8db2caaee33c442f1ff4488b9444530a4c42ab63bb580016b160bd3,sha256_ok,AUXILIARY_ONLY,full,2000,2,"[""Email Text"", ""Email Type""]",ok
+nazario_5,datasets/raw/emails/Nazario_5.csv,True,11755517.0,11.2109,,skipped_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+meajor_cleaned_preprocessed,datasets/raw/emails/meajor_cleaned_preprocessed.csv,True,191121228.0,182.2674,,skipped_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+trec_05,datasets/raw/emails/New folder/TREC-05.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+trec_06,datasets/raw/emails/New folder/TREC-06.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+trec_07,datasets/raw/emails/New folder/TREC-07.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_assassin,datasets/raw/emails/New folder/Vectorized/Assassin_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_ceas_08,datasets/raw/emails/New folder/Vectorized/CEAS-08_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_enron,datasets/raw/emails/New folder/Vectorized/Enron_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_ling,datasets/raw/emails/New folder/Vectorized/Ling_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_trec_05,datasets/raw/emails/New folder/Vectorized/TREC-05_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_trec_06,datasets/raw/emails/New folder/Vectorized/TREC-06_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+vectorized_trec_07,datasets/raw/emails/New folder/Vectorized/TREC-07_vectorized_data.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+assassin_duplicate_file,datasets/raw/emails/New folder/Assassin.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+ceas_08_hyphen_duplicate_file,datasets/raw/emails/New folder/CEAS-08.csv,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+enron_maildir,datasets/raw/emails/maildir,True,,,,skipped_maildir_no_recursive_hash_or_sizewalk,DERIVED_EXCLUDED,document_only,,,,skipped_document_only
+enron_mail_archive,datasets/enron_mail_20150507.tar.gz,False,,,,missing_optional_document_only,DERIVED_EXCLUDED,document_only,,,,skipped_document_only

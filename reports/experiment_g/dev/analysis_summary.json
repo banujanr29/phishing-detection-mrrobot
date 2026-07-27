@@ -1,0 +1,80 @@
+{
+  "category_aggregate": [
+    {
+      "memory_category": "C1_recent_seen",
+      "n_evaluations_with_support": 49,
+      "total_row_count": 11950,
+      "weighted_delta_f1": 0.0017335044306604883,
+      "weighted_f_candidate_f1": 0.3870274054522438,
+      "weighted_g_candidate_f1": 0.38876090988290424
+    },
+    {
+      "memory_category": "C2_replay_only",
+      "n_evaluations_with_support": 28,
+      "total_row_count": 300,
+      "weighted_delta_f1": 0.048032858209328795,
+      "weighted_f_candidate_f1": 0.5467868124210675,
+      "weighted_g_candidate_f1": 0.5948196706303963
+    },
+    {
+      "memory_category": "C3_old_not_replayed",
+      "n_evaluations_with_support": 17,
+      "total_row_count": 154,
+      "weighted_delta_f1": 0.0055126983216509644,
+      "weighted_f_candidate_f1": 0.57911522399352,
+      "weighted_g_candidate_f1": 0.584627922315171
+    },
+    {
+      "memory_category": "C4_never_seen_adaptively",
+      "n_evaluations_with_support": 49,
+      "total_row_count": 12096,
+      "weighted_delta_f1": 0.007720910242707155,
+      "weighted_f_candidate_f1": 0.23219630665453195,
+      "weighted_g_candidate_f1": 0.23991721689723905
+    }
+  ],
+  "elapsed_seconds": 1704.6919890999998,
+  "figures": [
+    "f_vs_g_recent_f1_over_time.png",
+    "paired_delta_recent_f1_over_time.png",
+    "paired_delta_recent_f1_distribution.png",
+    "recent_f1_volatility_comparison.png",
+    "historical_f1_vs_v10_over_time.png",
+    "replay_temporal_composition_stacked.png",
+    "replay_fe_vector_coverage_over_time.png",
+    "c1_c4_f1_comparison.png",
+    "c1_c4_support_counts.png",
+    "replay_novel_vector_fraction_over_time.png"
+  ],
+  "full_g_decision": "PROCEED TO FULL G",
+  "low_f1_blocks": {
+    "f_candidate": 17,
+    "g_candidate": 15,
+    "threshold": 0.2
+  },
+  "n_saturated_evaluations": 30,
+  "n_valid_evaluations": 49,
+  "primary_endpoint": {
+    "bootstrap_ci_high": 0.024778029532114932,
+    "bootstrap_ci_low": 0.009334533405157273,
+    "max": 0.054564633678557795,
+    "mean": 0.017218486649594796,
+    "median": 0.01682722873132861,
+    "min": -0.04375696767001115,
+    "n_bootstrap": 2000,
+    "n_evaluations": 30,
+    "random_seed": 42,
+    "std": 0.021651372589216393
+  },
+  "verdict_classification": "SUPPORT H_G",
+  "volatility": {
+    "f_candidate": {
+      "mean_adjacent_abs_delta": 0.1558568286500015,
+      "std": 0.1877059812909672
+    },
+    "g_candidate": {
+      "mean_adjacent_abs_delta": 0.15732521891249054,
+      "std": 0.19052896943323713
+    }
+  }
+}

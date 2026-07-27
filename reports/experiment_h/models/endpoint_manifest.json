@@ -1,0 +1,6 @@
+{
+  "endpoint_rule": "final saturated eval ca68de99-3bbd-4b3a-9db7-a212d1aa7dbd train_end=49499",
+  "final_train_end": 49499,
+  "frozen_at_utc": "2026-07-25T16:36:50.792754+00:00",
+  "threshold": 0.5
+}

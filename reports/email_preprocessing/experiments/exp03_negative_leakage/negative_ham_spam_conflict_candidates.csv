@@ -1,0 +1,3 @@
+pair_id,email_id_a,email_id_b,source_dataset_a,source_dataset_b,source_pair,jaccard_similarity,similarity_band,subject_preview_a,subject_preview_b
+negative_within_source:ceas_08:012072::ceas_08:014062,ceas_08:012072,ceas_08:014062,ceas_08,ceas_08,ceas_08_ceas_08,0.764706,0.70_0.80,Spam:Delivery Status Notification (Failure),Delivery Status Notification (Failure)
+negative_within_source:ceas_08:004793::ceas_08:028699,ceas_08:004793,ceas_08:028699,ceas_08,ceas_08,ceas_08_ceas_08,0.707173,0.70_0.80,[lwv-healthcare] Millions with Chronic illness go untreated - NY Times,Re: [lwv-healthcare] Millions with Chronic illness go untreated - NY Times

@@ -1,0 +1,134 @@
+{
+  "experiment_id": "EXP_EMAIL_02",
+  "threshold_analysis_version": "exp02_threshold_analysis_v1",
+  "execution_timestamp_utc": "2026-07-26T15:01:58+00:00",
+  "frozen_annotation": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+    "rows": 142,
+    "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2"
+  },
+  "annotation_distribution": {
+    "AMBIGUOUS": 7,
+    "RELATED_TEMPLATE": 21,
+    "SAME_TEMPLATE_STRONG": 114
+  },
+  "scorable_pair_count_excluding_ambiguous": 135,
+  "candidate_thresholds_evaluated": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "strict_template_retention": {
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/strict_template_threshold_analysis.csv",
+    "at_threshold_0.70": {
+      "same_template_strong_total": 114.0,
+      "same_template_strong_retained": 81.0,
+      "same_template_strong_missed": 33.0,
+      "retention_recall": 0.710526,
+      "false_split_count": 33.0,
+      "false_split_rate": 0.289474
+    },
+    "at_threshold_0.60": {
+      "same_template_strong_total": 114.0,
+      "same_template_strong_retained": 104.0,
+      "same_template_strong_missed": 10.0,
+      "retention_recall": 0.912281,
+      "false_split_count": 10.0,
+      "false_split_rate": 0.087719
+    }
+  },
+  "broad_leakage_retention": {
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/broad_leakage_threshold_analysis.csv",
+    "at_threshold_0.70": {
+      "same_template_strong_retained": 81.0,
+      "same_template_strong_missed": 33.0,
+      "related_template_retained": 2.0,
+      "related_template_missed": 19.0,
+      "combined_retained": 83.0,
+      "combined_missed": 52.0,
+      "combined_retention_recall": 0.614815
+    }
+  },
+  "low_similarity_strong_pair_analysis": {
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/low_similarity_strong_pair_analysis.csv",
+    "pair_count_below_0.70": 33,
+    "min_similarity": 0.30303
+  },
+  "jaccard_adequacy_assessment": {
+    "assessment": "Word-5-gram Jaccard on conservative-normalized subject+body is useful for ranking many same-template pairs, but it under-recalls content-identified strong templates at moderate thresholds. Low scores persist because of subject rewrites, tokenization sensitivity to URL/recipient substitutions, HTML/plain-text variation, and structural similarity not fully captured by 5-gram shingle overlap.",
+    "option_a_lower_threshold_may_retain_strong_templates": true,
+    "option_a_evidence": {
+      "retention_at_0.70": 0.710526,
+      "retention_at_0.60": 0.912281,
+      "retention_at_0.50": 0.947368,
+      "low_similarity_strong_pair_count_below_0.70": 33
+    },
+    "option_b_lowering_threshold_creates_unknown_false_merge_risk": true,
+    "option_b_reason": "No NOT_RELATED reference labels are available; false-merge rate cannot be estimated from the frozen 142-pair sample.",
+    "option_c_second_signal_may_be_needed": true,
+    "option_c_reason": "Cause analysis shows STRUCTURAL_SIMILARITY_NOT_CAPTURED and TOKENIZATION_SENSITIVITY across many low-Jaccard SAME_TEMPLATE_STRONG pairs.",
+    "option_d_blocking_may_miss_related_pairs": true,
+    "option_d_reason": "EXP02 threshold analysis is limited to the 600 blocking-generated candidate pairs among 1,493 positives; unrelated candidate-generation recall audit may still be required.",
+    "low_similarity_cause_counts": {
+      "SUBJECT_REWRITE": 29,
+      "STRUCTURAL_SIMILARITY_NOT_CAPTURED": 19,
+      "HTML_TEXT_VARIATION": 5,
+      "RECIPIENT_OR_URL_SUBSTITUTION": 12,
+      "PARAGRAPH_ADDITION_REMOVAL": 12,
+      "TOKENIZATION_SENSITIVITY": 7,
+      "OBFUSCATION": 7,
+      "SHORT_TEMPLATE": 1
+    }
+  },
+  "candidate_generation_limitation": {
+    "positive_universe_size": 1493,
+    "blocking_candidate_pair_count": 600,
+    "note": "Threshold diagnostics apply only to blocking-generated candidate pairs. They do not establish recall of all template-related pairs in the full positive universe.",
+    "additional_recall_audit_recommended": true
+  },
+  "negative_reference_evidence": {
+    "not_related_label_count": 0,
+    "status": "INSUFFICIENT",
+    "false_merge_rate_estimable": false,
+    "note": "With zero NOT_RELATED reference labels, false-merge rate, precision, specificity, and F1 cannot be interpreted from the frozen 142-pair sample."
+  },
+  "threshold_graph_diagnostics": {
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/threshold_graph_diagnostics.csv",
+    "note": "Descriptive connected-component statistics on candidate-pair edges only; no leakage groups assigned."
+  },
+  "negative_control_sample": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+    "rows": 102,
+    "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+    "sampling_seed": 43,
+    "overlap_with_original_sample": 0,
+    "stratum_distribution": {
+      "lower_boundary_probe": 22,
+      "same_brand_probe": 20,
+      "relaxed_blocking_probe": 20,
+      "below_threshold_random_probe": 20,
+      "generic_security_probe": 18,
+      "boilerplate_probe": 2
+    },
+    "similarity_score_summary": {
+      "min": 0.086957,
+      "median": 0.2281805,
+      "max": 0.61039
+    },
+    "review_labels_populated": false
+  },
+  "final_threshold_selected": false,
+  "exp02_status": "NEGATIVE_CONTROL_REVIEW_REQUIRED",
+  "status_note": "Positive-pair retention and false-split risk were quantified from frozen reference annotations. Negative-reference evidence remains insufficient; negative-control probes were prepared for independent content review."
+}

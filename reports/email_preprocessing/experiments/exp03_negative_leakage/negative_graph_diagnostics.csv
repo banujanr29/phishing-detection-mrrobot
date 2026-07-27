@@ -1,0 +1,8 @@
+exploratory_cutoff,edge_count,nodes_participating,connected_component_count,largest_component_size,components_gt_2,components_gt_5,components_gt_10,components_gt_50,components_gt_100
+0.3,43266,21675,5947,1265,2219,552,224,15,4
+0.4,33357,16389,4678,237,1667,453,189,15,4
+0.5,27195,13209,3849,107,1297,411,156,12,2
+0.6,22784,10912,3214,90,1098,387,134,5,0
+0.7,16733,8454,2629,90,847,274,90,1,0
+0.8,11423,6022,2017,30,584,175,69,0,0
+0.9,2715,2494,1012,30,183,32,13,0,0

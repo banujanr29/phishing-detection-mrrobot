@@ -1,0 +1,209 @@
+{
+  "artefact_type": "adaptive_cycle_summary",
+  "extras": {
+    "candidate_model_family": "XGBoost",
+    "fe_provenance": {
+      "feature_engineering_contract": "fe_v2_canonical",
+      "feature_matrix_version": "v2",
+      "schema": "catalog_v2_approved"
+    }
+  },
+  "recorded_at_utc": "2026-07-25T16:25:12.657052+00:00",
+  "status": {
+    "adaptive_dataset_size": 7000,
+    "artefact_paths": null,
+    "candidate_created": true,
+    "candidate_promoted": false,
+    "candidate_rejected": true,
+    "candidate_training_size": 0,
+    "candidate_validation_metrics": {
+      "accuracy": 0.0,
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "comparison_summary": {
+      "candidate_accuracy": 0.0,
+      "candidate_f1": 0.0,
+      "candidate_is_better": false,
+      "candidate_precision": 0.0,
+      "candidate_recall": 0.0,
+      "candidate_roc_auc": null,
+      "current_accuracy": 0.9911620079165844,
+      "current_f1": 0.923935911959864,
+      "current_precision": 0.9770665753893548,
+      "current_recall": 0.8762854950115119,
+      "current_roc_auc": 0.9911621953732089,
+      "improvement": -0.923935911959864,
+      "reason": "DDAP experiment \u2014 pipeline promotion disabled"
+    },
+    "current_model_version": "v1.0",
+    "deployment_summary": null,
+    "drift_detected": true,
+    "drift_reason": "Adaptive retraining recommended",
+    "enable_ppaw": false,
+    "enable_rwr": false,
+    "error": null,
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "ks_summary": {
+      "average_ks": 0.08499555555555553,
+      "feature_results": {
+        "alpha_ratio": {
+          "ks_statistic": 0.12074500000000002,
+          "p_value": 8.49280714814882e-07,
+          "significant": true
+        },
+        "digit_ratio": {
+          "ks_statistic": 0.110325,
+          "p_value": 9.582655042696655e-06,
+          "significant": true
+        },
+        "domain_length": {
+          "ks_statistic": 0.17374499999999998,
+          "p_value": 1.2106087857970192e-13,
+          "significant": true
+        },
+        "has_at_symbol": {
+          "ks_statistic": 0.0019499999999998963,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "has_ip_address": {
+          "ks_statistic": 0.00042999999999993044,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "keyword_hit_count": {
+          "ks_statistic": 0.0018599999999998618,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_account": {
+          "ks_statistic": 0.0003949999999999232,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_bank": {
+          "ks_statistic": 0.01205999999999996,
+          "p_value": 0.9999991224803522,
+          "significant": false
+        },
+        "kw_login": {
+          "ks_statistic": 0.019810000000000105,
+          "p_value": 0.9875078333107247,
+          "significant": false
+        },
+        "kw_password": {
+          "ks_statistic": 0.00019499999999994522,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_secure": {
+          "ks_statistic": 0.0046399999999998665,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_update": {
+          "ks_statistic": 0.004274999999999918,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_verify": {
+          "ks_statistic": 0.0011099999999999444,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "num_digits": {
+          "ks_statistic": 0.20716500000000004,
+          "p_value": 2.9219093831236425e-19,
+          "significant": true
+        },
+        "num_dots": {
+          "ks_statistic": 0.14727,
+          "p_value": 6.548946633061801e-10,
+          "significant": true
+        },
+        "num_hyphens": {
+          "ks_statistic": 0.2611500000000001,
+          "p_value": 1.6332745720227903e-30,
+          "significant": true
+        },
+        "num_underscores": {
+          "ks_statistic": 0.025235000000000007,
+          "p_value": 0.9002630165774909,
+          "significant": false
+        },
+        "url_length": {
+          "ks_statistic": 0.43756000000000006,
+          "p_value": 1.890384150023493e-87,
+          "significant": true
+        }
+      },
+      "max_ks": 0.43756000000000006,
+      "significant_features": [
+        "url_length",
+        "num_dots",
+        "num_digits",
+        "num_hyphens",
+        "domain_length",
+        "digit_ratio",
+        "alpha_ratio"
+      ]
+    },
+    "model_family": "XGBoost",
+    "performance_summary": {
+      "accuracy": 0.508,
+      "f1_score": 0.39408866995073893,
+      "precision": 0.24615384615384617,
+      "recall": 0.9876543209876543,
+      "sample_count": 500
+    },
+    "ppaw": null,
+    "prediction_logged": true,
+    "psi_summary": {
+      "average_psi": 0.08971210864841281,
+      "drifted_features": [
+        "digit_ratio",
+        "alpha_ratio"
+      ],
+      "feature_scores": {
+        "alpha_ratio": 0.3317096422544193,
+        "digit_ratio": 0.3091415980573842,
+        "domain_length": 0.24763649034610263,
+        "has_at_symbol": 0.032736360108155095,
+        "has_ip_address": 0.0065680590394503,
+        "keyword_hit_count": 0.015185008321254563,
+        "kw_account": 7.13496052344209e-05,
+        "kw_bank": 0.22455868533819773,
+        "kw_login": 0.028829417263910657,
+        "kw_password": 0.002824289415163176,
+        "kw_secure": 0.0819306182835091,
+        "kw_update": 0.07513382584639622,
+        "kw_verify": 0.018008158673895467,
+        "num_digits": 0.00016922857107194123,
+        "num_dots": 0.0031400354350393975,
+        "num_hyphens": 0.23198003165718747,
+        "num_underscores": 0.005080028000409429,
+        "url_length": 0.00011512945464970229
+      },
+      "max_psi": 0.3317096422544193
+    },
+    "retraining_duration": 0.0016952000005403534,
+    "retraining_triggered": true,
+    "rwr": {
+      "adaptive_total_count": 7000,
+      "newest_sample_index": 6999,
+      "oldest_sample_index": 0,
+      "rwr_enabled": false,
+      "rwr_used_count": 7000,
+      "rwr_window_size": null,
+      "window_end_index": 6999,
+      "window_start_index": 0
+    },
+    "verified": true,
+    "window_count": 500,
+    "window_full": true,
+    "window_size": 500
+  }
+}

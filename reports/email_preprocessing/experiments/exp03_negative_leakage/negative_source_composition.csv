@@ -1,0 +1,8 @@
+source_dataset,negative_subtype,count,percentage_of_eligible_negatives
+ceas_08,HAM,17290,0.274014
+ceas_08,SPAM,21674,0.343492
+enron_csv,HAM,15474,0.245234
+ling,HAM,2401,0.038051
+ling,SPAM,458,0.007258
+spamassassin,HAM,4090,0.064819
+spamassassin,SPAM,1712,0.027132

@@ -106,6 +106,8 @@ models/**/*.sav
 models/**/*.model
 models/**/*.bin
 models/**/*.weights
+# Large regenerable baseline/distribution dumps (keep small metadata JSON tracked)
+models/**/*.csv
 !models/**/.gitkeep
 !models/**/README.md
 
@@ -135,6 +137,10 @@ reports/**/*.jpg
 reports/**/*.jpeg
 reports/**/*.svg
 reports/**/*.pdf
+# Regenerable feature-extraction caches (rebuilt by experiment scripts/notebooks)
+reports/**/cache/
+reports/**/*.parquet
+reports/**/_cache_*
 !reports/**/.gitkeep
 !reports/**/README.md
 

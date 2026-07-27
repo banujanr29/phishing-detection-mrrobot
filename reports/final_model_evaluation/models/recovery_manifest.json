@@ -1,0 +1,50 @@
+{
+  "status": "G_RECOVERY_VERIFIED",
+  "eval_id": "ca68de99-3bbd-4b3a-9db7-a212d1aa7dbd",
+  "train_end_global_index": 49499,
+  "replay_audit": {
+    "replay_enabled": true,
+    "replay_memory_size": 5000,
+    "replay_seed": 42,
+    "train_end_global_index": 49499,
+    "eligible_adaptive_count": 49500,
+    "recent_window_count": 10000,
+    "old_pool_count": 39500,
+    "rwr_enabled": true,
+    "rwr_window_size": 10000,
+    "adaptive_total_count": 49500,
+    "rwr_used_count": 10000,
+    "window_start_index": 39500,
+    "window_end_index": 49499,
+    "oldest_sample_index": 39500,
+    "newest_sample_index": 49499,
+    "replay_memory_count": 5000,
+    "oldest_replay_index": 0,
+    "newest_replay_index": 4999,
+    "replay_phishing_count": 885,
+    "replay_legitimate_count": 4115,
+    "replay_phishing_prevalence": 0.177
+  },
+  "training_rows_g": 15000,
+  "verification_holdout_rows": 500,
+  "expected_recent": {
+    "recent_f1": 0.3655172413793103,
+    "recent_precision": 0.265,
+    "recent_recall": 0.5888888888888889,
+    "historical_f1": 0.8983498349834983
+  },
+  "recovered_recent": {
+    "f1": 0.36551724137931035,
+    "precision": 0.265,
+    "recall": 0.5888888888888889,
+    "tp": 53,
+    "tn": 263,
+    "fp": 147,
+    "fn": 37
+  },
+  "expected_historical_f1": 0.8983498349834983,
+  "recovered_historical_f1": 0.8983498349834983,
+  "tolerance": 0.02,
+  "model_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\final_model_evaluation\\models\\recovered_final_g_candidate.joblib",
+  "recovered_at_utc": "2026-07-25T14:08:20.323445+00:00"
+}

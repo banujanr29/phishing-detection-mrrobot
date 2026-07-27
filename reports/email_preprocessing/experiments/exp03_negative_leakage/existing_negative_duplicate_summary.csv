@@ -1,0 +1,6 @@
+audit_category,group_count,records_in_groups,largest_group_size,ham_spam_mixed_groups,cross_subtype_pair_count
+within_source_exact_normalized,0,0,0.0,0.0,0
+within_source_normalized_content,0,0,0.0,0.0,0
+cross_source_exact_normalized,0,0,0.0,0.0,0
+non_canonical_records_excluded_from_negatives,540,540,,,0
+non_canonical_excluded_disposition,540,540,,,0

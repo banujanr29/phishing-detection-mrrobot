@@ -1,0 +1,134 @@
+{
+  "frozen_at_utc": "2026-07-25T14:07:29.098774+00:00",
+  "phase": "1_dataset_freeze",
+  "historical_final": {
+    "source_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\datasets\\ml\\test.csv",
+    "source_sha256": "1d1c2821c5459357c22b156a476627e34f0e82b81958bf05d03081b63cae63eb",
+    "duplicate_audit": {
+      "rows": 106359,
+      "unique_raw_urls": 106359,
+      "duplicate_raw_url_rows": 0,
+      "unique_normalized_urls": 106348,
+      "duplicate_normalized_url_rows": 22
+    },
+    "class_stats": {
+      "rows": 106359,
+      "benign_count": 99844,
+      "phishing_count": 6515,
+      "prevalence": 0.06125480683346026
+    },
+    "prior_nb08_use": true,
+    "prior_nb08_f1_v1_0": 0.923936,
+    "used_for_adaptive_training": false,
+    "used_for_ddap_promotion": false,
+    "used_for_replay_memory": false,
+    "designation": "DESIGNATED HISTORICAL TEST SET (not never-inspected for v1.0)",
+    "frozen_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\data\\final_evaluation\\historical_final_test.parquet",
+    "frozen_sha256": "b3f1f81a9bedbf9e75e1230fc5a8155a3d7583619e4466aec7f4cc7c4a68f827"
+  },
+  "recent_final": {
+    "source": "DeepInstinct/DeepURLBench urls_without_dns.parquet",
+    "extraction_method": "remote row-group parquet via prepare_deepurlbench_external",
+    "bytes_transferred_estimate": 1094144735,
+    "temporal_bounds_pre_clean": {
+      "start": "2023-01-01 00:00:10",
+      "end": "2023-01-03 13:04:41"
+    },
+    "temporal_bounds_post_clean": {
+      "start": "2023-01-01 00:00:10",
+      "end": "2023-01-03 13:04:41"
+    },
+    "pre_clean_rows": 50000,
+    "post_clean_rows": 49883,
+    "class_stats": {
+      "rows": 49883,
+      "benign_count": 39136,
+      "phishing_count": 10747,
+      "prevalence": 0.21544413928592906
+    },
+    "duplicate_audit": {
+      "rows": 49883,
+      "unique_raw_urls": 49883,
+      "exact_duplicate_url_rows": 0,
+      "exact_duplicate_url_label_rows": 0,
+      "urls_with_conflicting_labels": 0,
+      "rows_with_conflicting_labels": 0,
+      "unique_normalized_urls": 46307,
+      "duplicate_normalized_url_rows": 7054,
+      "normalized_urls_with_conflicting_labels": 0,
+      "rows_with_normalized_label_conflicts": 0
+    },
+    "overlap_pre_clean": {
+      "rows": 50000,
+      "raw_overlap_train": 1,
+      "raw_overlap_validation": 0,
+      "raw_overlap_test": 0,
+      "raw_overlap_any_internal": 1,
+      "normalized_overlap_train": 82,
+      "normalized_overlap_validation": 13,
+      "normalized_overlap_test": 8,
+      "normalized_overlap_any_internal": 103,
+      "raw_overlap_phiusiil": 32,
+      "normalized_overlap_phiusiil": 363,
+      "raw_overlap_fraction_any_internal": 2e-05,
+      "normalized_overlap_fraction_any_internal": 0.00206
+    },
+    "overlap_post_clean": {
+      "rows": 49883,
+      "raw_overlap_train": 0,
+      "raw_overlap_validation": 0,
+      "raw_overlap_test": 0,
+      "raw_overlap_any_internal": 0,
+      "normalized_overlap_train": 0,
+      "normalized_overlap_validation": 0,
+      "normalized_overlap_test": 0,
+      "normalized_overlap_any_internal": 0,
+      "raw_overlap_phiusiil": 27,
+      "normalized_overlap_phiusiil": 354,
+      "raw_overlap_fraction_any_internal": 0.0,
+      "normalized_overlap_fraction_any_internal": 0.0
+    },
+    "overlap_removals": {
+      "total_removed": 117,
+      "raw_only_removed": 0,
+      "normalized_only_removed": 116,
+      "both_raw_and_normalized_removed": 1
+    },
+    "phiusiil_overlap_post_clean": {
+      "raw": 27,
+      "normalized": 354
+    },
+    "fe_v2_audit": {
+      "unique_fe_v2_vectors": 22174,
+      "feature_vector_redundancy": 0.5554798227853177,
+      "rows_with_vectors_seen_in_train": 17085,
+      "fraction_vectors_seen_in_train": 0.3425014534009582,
+      "fraction_vectors_unseen_in_train": 0.6574985465990417
+    },
+    "frozen_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\data\\final_evaluation\\recent_final_test.parquet",
+    "frozen_sha256": "aef8ca5b9caad10ea784bf33fb6956be8a5b4a22e64e69c0f289dda74240efed"
+  },
+  "mixed_final": {
+    "n_per_component": 49883,
+    "total_rows": 99766,
+    "historical_component_prevalence": 0.0612633562536335,
+    "recent_component_prevalence": 0.21544413928592906,
+    "mixed_overall_prevalence": 0.1383537477697813,
+    "historical_subsample_seed": 42,
+    "historical_subsample_method": "stratified_random",
+    "recent_subsample_method": "chronological_first_n",
+    "source_distribution_counts": {
+      "historical": 49883,
+      "recent": 49883
+    },
+    "frozen_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\data\\final_evaluation\\mixed_final_test.parquet",
+    "frozen_sha256": "74ae14e3bd7e71bb33fdd7b6a3898cda101f11b5f8fde4e69e0f44acccbe8f89",
+    "historical_subsample_indices_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\data\\final_evaluation\\historical_subsample_indices.csv"
+  },
+  "selection_rules": {
+    "recent_start": "2023-01-01 00:00:00",
+    "recent_target_rows_pre_clean": 50000,
+    "mixed_seed": 42,
+    "mixed_ratio": "50:50 row-balanced components"
+  }
+}

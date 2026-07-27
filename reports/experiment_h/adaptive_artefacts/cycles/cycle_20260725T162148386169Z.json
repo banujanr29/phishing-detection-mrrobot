@@ -1,0 +1,31 @@
+{
+  "artefact_type": "adaptive_cycle_summary",
+  "extras": {
+    "failure": "exception"
+  },
+  "recorded_at_utc": "2026-07-25T16:21:48.386169+00:00",
+  "status": {
+    "artefact_paths": null,
+    "candidate_created": false,
+    "candidate_promoted": false,
+    "candidate_rejected": false,
+    "comparison_summary": null,
+    "current_model_version": "v1.0",
+    "deployment_summary": null,
+    "drift_detected": false,
+    "drift_reason": null,
+    "error": "Unable to allocate 104. MiB for an array with shape (16, 850868) and data type int64",
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "ks_summary": null,
+    "model_family": "XGBoost",
+    "performance_summary": null,
+    "prediction_logged": true,
+    "psi_summary": null,
+    "retraining_triggered": false,
+    "verified": true,
+    "window_count": 500,
+    "window_full": true,
+    "window_size": 500
+  }
+}

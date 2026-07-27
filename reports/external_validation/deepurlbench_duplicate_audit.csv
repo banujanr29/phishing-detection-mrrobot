@@ -1,0 +1,2 @@
+rows,unique_raw_urls,exact_duplicate_url_rows,exact_duplicate_url_label_rows,urls_with_conflicting_labels,rows_with_conflicting_labels,unique_normalized_urls,duplicate_normalized_url_rows,normalized_urls_with_conflicting_labels,rows_with_normalized_label_conflicts
+50399,50399,0,0,0,0,48318,4068,0,0

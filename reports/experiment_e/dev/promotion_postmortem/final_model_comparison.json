@@ -1,0 +1,35 @@
+{
+  "v1_0_historical": {
+    "accuracy": 0.9903722299006196,
+    "precision": 0.9702003767768452,
+    "recall": 0.8695318495778972,
+    "f1": 0.9171118666019104,
+    "pr_auc": 0.9561442757035972,
+    "roc_auc": 0.9883240233889964,
+    "fp": 174,
+    "fn": 850
+  },
+  "final_deployed_version": "v1.9",
+  "final_historical": {
+    "accuracy": 0.9903252193044312,
+    "precision": 0.9622514324233232,
+    "recall": 0.876438986953185,
+    "f1": 0.9173427584544944,
+    "pr_auc": 0.9547870695990196,
+    "roc_auc": 0.9874115346725236,
+    "fp": 224,
+    "fn": 805
+  },
+  "delta_final_minus_v1_0": {
+    "accuracy": -4.701059618839043e-05,
+    "precision": -0.007948944353522003,
+    "recall": 0.0069071373752878085,
+    "f1": 0.00023089185258406975,
+    "pr_auc": -0.0013572061045775685,
+    "roc_auc": -0.0009124887164727591,
+    "fp": 50,
+    "fn": -45
+  },
+  "sequential_delta_accumulation_exceeds_tolerance": false,
+  "max_historical_degradation_from_v1_0": -0.0003777016901980179
+}

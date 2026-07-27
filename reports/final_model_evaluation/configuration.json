@@ -1,0 +1,12 @@
+{
+  "threshold": 0.5,
+  "bootstrap_b": 2000,
+  "bootstrap_seed": 42,
+  "mixed_seed": 42,
+  "models": [
+    "v1.0",
+    "F_v1.59",
+    "G_counterfactual"
+  ],
+  "g_recovery": "G_RECOVERY_VERIFIED"
+}

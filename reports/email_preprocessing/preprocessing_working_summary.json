@@ -1,0 +1,727 @@
+{
+  "pipeline_stage": "email_preprocessing_working_v1",
+  "execution_timestamp_utc": "2026-07-26T14:14:32.214152+00:00",
+  "raw_source_hashes": {
+    "nazario": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184",
+    "phishfuzzer_original_seed_v1": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+    "spamassassin": "3bfe8f8abff89f69a98456be50413c2fcb20a476141116dd84ee1507b980c00e",
+    "ceas_08": "22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074",
+    "enron_csv": "11f28a5bdd3603f1829681ab6b55071b5f9af781b4e6694e39216b2996a96883",
+    "ling": "9407c9e022accc6c831e54c5226b99b30ac4ae07682e63f5d483ed0ec17ff23c",
+    "nigerian_fraud": "f5d6930763cae6feeae6484131c79655a7440abbb97d6f51eab757aea4e6ab4b",
+    "phishing_validation_emails": "ad15f63cb8db2caaee33c442f1ff4488b9444530a4c42ab63bb580016b160bd3"
+  },
+  "phishfuzzer_audit_manifest_hash": "68e976356660bcf3eaf7e7657806bb472c1f11f810c5d67442de46dca30913b5",
+  "phishfuzzer_audit_manifest_path": "datasets/processed/emails/email_phishfuzzer_audit_manifest_v1.csv",
+  "nazario_language_manifest_path": "reports/email_preprocessing/experiments/exp01_nazario_language/nazario_language_manifest_v1.csv",
+  "nazario_language_manifest_sha256": "34c0ff455db4630aa915ed36564cd96021fed3b802d41a9840ce59cc532ac06a",
+  "exp01_policy_version": "exp01_policy_v1",
+  "exp01_preprocessing_version": "exp01_detector_input_v1",
+  "exp01_detector_version": "2.1.1",
+  "audit_version": "phishfuzzer_semantic_audit_v1",
+  "duplicate_normalization_version": "email_dup_norm_v1",
+  "quality_rule_version": "email_quality_rules_v1",
+  "language_policy_version": "email_language_policy_v2",
+  "canonicalization_rule_version": "email_canonicalization_v1",
+  "near_duplicate_candidate_generation_version": "email_near_dup_candidates_v1",
+  "near_duplicate_candidate_min_jaccard": 0.3,
+  "random_seed": 42,
+  "previous_review_required_count": 78601,
+  "source_validation": {
+    "sources": {
+      "nazario": {
+        "dataset_name": "nazario",
+        "path": "datasets/raw/emails/Nazario.csv",
+        "exists": true,
+        "sha256": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184",
+        "expected_sha256": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184",
+        "sha256_match": true,
+        "n_rows": 1565,
+        "expected_n_rows": 1565,
+        "row_count_match": true,
+        "columns": [
+          "sender",
+          "receiver",
+          "date",
+          "subject",
+          "body",
+          "urls",
+          "label"
+        ],
+        "status": "ok"
+      },
+      "phishfuzzer_original_seed_v1": {
+        "dataset_name": "phishfuzzer_original_seed_v1",
+        "path": "datasets/raw/emails/PhishFuzzer_emails_original_seed_v1.json",
+        "exists": true,
+        "sha256": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+        "expected_sha256": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+        "sha256_match": true,
+        "n_rows": 3300,
+        "expected_n_rows": 3300,
+        "row_count_match": true,
+        "columns": [
+          "No.",
+          "Subject",
+          "Body",
+          "Sender",
+          "URL",
+          "File",
+          "Type",
+          "Created by",
+          "Source",
+          "Year",
+          "Motivation",
+          "Original_ID",
+          "Language"
+        ],
+        "status": "ok"
+      },
+      "spamassassin": {
+        "dataset_name": "spamassassin",
+        "path": "datasets/raw/emails/SpamAssasin.csv",
+        "exists": true,
+        "sha256": "3bfe8f8abff89f69a98456be50413c2fcb20a476141116dd84ee1507b980c00e",
+        "expected_sha256": "3bfe8f8abff89f69a98456be50413c2fcb20a476141116dd84ee1507b980c00e",
+        "sha256_match": true,
+        "n_rows": 5809,
+        "expected_n_rows": 5809,
+        "row_count_match": true,
+        "columns": [
+          "sender",
+          "receiver",
+          "date",
+          "subject",
+          "body",
+          "label",
+          "urls"
+        ],
+        "status": "ok"
+      },
+      "ceas_08": {
+        "dataset_name": "ceas_08",
+        "path": "datasets/raw/emails/CEAS_08.csv",
+        "exists": true,
+        "sha256": "22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074",
+        "expected_sha256": "22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074",
+        "sha256_match": true,
+        "n_rows": 39154,
+        "expected_n_rows": 39154,
+        "row_count_match": true,
+        "columns": [
+          "sender",
+          "receiver",
+          "date",
+          "subject",
+          "body",
+          "label",
+          "urls"
+        ],
+        "status": "ok"
+      },
+      "enron_csv": {
+        "dataset_name": "enron_csv",
+        "path": "datasets/raw/emails/Enron.csv",
+        "exists": true,
+        "sha256": "11f28a5bdd3603f1829681ab6b55071b5f9af781b4e6694e39216b2996a96883",
+        "expected_sha256": "11f28a5bdd3603f1829681ab6b55071b5f9af781b4e6694e39216b2996a96883",
+        "sha256_match": true,
+        "n_rows": 29767,
+        "expected_n_rows": 29767,
+        "row_count_match": true,
+        "columns": [
+          "subject",
+          "body",
+          "label"
+        ],
+        "status": "ok"
+      },
+      "ling": {
+        "dataset_name": "ling",
+        "path": "datasets/raw/emails/Ling.csv",
+        "exists": true,
+        "sha256": "9407c9e022accc6c831e54c5226b99b30ac4ae07682e63f5d483ed0ec17ff23c",
+        "expected_sha256": "9407c9e022accc6c831e54c5226b99b30ac4ae07682e63f5d483ed0ec17ff23c",
+        "sha256_match": true,
+        "n_rows": 2859,
+        "expected_n_rows": 2859,
+        "row_count_match": true,
+        "columns": [
+          "subject",
+          "body",
+          "label"
+        ],
+        "status": "ok"
+      },
+      "nigerian_fraud": {
+        "dataset_name": "nigerian_fraud",
+        "path": "datasets/raw/emails/Nigerian_Fraud.csv",
+        "exists": true,
+        "sha256": "f5d6930763cae6feeae6484131c79655a7440abbb97d6f51eab757aea4e6ab4b",
+        "expected_sha256": "f5d6930763cae6feeae6484131c79655a7440abbb97d6f51eab757aea4e6ab4b",
+        "sha256_match": true,
+        "n_rows": 3332,
+        "expected_n_rows": 3332,
+        "row_count_match": true,
+        "columns": [
+          "sender",
+          "receiver",
+          "date",
+          "subject",
+          "body",
+          "urls",
+          "label"
+        ],
+        "status": "ok"
+      },
+      "phishing_validation_emails": {
+        "dataset_name": "phishing_validation_emails",
+        "path": "datasets/raw/emails/Phishing_validation_emails.csv",
+        "exists": true,
+        "sha256": "ad15f63cb8db2caaee33c442f1ff4488b9444530a4c42ab63bb580016b160bd3",
+        "expected_sha256": "ad15f63cb8db2caaee33c442f1ff4488b9444530a4c42ab63bb580016b160bd3",
+        "sha256_match": true,
+        "n_rows": 2000,
+        "expected_n_rows": 2000,
+        "row_count_match": true,
+        "columns": [
+          "Email Text",
+          "Email Type"
+        ],
+        "status": "ok"
+      }
+    },
+    "status": "ok",
+    "errors": []
+  },
+  "audit_validation": {
+    "path": "datasets/processed/emails/email_phishfuzzer_audit_manifest_v1.csv",
+    "status": "ok",
+    "errors": [],
+    "file_sha256": "68e976356660bcf3eaf7e7657806bb472c1f11f810c5d67442de46dca30913b5",
+    "expected_file_sha256": "68e976356660bcf3eaf7e7657806bb472c1f11f810c5d67442de46dca30913b5",
+    "file_sha256_match": true,
+    "n_rows": 111,
+    "n_unique_source_record_id": 111,
+    "n_unique_source_original_index": 111,
+    "category_counts": {
+      "CLEAR_PHISHING": 63,
+      "GENERIC_SCAM_OR_FRAUD": 23,
+      "GENERIC_SPAM": 13,
+      "LIKELY_PHISHING": 11,
+      "LEGITIMATE_OR_ARTIFACT": 1
+    },
+    "content_hash_matches": 111,
+    "content_hash_total": 111,
+    "content_hash_match_rate": 1.0,
+    "audit_version": "phishfuzzer_semantic_audit_v1"
+  },
+  "nazario_language_manifest_audit": {
+    "nazario_raw_records": 1565,
+    "manifest_rows": 1565,
+    "matched_records": 1565,
+    "unmatched_records": 0,
+    "duplicate_manifest_ids": 0,
+    "manifest_sha256": "34c0ff455db4630aa915ed36564cd96021fed3b802d41a9840ce59cc532ac06a",
+    "manifest_path": "reports/email_preprocessing/experiments/exp01_nazario_language/nazario_language_manifest_v1.csv",
+    "final_language_decision_counts": {
+      "ENGLISH": 1451,
+      "NON_ENGLISH": 108,
+      "UNRESOLVED": 6
+    }
+  },
+  "record_counts_by_source": {
+    "ceas_08": 39154,
+    "enron_csv": 29767,
+    "ling": 2859,
+    "nazario": 1565,
+    "nigerian_fraud": 3332,
+    "phishfuzzer_original_seed_v1": 3300,
+    "phishing_validation_emails": 2000,
+    "spamassassin": 5809
+  },
+  "semantic_counts_by_source": {
+    "fraud_scam": {
+      "ceas_08": 0,
+      "enron_csv": 0,
+      "ling": 0,
+      "nazario": 0,
+      "nigerian_fraud": 3332,
+      "phishfuzzer_original_seed_v1": 23,
+      "phishing_validation_emails": 0,
+      "spamassassin": 0
+    },
+    "legitimate": {
+      "ceas_08": 17312,
+      "enron_csv": 15791,
+      "ling": 2401,
+      "nazario": 0,
+      "nigerian_fraud": 0,
+      "phishfuzzer_original_seed_v1": 1101,
+      "phishing_validation_emails": 1000,
+      "spamassassin": 4091
+    },
+    "phishing": {
+      "ceas_08": 0,
+      "enron_csv": 0,
+      "ling": 0,
+      "nazario": 1565,
+      "nigerian_fraud": 0,
+      "phishfuzzer_original_seed_v1": 1078,
+      "phishing_validation_emails": 1000,
+      "spamassassin": 0
+    },
+    "phishing_candidate": {
+      "ceas_08": 0,
+      "enron_csv": 0,
+      "ling": 0,
+      "nazario": 0,
+      "nigerian_fraud": 0,
+      "phishfuzzer_original_seed_v1": 11,
+      "phishing_validation_emails": 0,
+      "spamassassin": 0
+    },
+    "spam": {
+      "ceas_08": 21842,
+      "enron_csv": 13976,
+      "ling": 458,
+      "nazario": 0,
+      "nigerian_fraud": 0,
+      "phishfuzzer_original_seed_v1": 1087,
+      "phishing_validation_emails": 0,
+      "spamassassin": 1718
+    }
+  },
+  "language_evidence_source_distribution": {
+    "EXPLICIT_RECORD_METADATA": 3295,
+    "MANUAL_REVIEW": 45,
+    "SOURCE_LEVEL_DOCUMENTATION": 63613,
+    "UNKNOWN": 19313,
+    "VALIDATED_LANGUAGE_DETECTOR": 1520
+  },
+  "duplicate_summary": {
+    "within_source": {
+      "ceas_08": {
+        "raw_body": {
+          "total_rows": 39154,
+          "unique_keys": 39154,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "raw_subject_body": {
+          "total_rows": 39154,
+          "unique_keys": 39154,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "normalized_subject_body": {
+          "total_rows": 39154,
+          "unique_keys": 38964,
+          "duplicate_rows_extra": 190,
+          "duplicate_groups": 82,
+          "max_group_size": 48
+        }
+      },
+      "enron_csv": {
+        "raw_body": {
+          "total_rows": 29767,
+          "unique_keys": 29767,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "raw_subject_body": {
+          "total_rows": 29767,
+          "unique_keys": 29767,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "normalized_subject_body": {
+          "total_rows": 29767,
+          "unique_keys": 29424,
+          "duplicate_rows_extra": 343,
+          "duplicate_groups": 342,
+          "max_group_size": 3
+        }
+      },
+      "ling": {
+        "raw_body": {
+          "total_rows": 2859,
+          "unique_keys": 2859,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "raw_subject_body": {
+          "total_rows": 2859,
+          "unique_keys": 2859,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "normalized_subject_body": {
+          "total_rows": 2859,
+          "unique_keys": 2859,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        }
+      },
+      "nazario": {
+        "raw_body": {
+          "total_rows": 1565,
+          "unique_keys": 1565,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "raw_subject_body": {
+          "total_rows": 1565,
+          "unique_keys": 1565,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "normalized_subject_body": {
+          "total_rows": 1565,
+          "unique_keys": 1552,
+          "duplicate_rows_extra": 13,
+          "duplicate_groups": 13,
+          "max_group_size": 2
+        }
+      },
+      "nigerian_fraud": {
+        "raw_body": {
+          "total_rows": 3332,
+          "unique_keys": 3332,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "raw_subject_body": {
+          "total_rows": 3332,
+          "unique_keys": 3332,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "normalized_subject_body": {
+          "total_rows": 3332,
+          "unique_keys": 3291,
+          "duplicate_rows_extra": 41,
+          "duplicate_groups": 38,
+          "max_group_size": 3
+        }
+      },
+      "phishfuzzer_original_seed_v1": {
+        "raw_body": {
+          "total_rows": 3300,
+          "unique_keys": 3208,
+          "duplicate_rows_extra": 92,
+          "duplicate_groups": 87,
+          "max_group_size": 4
+        },
+        "raw_subject_body": {
+          "total_rows": 3300,
+          "unique_keys": 3226,
+          "duplicate_rows_extra": 74,
+          "duplicate_groups": 72,
+          "max_group_size": 3
+        },
+        "normalized_subject_body": {
+          "total_rows": 3300,
+          "unique_keys": 3225,
+          "duplicate_rows_extra": 75,
+          "duplicate_groups": 73,
+          "max_group_size": 3
+        }
+      },
+      "phishing_validation_emails": {
+        "raw_body": {
+          "total_rows": 2000,
+          "unique_keys": 100,
+          "duplicate_rows_extra": 1900,
+          "duplicate_groups": 100,
+          "max_group_size": 112
+        },
+        "raw_subject_body": {
+          "total_rows": 2000,
+          "unique_keys": 100,
+          "duplicate_rows_extra": 1900,
+          "duplicate_groups": 100,
+          "max_group_size": 112
+        },
+        "normalized_subject_body": {
+          "total_rows": 2000,
+          "unique_keys": 100,
+          "duplicate_rows_extra": 1900,
+          "duplicate_groups": 100,
+          "max_group_size": 112
+        }
+      },
+      "spamassassin": {
+        "raw_body": {
+          "total_rows": 5809,
+          "unique_keys": 5809,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "raw_subject_body": {
+          "total_rows": 5809,
+          "unique_keys": 5809,
+          "duplicate_rows_extra": 0,
+          "duplicate_groups": 0,
+          "max_group_size": 1
+        },
+        "normalized_subject_body": {
+          "total_rows": 5809,
+          "unique_keys": 5802,
+          "duplicate_rows_extra": 7,
+          "duplicate_groups": 7,
+          "max_group_size": 2
+        }
+      }
+    }
+  },
+  "cross_source_conflict_counts": {
+    "same_semantic_duplicates": 3220,
+    "phishing_vs_legitimate_conflicts": 0,
+    "phishing_vs_spam_conflicts": 0,
+    "legitimate_vs_spam_conflicts": 0,
+    "derived_copy_relationships": 4
+  },
+  "within_near_duplicate_distribution": {
+    "count": 34575,
+    "min": 0.3,
+    "max": 1.0,
+    "mean": 0.5784002629934925,
+    "quantiles": {
+      "0.0": 0.3,
+      "0.25": 0.4,
+      "0.5": 0.54386,
+      "0.75": 0.7477705,
+      "0.9": 0.8699820000000001,
+      "0.95": 0.9199502999999997,
+      "1.0": 1.0
+    }
+  },
+  "cross_near_duplicate_distribution": {
+    "count": 3251,
+    "min": 0.3,
+    "max": 1.0,
+    "mean": 0.7330524866195017,
+    "quantiles": {
+      "0.0": 0.3,
+      "0.25": 0.4901475,
+      "0.5": 0.777778,
+      "0.75": 1.0,
+      "0.9": 1.0,
+      "0.95": 1.0,
+      "1.0": 1.0
+    }
+  },
+  "near_duplicate_review_sample": {
+    "n_pairs": 56,
+    "seed": 42,
+    "output_path": "datasets/processed/emails/email_near_duplicate_review_sample_v1.csv"
+  },
+  "balance_diagnostics": {
+    "phishing_vs_non_phishing": {
+      "phishing": 2645,
+      "non_phishing": 82571
+    },
+    "legitimate_vs_spam": {
+      "legitimate": 40433,
+      "spam": 38814
+    },
+    "negative_source_composition": {
+      "ceas_08": 38964,
+      "enron_csv": 29424,
+      "spamassassin": 5802,
+      "ling": 2859
+    },
+    "positive_provenance_composition": {
+      "nazario": 1552,
+      "phishfuzzer_clear_phishing": 62
+    },
+    "largest_negative_source": "ceas_08",
+    "largest_negative_source_share": 0.5057041622863373
+  },
+  "provisional_pool_counts": {
+    "REAL_PHISHING_POOL": 1437,
+    "SUPPLEMENTARY_PHISHING_POOL": 56,
+    "LEGITIMATE_POOL": 39255,
+    "SPAM_HARD_NEGATIVE_POOL": 23844,
+    "LIKELY_PHISHING_QUARANTINE": 11,
+    "FRAUD_OOD_POOL": 3291,
+    "AUXILIARY_VALIDATION": 100,
+    "EXCLUDED": 17221,
+    "REVIEW_REQUIRED": 1,
+    "QUARANTINED": 11
+  },
+  "positive_pool_breakdown": {
+    "real_phishing_pool_total": 1437,
+    "real_phishing_by_evidence_source": {
+      "VALIDATED_LANGUAGE_DETECTOR": 1417,
+      "MANUAL_REVIEW": 20
+    },
+    "supplementary_phishing_pool_total": 56,
+    "supplementary_by_audit_category": {
+      "CLEAR_PHISHING": 56
+    },
+    "supplementary_by_evidence_source": {
+      "EXPLICIT_RECORD_METADATA": 56
+    },
+    "nazario_language_eligible_total": 1451,
+    "nazario_provisionally_positive_eligible": 1437
+  },
+  "negative_pool_breakdown": {
+    "eligible_negative_total": 63099,
+    "eligible_legitimate_total": 39255,
+    "eligible_spam_hard_negative_total": 23844,
+    "by_source_and_semantic_class": {
+      "legitimate": {
+        "ceas_08": 17290,
+        "enron_csv": 15474,
+        "ling": 2401,
+        "spamassassin": 4090
+      },
+      "spam": {
+        "ceas_08": 21674,
+        "enron_csv": 0,
+        "ling": 458,
+        "spamassassin": 1712
+      }
+    },
+    "enron_spam_blocked_total": 13950
+  },
+  "review_required_breakdown": [
+    {
+      "primary_disposition_reason": "SYSTEM_ARTIFACT_REVIEW",
+      "source_dataset": "nazario",
+      "count": 1
+    }
+  ],
+  "exclusion_breakdown": [
+    {
+      "primary_disposition_reason": "CONFIRMED_NON_ENGLISH",
+      "source_dataset": "nazario",
+      "count": 108
+    },
+    {
+      "primary_disposition_reason": "CONFIRMED_NON_ENGLISH",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 6
+    },
+    {
+      "primary_disposition_reason": "ENRON_SPAM_LANGUAGE_NOT_APPROVED",
+      "source_dataset": "enron_csv",
+      "count": 13976
+    },
+    {
+      "primary_disposition_reason": "GENERIC_SCAM_OR_FRAUD",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 23
+    },
+    {
+      "primary_disposition_reason": "GENERIC_SPAM",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 13
+    },
+    {
+      "primary_disposition_reason": "LANGUAGE_UNRESOLVED",
+      "source_dataset": "nazario",
+      "count": 6
+    },
+    {
+      "primary_disposition_reason": "LEGITIMATE_OR_ARTIFACT",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 1
+    },
+    {
+      "primary_disposition_reason": "NAZARIO_DERIVED_NOT_INDEPENDENT",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 1015
+    },
+    {
+      "primary_disposition_reason": "NON_CANONICAL_DUPLICATE",
+      "source_dataset": "ceas_08",
+      "count": 190
+    },
+    {
+      "primary_disposition_reason": "NON_CANONICAL_DUPLICATE",
+      "source_dataset": "enron_csv",
+      "count": 317
+    },
+    {
+      "primary_disposition_reason": "NON_CANONICAL_DUPLICATE",
+      "source_dataset": "nazario",
+      "count": 12
+    },
+    {
+      "primary_disposition_reason": "NON_CANONICAL_DUPLICATE",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 1
+    },
+    {
+      "primary_disposition_reason": "NON_CANONICAL_DUPLICATE",
+      "source_dataset": "spamassassin",
+      "count": 7
+    },
+    {
+      "primary_disposition_reason": "PHISHFUZZER_SPAM_NOT_IN_V1_SCOPE",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 1074
+    },
+    {
+      "primary_disposition_reason": "PHISHFUZZER_VALID_NOT_IN_V1_SCOPE",
+      "source_dataset": "phishfuzzer_original_seed_v1",
+      "count": 1100
+    }
+  ],
+  "nazario_artifact_candidates": [
+    {
+      "rule_id": "nazario_artifact_v1_dont_delete_folder",
+      "rule_version": "1.0.0",
+      "pattern_or_logic": "conservative_normalize(subject) contains both 'don't delete this message' and 'folder internal data'",
+      "reason": "High-confidence mailbox/folder system artifact observed in Notebook 01",
+      "matched_count": 2,
+      "sample_email_id": "nazario:000000",
+      "sample_subject_preview": "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA",
+      "auto_exclusion_approved": false
+    },
+    {
+      "rule_id": "nazario_artifact_v1_dont_delete_folder",
+      "rule_version": "1.0.0",
+      "pattern_or_logic": "conservative_normalize(subject) contains both 'don't delete this message' and 'folder internal data'",
+      "reason": "High-confidence mailbox/folder system artifact observed in Notebook 01",
+      "matched_count": 2,
+      "sample_email_id": "nazario:000069",
+      "sample_subject_preview": "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA",
+      "auto_exclusion_approved": false
+    }
+  ],
+  "working_manifest_integrity": {
+    "path": "datasets/processed/emails/email_record_manifest_v1_working.csv",
+    "row_count": 87786,
+    "unique_email_id": 87786,
+    "unique_source_record_id": 87786,
+    "sha256": "dbe88fbca66c21dcfdde7c7b2140223278d9fe5da15ca43a6571b51eedc2403a"
+  },
+  "stop_condition": {
+    "deterministic_preprocessing_stages": "COMPLETE",
+    "near_duplicate_candidates": "GENERATED",
+    "human_review_sample": "GENERATED",
+    "language_policy_integration": "COMPLETE",
+    "final_campaign_threshold": "NOT_SELECTED",
+    "final_campaign_grouping": "NOT_FROZEN",
+    "email_corpus_candidate_v1": "NOT_FROZEN",
+    "status": "LANGUAGE_POLICY_INTEGRATED"
+  },
+  "notebook02_readiness_status": "NOTEBOOK02_READY_FOR_CORPUS_DESIGN",
+  "notebook02_blockers": []
+}

@@ -1,0 +1,73 @@
+{
+  "delta_f1": -0.00022917055524795948,
+  "delta_fn": 6,
+  "delta_fp": -4,
+  "delta_tn": 4,
+  "delta_tp": -6,
+  "h_baseline": {
+    "accuracy": 0.9903534256621442,
+    "confusion_matrix": [
+      [
+        99674,
+        170
+      ],
+      [
+        856,
+        5659
+      ]
+    ],
+    "f1": 0.9168826960466624,
+    "false_negative": 856,
+    "false_positive": 170,
+    "fn": 856,
+    "fp": 170,
+    "mean_probability": 0.09006328407056005,
+    "median_probability": 0.03367672115564346,
+    "n_samples": 106359,
+    "pr_auc": 0.9502955336056873,
+    "precision": 0.9708354777834963,
+    "predicted_positive_rate": 0.05480495303641441,
+    "recall": 0.8686108979278588,
+    "roc_auc": 0.9811092226359691,
+    "tn": 99674,
+    "tp": 5659,
+    "true_negative": 99674,
+    "true_positive": 5659
+  },
+  "h_baseline_historical_f1": 0.9168826960466624,
+  "h_mean_probability": 0.09006328407056005,
+  "h_predicted_positive_rate": 0.05480495303641441,
+  "v1_0": {
+    "accuracy": 0.9903722299006196,
+    "confusion_matrix": [
+      [
+        99670,
+        174
+      ],
+      [
+        850,
+        5665
+      ]
+    ],
+    "f1": 0.9171118666019104,
+    "false_negative": 850,
+    "false_positive": 174,
+    "fn": 850,
+    "fp": 174,
+    "mean_probability": 0.061336065302718235,
+    "median_probability": 0.0014248365769162774,
+    "n_samples": 106359,
+    "pr_auc": 0.9561442757035972,
+    "precision": 0.9702003767768453,
+    "predicted_positive_rate": 0.05489897422879117,
+    "recall": 0.8695318495778972,
+    "roc_auc": 0.9883240233889964,
+    "tn": 99670,
+    "tp": 5665,
+    "true_negative": 99670,
+    "true_positive": 5665
+  },
+  "v1_0_historical_f1": 0.9171118666019104,
+  "v1_mean_probability": 0.061336065302718235,
+  "v1_predicted_positive_rate": 0.05489897422879117
+}

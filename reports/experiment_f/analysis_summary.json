@@ -1,0 +1,45 @@
+{
+  "experiment_e_comparison": {
+    "experiment_e": {
+      "dataset": "PhiUSIIL tiered stream",
+      "evaluations": 57,
+      "mean_delta_historical_f1": 8.819781468362211e-05,
+      "mean_delta_recent_f1": 0.000565344139110527,
+      "promotions": 9
+    },
+    "experiment_f": {
+      "dataset": "DeepURLBench external frozen stream",
+      "evaluations": 97,
+      "mean_delta_historical_f1": -7.488357870701168e-05,
+      "mean_delta_recent_f1": 0.005684607436394504,
+      "promotions": 59
+    },
+    "note": "Descriptive comparison only \u2014 distributions differ; promotion counts are not directly comparable."
+  },
+  "figures_generated": [
+    "prevalence_over_blocks.png",
+    "drift_events.png",
+    "delta_recent_f1.png",
+    "recent_holdout_f1.png",
+    "historical_f1.png",
+    "plasticity_vs_stability.png",
+    "promotion_timeline.png",
+    "historical_f1_versions.png",
+    "promotion_fp_fn.png",
+    "fe_seen_unseen.png"
+  ],
+  "leakage_violations": 0,
+  "max_historical_degradation_from_v1_0": 0.013738510398365489,
+  "not_safe_to_claim": [
+    "DDAP generalized successfully across phishing datasets without qualification.",
+    "External promotions prove practical deployment benefit on DeepURLBench.",
+    "PhiUSIIL overlap rows were excluded from the primary external stream."
+  ],
+  "safe_to_claim": [
+    "The frozen DDAP framework was externally evaluated on an independent chronological URL dataset without retuning.",
+    "Experiment F used a leakage-cleaned DeepURLBench stream with zero internal train/val/test URL overlap.",
+    "Starting model was original supervised champion v1.0 (\u03b4=0.004945 frozen from Experiment E)."
+  ],
+  "sequential_delta_accumulation": true,
+  "verdict_classification": "MODERATE EXTERNAL SUPPORT"
+}

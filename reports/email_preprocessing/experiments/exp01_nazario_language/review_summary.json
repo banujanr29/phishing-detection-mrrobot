@@ -1,0 +1,66 @@
+{
+  "experiment_id": "EXP_EMAIL_01",
+  "experiment_name": "NAZARIO_LANGUAGE_VALIDATION",
+  "review_stage": "quality_control_review",
+  "total_review_records": 105,
+  "review_artifact_audit": {
+    "review_row_count": 105,
+    "unique_review_ids": 105,
+    "duplicate_rows_same_reason": 0,
+    "duplicate_ids_any_reason": 0,
+    "uncertain_predicted": 12,
+    "uncertain_in_review": 12,
+    "uncertain_missing_from_review": [],
+    "script_contradiction_english_predicted": 38,
+    "script_contradiction_english_in_review": 38,
+    "script_contradiction_english_missing_from_review": [],
+    "rfc2047_flagged_in_corpus": 136,
+    "rfc2047_rows_in_review": 20,
+    "note_rfc2047_review_is_sampled": "Review artifact includes a deterministic sample of RFC2047-flagged records, not all RFC2047-flagged rows."
+  },
+  "counts_by_review_reason": {
+    "SCRIPT_CONTRADICTION_ENGLISH": 38,
+    "RFC2047_ENCODED": 20,
+    "LOW_CONFIDENCE_ENGLISH": 15,
+    "LOW_CONFIDENCE_NON_ENGLISH": 15,
+    "UNCERTAIN": 12,
+    "VERY_SHORT_TEXT": 5
+  },
+  "counts_by_review_assessment": {
+    "ENGLISH_SUPPORTED": 44,
+    "NON_ENGLISH_SUPPORTED": 32,
+    "AMBIGUOUS": 24,
+    "INSUFFICIENT_CONTENT": 5
+  },
+  "script_contradiction_english_outcomes": {
+    "NON_ENGLISH_SUPPORTED": 16,
+    "AMBIGUOUS": 12,
+    "ENGLISH_SUPPORTED": 10
+  },
+  "uncertain_outcomes": {
+    "AMBIGUOUS": 12
+  },
+  "low_confidence_english_outcomes": {
+    "ENGLISH_SUPPORTED": 15
+  },
+  "low_confidence_non_english_outcomes": {
+    "NON_ENGLISH_SUPPORTED": 15
+  },
+  "rfc2047_outcomes": {
+    "ENGLISH_SUPPORTED": 19,
+    "NON_ENGLISH_SUPPORTED": 1
+  },
+  "very_short_outcomes": {
+    "INSUFFICIENT_CONTENT": 5
+  },
+  "final_proposal_counts": {
+    "ENGLISH": 1431,
+    "NON_ENGLISH": 105,
+    "REVIEW_PENDING": 29
+  },
+  "threshold_0_70_defensible": true,
+  "threshold_rationale": "Primary independent validation achieved zero false-English admissions at the 0.70 English-confidence threshold; review-stage boundary cases did not reveal systematic English misclassification near the threshold.",
+  "exp01_review_status": "EXP01_REVIEW_COMPLETE",
+  "nazario_language_policy_status": "NAZARIO_LANGUAGE_POLICY_NOT_READY",
+  "remaining_review_pending_count": 29
+}

@@ -1,0 +1,3 @@
+outcome,n,mean_prevalence,median_prevalence,min_prevalence,max_prevalence
+promoted,9,0.7535555555555555,0.828,0.148,0.844
+rejected,48,0.36920833333333336,0.264,0.114,0.854

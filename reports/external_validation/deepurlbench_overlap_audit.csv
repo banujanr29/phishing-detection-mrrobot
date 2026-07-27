@@ -1,0 +1,2 @@
+rows,raw_overlap_train,raw_overlap_validation,raw_overlap_test,raw_overlap_any_internal,normalized_overlap_train,normalized_overlap_validation,normalized_overlap_test,normalized_overlap_any_internal,raw_overlap_phiusiil,normalized_overlap_phiusiil,raw_overlap_fraction_any_internal,normalized_overlap_fraction_any_internal
+50399,0,0,0,0,134,12,12,158,69,338,0.0,0.003134982836961051

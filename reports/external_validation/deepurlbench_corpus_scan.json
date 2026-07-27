@@ -1,0 +1,1365 @@
+{
+  "total_rows": 22192924,
+  "num_row_groups": 22,
+  "unique_labels": [
+    "benign",
+    "malware",
+    "phishing"
+  ],
+  "label_counts": {
+    "benign": 12673935,
+    "phishing": 6761477,
+    "malware": 2757512
+  },
+  "min_first_seen": "2010-06-01 12:19:31",
+  "max_first_seen": "2023-03-08 07:52:01",
+  "year_distribution": [
+    {
+      "year": 2010,
+      "benign_count": 837,
+      "malware_count": 55,
+      "phishing_count": 3,
+      "benign_phishing_total": 840,
+      "phishing_prevalence": 0.0035714285714285713
+    },
+    {
+      "year": 2011,
+      "benign_count": 2561,
+      "malware_count": 257,
+      "phishing_count": 19,
+      "benign_phishing_total": 2580,
+      "phishing_prevalence": 0.007364341085271318
+    },
+    {
+      "year": 2012,
+      "benign_count": 13476,
+      "malware_count": 1625,
+      "phishing_count": 109,
+      "benign_phishing_total": 13585,
+      "phishing_prevalence": 0.008023555391976444
+    },
+    {
+      "year": 2013,
+      "benign_count": 28616,
+      "malware_count": 3471,
+      "phishing_count": 235,
+      "benign_phishing_total": 28851,
+      "phishing_prevalence": 0.008145298256559564
+    },
+    {
+      "year": 2014,
+      "benign_count": 116631,
+      "malware_count": 6141,
+      "phishing_count": 819,
+      "benign_phishing_total": 117450,
+      "phishing_prevalence": 0.006973180076628353
+    },
+    {
+      "year": 2015,
+      "benign_count": 244977,
+      "malware_count": 8955,
+      "phishing_count": 4095,
+      "benign_phishing_total": 249072,
+      "phishing_prevalence": 0.01644102910001927
+    },
+    {
+      "year": 2016,
+      "benign_count": 344288,
+      "malware_count": 11501,
+      "phishing_count": 4989,
+      "benign_phishing_total": 349277,
+      "phishing_prevalence": 0.014283791947365558
+    },
+    {
+      "year": 2017,
+      "benign_count": 409720,
+      "malware_count": 12049,
+      "phishing_count": 2779,
+      "benign_phishing_total": 412499,
+      "phishing_prevalence": 0.00673698602905704
+    },
+    {
+      "year": 2018,
+      "benign_count": 273407,
+      "malware_count": 27760,
+      "phishing_count": 5077,
+      "benign_phishing_total": 278484,
+      "phishing_prevalence": 0.018230849887246665
+    },
+    {
+      "year": 2019,
+      "benign_count": 170579,
+      "malware_count": 36545,
+      "phishing_count": 12005,
+      "benign_phishing_total": 182584,
+      "phishing_prevalence": 0.06575055864697893
+    },
+    {
+      "year": 2020,
+      "benign_count": 453164,
+      "malware_count": 108695,
+      "phishing_count": 60148,
+      "benign_phishing_total": 513312,
+      "phishing_prevalence": 0.11717629823577083
+    },
+    {
+      "year": 2021,
+      "benign_count": 4294636,
+      "malware_count": 1088629,
+      "phishing_count": 2861195,
+      "benign_phishing_total": 7155831,
+      "phishing_prevalence": 0.39984105270233467
+    },
+    {
+      "year": 2022,
+      "benign_count": 5541416,
+      "malware_count": 1277546,
+      "phishing_count": 3660873,
+      "benign_phishing_total": 9202289,
+      "phishing_prevalence": 0.3978219984180023
+    },
+    {
+      "year": 2023,
+      "benign_count": 779627,
+      "malware_count": 174283,
+      "phishing_count": 149131,
+      "benign_phishing_total": 928758,
+      "phishing_prevalence": 0.16057035309520887
+    }
+  ],
+  "month_distribution_bp_only": [
+    {
+      "year": 2010,
+      "month": 6,
+      "benign_count": 4,
+      "phishing_count": 0,
+      "benign_phishing_total": 4,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2010,
+      "month": 7,
+      "benign_count": 1,
+      "phishing_count": 0,
+      "benign_phishing_total": 1,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2010,
+      "month": 8,
+      "benign_count": 182,
+      "phishing_count": 0,
+      "benign_phishing_total": 182,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2010,
+      "month": 9,
+      "benign_count": 178,
+      "phishing_count": 0,
+      "benign_phishing_total": 178,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2010,
+      "month": 10,
+      "benign_count": 166,
+      "phishing_count": 3,
+      "benign_phishing_total": 169,
+      "phishing_prevalence": 0.01775147928994083
+    },
+    {
+      "year": 2010,
+      "month": 11,
+      "benign_count": 164,
+      "phishing_count": 0,
+      "benign_phishing_total": 164,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2010,
+      "month": 12,
+      "benign_count": 142,
+      "phishing_count": 0,
+      "benign_phishing_total": 142,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2011,
+      "month": 1,
+      "benign_count": 165,
+      "phishing_count": 0,
+      "benign_phishing_total": 165,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2011,
+      "month": 2,
+      "benign_count": 141,
+      "phishing_count": 3,
+      "benign_phishing_total": 144,
+      "phishing_prevalence": 0.020833333333333332
+    },
+    {
+      "year": 2011,
+      "month": 3,
+      "benign_count": 135,
+      "phishing_count": 0,
+      "benign_phishing_total": 135,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2011,
+      "month": 4,
+      "benign_count": 267,
+      "phishing_count": 2,
+      "benign_phishing_total": 269,
+      "phishing_prevalence": 0.007434944237918215
+    },
+    {
+      "year": 2011,
+      "month": 5,
+      "benign_count": 235,
+      "phishing_count": 2,
+      "benign_phishing_total": 237,
+      "phishing_prevalence": 0.008438818565400843
+    },
+    {
+      "year": 2011,
+      "month": 6,
+      "benign_count": 177,
+      "phishing_count": 0,
+      "benign_phishing_total": 177,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2011,
+      "month": 7,
+      "benign_count": 212,
+      "phishing_count": 0,
+      "benign_phishing_total": 212,
+      "phishing_prevalence": 0.0
+    },
+    {
+      "year": 2011,
+      "month": 8,
+      "benign_count": 226,
+      "phishing_count": 1,
+      "benign_phishing_total": 227,
+      "phishing_prevalence": 0.004405286343612335
+    },
+    {
+      "year": 2011,
+      "month": 9,
+      "benign_count": 232,
+      "phishing_count": 4,
+      "benign_phishing_total": 236,
+      "phishing_prevalence": 0.01694915254237288
+    },
+    {
+      "year": 2011,
+      "month": 10,
+      "benign_count": 441,
+      "phishing_count": 5,
+      "benign_phishing_total": 446,
+      "phishing_prevalence": 0.011210762331838564
+    },
+    {
+      "year": 2011,
+      "month": 11,
+      "benign_count": 198,
+      "phishing_count": 1,
+      "benign_phishing_total": 199,
+      "phishing_prevalence": 0.005025125628140704
+    },
+    {
+      "year": 2011,
+      "month": 12,
+      "benign_count": 132,
+      "phishing_count": 1,
+      "benign_phishing_total": 133,
+      "phishing_prevalence": 0.007518796992481203
+    },
+    {
+      "year": 2012,
+      "month": 1,
+      "benign_count": 681,
+      "phishing_count": 9,
+      "benign_phishing_total": 690,
+      "phishing_prevalence": 0.013043478260869565
+    },
+    {
+      "year": 2012,
+      "month": 2,
+      "benign_count": 1287,
+      "phishing_count": 18,
+      "benign_phishing_total": 1305,
+      "phishing_prevalence": 0.013793103448275862
+    },
+    {
+      "year": 2012,
+      "month": 3,
+      "benign_count": 1980,
+      "phishing_count": 15,
+      "benign_phishing_total": 1995,
+      "phishing_prevalence": 0.007518796992481203
+    },
+    {
+      "year": 2012,
+      "month": 4,
+      "benign_count": 580,
+      "phishing_count": 3,
+      "benign_phishing_total": 583,
+      "phishing_prevalence": 0.005145797598627788
+    },
+    {
+      "year": 2012,
+      "month": 5,
+      "benign_count": 538,
+      "phishing_count": 13,
+      "benign_phishing_total": 551,
+      "phishing_prevalence": 0.023593466424682397
+    },
+    {
+      "year": 2012,
+      "month": 6,
+      "benign_count": 385,
+      "phishing_count": 6,
+      "benign_phishing_total": 391,
+      "phishing_prevalence": 0.015345268542199489
+    },
+    {
+      "year": 2012,
+      "month": 7,
+      "benign_count": 403,
+      "phishing_count": 3,
+      "benign_phishing_total": 406,
+      "phishing_prevalence": 0.007389162561576354
+    },
+    {
+      "year": 2012,
+      "month": 8,
+      "benign_count": 480,
+      "phishing_count": 3,
+      "benign_phishing_total": 483,
+      "phishing_prevalence": 0.006211180124223602
+    },
+    {
+      "year": 2012,
+      "month": 9,
+      "benign_count": 5709,
+      "phishing_count": 20,
+      "benign_phishing_total": 5729,
+      "phishing_prevalence": 0.003491010647582475
+    },
+    {
+      "year": 2012,
+      "month": 10,
+      "benign_count": 520,
+      "phishing_count": 3,
+      "benign_phishing_total": 523,
+      "phishing_prevalence": 0.0057361376673040155
+    },
+    {
+      "year": 2012,
+      "month": 11,
+      "benign_count": 459,
+      "phishing_count": 7,
+      "benign_phishing_total": 466,
+      "phishing_prevalence": 0.015021459227467811
+    },
+    {
+      "year": 2012,
+      "month": 12,
+      "benign_count": 454,
+      "phishing_count": 9,
+      "benign_phishing_total": 463,
+      "phishing_prevalence": 0.019438444924406047
+    },
+    {
+      "year": 2013,
+      "month": 1,
+      "benign_count": 572,
+      "phishing_count": 5,
+      "benign_phishing_total": 577,
+      "phishing_prevalence": 0.008665511265164644
+    },
+    {
+      "year": 2013,
+      "month": 2,
+      "benign_count": 777,
+      "phishing_count": 8,
+      "benign_phishing_total": 785,
+      "phishing_prevalence": 0.01019108280254777
+    },
+    {
+      "year": 2013,
+      "month": 3,
+      "benign_count": 1371,
+      "phishing_count": 14,
+      "benign_phishing_total": 1385,
+      "phishing_prevalence": 0.010108303249097473
+    },
+    {
+      "year": 2013,
+      "month": 4,
+      "benign_count": 1691,
+      "phishing_count": 28,
+      "benign_phishing_total": 1719,
+      "phishing_prevalence": 0.016288539848749273
+    },
+    {
+      "year": 2013,
+      "month": 5,
+      "benign_count": 2062,
+      "phishing_count": 30,
+      "benign_phishing_total": 2092,
+      "phishing_prevalence": 0.014340344168260038
+    },
+    {
+      "year": 2013,
+      "month": 6,
+      "benign_count": 2038,
+      "phishing_count": 28,
+      "benign_phishing_total": 2066,
+      "phishing_prevalence": 0.013552758954501452
+    },
+    {
+      "year": 2013,
+      "month": 7,
+      "benign_count": 1523,
+      "phishing_count": 10,
+      "benign_phishing_total": 1533,
+      "phishing_prevalence": 0.006523157208088715
+    },
+    {
+      "year": 2013,
+      "month": 8,
+      "benign_count": 2663,
+      "phishing_count": 19,
+      "benign_phishing_total": 2682,
+      "phishing_prevalence": 0.0070842654735272185
+    },
+    {
+      "year": 2013,
+      "month": 9,
+      "benign_count": 1723,
+      "phishing_count": 17,
+      "benign_phishing_total": 1740,
+      "phishing_prevalence": 0.009770114942528735
+    },
+    {
+      "year": 2013,
+      "month": 10,
+      "benign_count": 2307,
+      "phishing_count": 24,
+      "benign_phishing_total": 2331,
+      "phishing_prevalence": 0.010296010296010296
+    },
+    {
+      "year": 2013,
+      "month": 11,
+      "benign_count": 6235,
+      "phishing_count": 23,
+      "benign_phishing_total": 6258,
+      "phishing_prevalence": 0.0036752956216043464
+    },
+    {
+      "year": 2013,
+      "month": 12,
+      "benign_count": 5654,
+      "phishing_count": 29,
+      "benign_phishing_total": 5683,
+      "phishing_prevalence": 0.005102938588773535
+    },
+    {
+      "year": 2014,
+      "month": 1,
+      "benign_count": 5495,
+      "phishing_count": 28,
+      "benign_phishing_total": 5523,
+      "phishing_prevalence": 0.005069708491761723
+    },
+    {
+      "year": 2014,
+      "month": 2,
+      "benign_count": 5821,
+      "phishing_count": 66,
+      "benign_phishing_total": 5887,
+      "phishing_prevalence": 0.01121114319687447
+    },
+    {
+      "year": 2014,
+      "month": 3,
+      "benign_count": 14436,
+      "phishing_count": 123,
+      "benign_phishing_total": 14559,
+      "phishing_prevalence": 0.008448382443849165
+    },
+    {
+      "year": 2014,
+      "month": 4,
+      "benign_count": 10632,
+      "phishing_count": 39,
+      "benign_phishing_total": 10671,
+      "phishing_prevalence": 0.003654765251616531
+    },
+    {
+      "year": 2014,
+      "month": 5,
+      "benign_count": 10752,
+      "phishing_count": 68,
+      "benign_phishing_total": 10820,
+      "phishing_prevalence": 0.006284658040665434
+    },
+    {
+      "year": 2014,
+      "month": 6,
+      "benign_count": 8722,
+      "phishing_count": 43,
+      "benign_phishing_total": 8765,
+      "phishing_prevalence": 0.004905875641756988
+    },
+    {
+      "year": 2014,
+      "month": 7,
+      "benign_count": 11380,
+      "phishing_count": 84,
+      "benign_phishing_total": 11464,
+      "phishing_prevalence": 0.00732728541521284
+    },
+    {
+      "year": 2014,
+      "month": 8,
+      "benign_count": 10160,
+      "phishing_count": 86,
+      "benign_phishing_total": 10246,
+      "phishing_prevalence": 0.008393519422213547
+    },
+    {
+      "year": 2014,
+      "month": 9,
+      "benign_count": 8636,
+      "phishing_count": 50,
+      "benign_phishing_total": 8686,
+      "phishing_prevalence": 0.005756389592447617
+    },
+    {
+      "year": 2014,
+      "month": 10,
+      "benign_count": 11397,
+      "phishing_count": 64,
+      "benign_phishing_total": 11461,
+      "phishing_prevalence": 0.0055841549603001485
+    },
+    {
+      "year": 2014,
+      "month": 11,
+      "benign_count": 7826,
+      "phishing_count": 71,
+      "benign_phishing_total": 7897,
+      "phishing_prevalence": 0.008990755983284792
+    },
+    {
+      "year": 2014,
+      "month": 12,
+      "benign_count": 11374,
+      "phishing_count": 97,
+      "benign_phishing_total": 11471,
+      "phishing_prevalence": 0.008456106703861913
+    },
+    {
+      "year": 2015,
+      "month": 1,
+      "benign_count": 12102,
+      "phishing_count": 120,
+      "benign_phishing_total": 12222,
+      "phishing_prevalence": 0.009818360333824251
+    },
+    {
+      "year": 2015,
+      "month": 2,
+      "benign_count": 14411,
+      "phishing_count": 120,
+      "benign_phishing_total": 14531,
+      "phishing_prevalence": 0.008258206592801597
+    },
+    {
+      "year": 2015,
+      "month": 3,
+      "benign_count": 17097,
+      "phishing_count": 191,
+      "benign_phishing_total": 17288,
+      "phishing_prevalence": 0.011048125867653864
+    },
+    {
+      "year": 2015,
+      "month": 4,
+      "benign_count": 13199,
+      "phishing_count": 108,
+      "benign_phishing_total": 13307,
+      "phishing_prevalence": 0.008116029157586233
+    },
+    {
+      "year": 2015,
+      "month": 5,
+      "benign_count": 13241,
+      "phishing_count": 203,
+      "benign_phishing_total": 13444,
+      "phishing_prevalence": 0.015099672716453436
+    },
+    {
+      "year": 2015,
+      "month": 6,
+      "benign_count": 15699,
+      "phishing_count": 236,
+      "benign_phishing_total": 15935,
+      "phishing_prevalence": 0.014810166300596173
+    },
+    {
+      "year": 2015,
+      "month": 7,
+      "benign_count": 12752,
+      "phishing_count": 240,
+      "benign_phishing_total": 12992,
+      "phishing_prevalence": 0.01847290640394089
+    },
+    {
+      "year": 2015,
+      "month": 8,
+      "benign_count": 25458,
+      "phishing_count": 441,
+      "benign_phishing_total": 25899,
+      "phishing_prevalence": 0.017027684466581722
+    },
+    {
+      "year": 2015,
+      "month": 9,
+      "benign_count": 19977,
+      "phishing_count": 352,
+      "benign_phishing_total": 20329,
+      "phishing_prevalence": 0.01731516552707954
+    },
+    {
+      "year": 2015,
+      "month": 10,
+      "benign_count": 13863,
+      "phishing_count": 265,
+      "benign_phishing_total": 14128,
+      "phishing_prevalence": 0.018757078142695355
+    },
+    {
+      "year": 2015,
+      "month": 11,
+      "benign_count": 38367,
+      "phishing_count": 478,
+      "benign_phishing_total": 38845,
+      "phishing_prevalence": 0.012305315999485133
+    },
+    {
+      "year": 2015,
+      "month": 12,
+      "benign_count": 48811,
+      "phishing_count": 1341,
+      "benign_phishing_total": 50152,
+      "phishing_prevalence": 0.026738714308502155
+    },
+    {
+      "year": 2016,
+      "month": 1,
+      "benign_count": 13446,
+      "phishing_count": 345,
+      "benign_phishing_total": 13791,
+      "phishing_prevalence": 0.025016314988035675
+    },
+    {
+      "year": 2016,
+      "month": 2,
+      "benign_count": 21366,
+      "phishing_count": 469,
+      "benign_phishing_total": 21835,
+      "phishing_prevalence": 0.02147927639111518
+    },
+    {
+      "year": 2016,
+      "month": 3,
+      "benign_count": 18680,
+      "phishing_count": 392,
+      "benign_phishing_total": 19072,
+      "phishing_prevalence": 0.020553691275167787
+    },
+    {
+      "year": 2016,
+      "month": 4,
+      "benign_count": 14846,
+      "phishing_count": 308,
+      "benign_phishing_total": 15154,
+      "phishing_prevalence": 0.020324666754652238
+    },
+    {
+      "year": 2016,
+      "month": 5,
+      "benign_count": 11909,
+      "phishing_count": 264,
+      "benign_phishing_total": 12173,
+      "phishing_prevalence": 0.021687340836277005
+    },
+    {
+      "year": 2016,
+      "month": 6,
+      "benign_count": 14838,
+      "phishing_count": 281,
+      "benign_phishing_total": 15119,
+      "phishing_prevalence": 0.01858588530987499
+    },
+    {
+      "year": 2016,
+      "month": 7,
+      "benign_count": 46954,
+      "phishing_count": 1475,
+      "benign_phishing_total": 48429,
+      "phishing_prevalence": 0.030456957608044767
+    },
+    {
+      "year": 2016,
+      "month": 8,
+      "benign_count": 12736,
+      "phishing_count": 375,
+      "benign_phishing_total": 13111,
+      "phishing_prevalence": 0.02860193730455343
+    },
+    {
+      "year": 2016,
+      "month": 9,
+      "benign_count": 7961,
+      "phishing_count": 128,
+      "benign_phishing_total": 8089,
+      "phishing_prevalence": 0.015823958462109038
+    },
+    {
+      "year": 2016,
+      "month": 10,
+      "benign_count": 15977,
+      "phishing_count": 196,
+      "benign_phishing_total": 16173,
+      "phishing_prevalence": 0.012118963704940333
+    },
+    {
+      "year": 2016,
+      "month": 11,
+      "benign_count": 63170,
+      "phishing_count": 275,
+      "benign_phishing_total": 63445,
+      "phishing_prevalence": 0.004334462920639924
+    },
+    {
+      "year": 2016,
+      "month": 12,
+      "benign_count": 102405,
+      "phishing_count": 481,
+      "benign_phishing_total": 102886,
+      "phishing_prevalence": 0.004675077269988142
+    },
+    {
+      "year": 2017,
+      "month": 1,
+      "benign_count": 61240,
+      "phishing_count": 278,
+      "benign_phishing_total": 61518,
+      "phishing_prevalence": 0.004519002568353978
+    },
+    {
+      "year": 2017,
+      "month": 2,
+      "benign_count": 46411,
+      "phishing_count": 216,
+      "benign_phishing_total": 46627,
+      "phishing_prevalence": 0.004632509061273511
+    },
+    {
+      "year": 2017,
+      "month": 3,
+      "benign_count": 37437,
+      "phishing_count": 229,
+      "benign_phishing_total": 37666,
+      "phishing_prevalence": 0.006079753623957946
+    },
+    {
+      "year": 2017,
+      "month": 4,
+      "benign_count": 25720,
+      "phishing_count": 222,
+      "benign_phishing_total": 25942,
+      "phishing_prevalence": 0.008557551460951354
+    },
+    {
+      "year": 2017,
+      "month": 5,
+      "benign_count": 21909,
+      "phishing_count": 311,
+      "benign_phishing_total": 22220,
+      "phishing_prevalence": 0.013996399639963996
+    },
+    {
+      "year": 2017,
+      "month": 6,
+      "benign_count": 28910,
+      "phishing_count": 296,
+      "benign_phishing_total": 29206,
+      "phishing_prevalence": 0.010134903786893103
+    },
+    {
+      "year": 2017,
+      "month": 7,
+      "benign_count": 30748,
+      "phishing_count": 199,
+      "benign_phishing_total": 30947,
+      "phishing_prevalence": 0.006430348660613307
+    },
+    {
+      "year": 2017,
+      "month": 8,
+      "benign_count": 24876,
+      "phishing_count": 152,
+      "benign_phishing_total": 25028,
+      "phishing_prevalence": 0.006073198018219594
+    },
+    {
+      "year": 2017,
+      "month": 9,
+      "benign_count": 31819,
+      "phishing_count": 258,
+      "benign_phishing_total": 32077,
+      "phishing_prevalence": 0.008043146179505564
+    },
+    {
+      "year": 2017,
+      "month": 10,
+      "benign_count": 32758,
+      "phishing_count": 166,
+      "benign_phishing_total": 32924,
+      "phishing_prevalence": 0.005041914712671607
+    },
+    {
+      "year": 2017,
+      "month": 11,
+      "benign_count": 33449,
+      "phishing_count": 239,
+      "benign_phishing_total": 33688,
+      "phishing_prevalence": 0.007094514367133697
+    },
+    {
+      "year": 2017,
+      "month": 12,
+      "benign_count": 34443,
+      "phishing_count": 213,
+      "benign_phishing_total": 34656,
+      "phishing_prevalence": 0.00614612188365651
+    },
+    {
+      "year": 2018,
+      "month": 1,
+      "benign_count": 34275,
+      "phishing_count": 271,
+      "benign_phishing_total": 34546,
+      "phishing_prevalence": 0.007844612979795057
+    },
+    {
+      "year": 2018,
+      "month": 2,
+      "benign_count": 33766,
+      "phishing_count": 395,
+      "benign_phishing_total": 34161,
+      "phishing_prevalence": 0.011562893357922778
+    },
+    {
+      "year": 2018,
+      "month": 3,
+      "benign_count": 37933,
+      "phishing_count": 370,
+      "benign_phishing_total": 38303,
+      "phishing_prevalence": 0.00965981776884317
+    },
+    {
+      "year": 2018,
+      "month": 4,
+      "benign_count": 36857,
+      "phishing_count": 398,
+      "benign_phishing_total": 37255,
+      "phishing_prevalence": 0.010683129781237418
+    },
+    {
+      "year": 2018,
+      "month": 5,
+      "benign_count": 33628,
+      "phishing_count": 420,
+      "benign_phishing_total": 34048,
+      "phishing_prevalence": 0.012335526315789474
+    },
+    {
+      "year": 2018,
+      "month": 6,
+      "benign_count": 16888,
+      "phishing_count": 338,
+      "benign_phishing_total": 17226,
+      "phishing_prevalence": 0.01962150238012307
+    },
+    {
+      "year": 2018,
+      "month": 7,
+      "benign_count": 15623,
+      "phishing_count": 307,
+      "benign_phishing_total": 15930,
+      "phishing_prevalence": 0.019271814187068425
+    },
+    {
+      "year": 2018,
+      "month": 8,
+      "benign_count": 13885,
+      "phishing_count": 376,
+      "benign_phishing_total": 14261,
+      "phishing_prevalence": 0.02636561250964168
+    },
+    {
+      "year": 2018,
+      "month": 9,
+      "benign_count": 12626,
+      "phishing_count": 411,
+      "benign_phishing_total": 13037,
+      "phishing_prevalence": 0.03152565774334586
+    },
+    {
+      "year": 2018,
+      "month": 10,
+      "benign_count": 11311,
+      "phishing_count": 1041,
+      "benign_phishing_total": 12352,
+      "phishing_prevalence": 0.08427784974093264
+    },
+    {
+      "year": 2018,
+      "month": 11,
+      "benign_count": 16958,
+      "phishing_count": 449,
+      "benign_phishing_total": 17407,
+      "phishing_prevalence": 0.025794220715803985
+    },
+    {
+      "year": 2018,
+      "month": 12,
+      "benign_count": 9657,
+      "phishing_count": 301,
+      "benign_phishing_total": 9958,
+      "phishing_prevalence": 0.030226953203454508
+    },
+    {
+      "year": 2019,
+      "month": 1,
+      "benign_count": 8703,
+      "phishing_count": 282,
+      "benign_phishing_total": 8985,
+      "phishing_prevalence": 0.03138564273789649
+    },
+    {
+      "year": 2019,
+      "month": 2,
+      "benign_count": 9441,
+      "phishing_count": 809,
+      "benign_phishing_total": 10250,
+      "phishing_prevalence": 0.07892682926829268
+    },
+    {
+      "year": 2019,
+      "month": 3,
+      "benign_count": 10705,
+      "phishing_count": 1015,
+      "benign_phishing_total": 11720,
+      "phishing_prevalence": 0.08660409556313993
+    },
+    {
+      "year": 2019,
+      "month": 4,
+      "benign_count": 11038,
+      "phishing_count": 1244,
+      "benign_phishing_total": 12282,
+      "phishing_prevalence": 0.10128643543396841
+    },
+    {
+      "year": 2019,
+      "month": 5,
+      "benign_count": 12431,
+      "phishing_count": 831,
+      "benign_phishing_total": 13262,
+      "phishing_prevalence": 0.06266023224249737
+    },
+    {
+      "year": 2019,
+      "month": 6,
+      "benign_count": 24987,
+      "phishing_count": 1032,
+      "benign_phishing_total": 26019,
+      "phishing_prevalence": 0.039663322956301164
+    },
+    {
+      "year": 2019,
+      "month": 7,
+      "benign_count": 23059,
+      "phishing_count": 893,
+      "benign_phishing_total": 23952,
+      "phishing_prevalence": 0.03728289913159653
+    },
+    {
+      "year": 2019,
+      "month": 8,
+      "benign_count": 18727,
+      "phishing_count": 1055,
+      "benign_phishing_total": 19782,
+      "phishing_prevalence": 0.053331311293094735
+    },
+    {
+      "year": 2019,
+      "month": 9,
+      "benign_count": 16126,
+      "phishing_count": 1454,
+      "benign_phishing_total": 17580,
+      "phishing_prevalence": 0.08270762229806598
+    },
+    {
+      "year": 2019,
+      "month": 10,
+      "benign_count": 17183,
+      "phishing_count": 1314,
+      "benign_phishing_total": 18497,
+      "phishing_prevalence": 0.07103854679137157
+    },
+    {
+      "year": 2019,
+      "month": 11,
+      "benign_count": 11178,
+      "phishing_count": 943,
+      "benign_phishing_total": 12121,
+      "phishing_prevalence": 0.0777988614800759
+    },
+    {
+      "year": 2019,
+      "month": 12,
+      "benign_count": 7001,
+      "phishing_count": 1133,
+      "benign_phishing_total": 8134,
+      "phishing_prevalence": 0.13929186132284238
+    },
+    {
+      "year": 2020,
+      "month": 1,
+      "benign_count": 7766,
+      "phishing_count": 1129,
+      "benign_phishing_total": 8895,
+      "phishing_prevalence": 0.12692523889825744
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "benign_count": 9181,
+      "phishing_count": 1317,
+      "benign_phishing_total": 10498,
+      "phishing_prevalence": 0.12545246713659744
+    },
+    {
+      "year": 2020,
+      "month": 3,
+      "benign_count": 11883,
+      "phishing_count": 1719,
+      "benign_phishing_total": 13602,
+      "phishing_prevalence": 0.12637847375385972
+    },
+    {
+      "year": 2020,
+      "month": 4,
+      "benign_count": 11952,
+      "phishing_count": 4409,
+      "benign_phishing_total": 16361,
+      "phishing_prevalence": 0.26948230548255
+    },
+    {
+      "year": 2020,
+      "month": 5,
+      "benign_count": 11901,
+      "phishing_count": 3491,
+      "benign_phishing_total": 15392,
+      "phishing_prevalence": 0.22680613305613306
+    },
+    {
+      "year": 2020,
+      "month": 6,
+      "benign_count": 10914,
+      "phishing_count": 4313,
+      "benign_phishing_total": 15227,
+      "phishing_prevalence": 0.28324686412293953
+    },
+    {
+      "year": 2020,
+      "month": 7,
+      "benign_count": 32054,
+      "phishing_count": 4710,
+      "benign_phishing_total": 36764,
+      "phishing_prevalence": 0.12811445979762812
+    },
+    {
+      "year": 2020,
+      "month": 8,
+      "benign_count": 80148,
+      "phishing_count": 4780,
+      "benign_phishing_total": 84928,
+      "phishing_prevalence": 0.05628296910324039
+    },
+    {
+      "year": 2020,
+      "month": 9,
+      "benign_count": 79668,
+      "phishing_count": 6041,
+      "benign_phishing_total": 85709,
+      "phishing_prevalence": 0.07048267976525219
+    },
+    {
+      "year": 2020,
+      "month": 10,
+      "benign_count": 69501,
+      "phishing_count": 7755,
+      "benign_phishing_total": 77256,
+      "phishing_prevalence": 0.10038055296675986
+    },
+    {
+      "year": 2020,
+      "month": 11,
+      "benign_count": 63817,
+      "phishing_count": 7577,
+      "benign_phishing_total": 71394,
+      "phishing_prevalence": 0.10612936661344091
+    },
+    {
+      "year": 2020,
+      "month": 12,
+      "benign_count": 64379,
+      "phishing_count": 12907,
+      "benign_phishing_total": 77286,
+      "phishing_prevalence": 0.16700307947105555
+    },
+    {
+      "year": 2021,
+      "month": 1,
+      "benign_count": 66524,
+      "phishing_count": 8969,
+      "benign_phishing_total": 75493,
+      "phishing_prevalence": 0.11880571708635237
+    },
+    {
+      "year": 2021,
+      "month": 2,
+      "benign_count": 57428,
+      "phishing_count": 10807,
+      "benign_phishing_total": 68235,
+      "phishing_prevalence": 0.15837913094452993
+    },
+    {
+      "year": 2021,
+      "month": 3,
+      "benign_count": 88242,
+      "phishing_count": 27792,
+      "benign_phishing_total": 116034,
+      "phishing_prevalence": 0.23951600392988262
+    },
+    {
+      "year": 2021,
+      "month": 4,
+      "benign_count": 70940,
+      "phishing_count": 34060,
+      "benign_phishing_total": 105000,
+      "phishing_prevalence": 0.3243809523809524
+    },
+    {
+      "year": 2021,
+      "month": 5,
+      "benign_count": 356966,
+      "phishing_count": 135122,
+      "benign_phishing_total": 492088,
+      "phishing_prevalence": 0.27458909788493113
+    },
+    {
+      "year": 2021,
+      "month": 6,
+      "benign_count": 457307,
+      "phishing_count": 208571,
+      "benign_phishing_total": 665878,
+      "phishing_prevalence": 0.31322704759730763
+    },
+    {
+      "year": 2021,
+      "month": 7,
+      "benign_count": 472615,
+      "phishing_count": 171786,
+      "benign_phishing_total": 644401,
+      "phishing_prevalence": 0.26658245409302594
+    },
+    {
+      "year": 2021,
+      "month": 8,
+      "benign_count": 552521,
+      "phishing_count": 126283,
+      "benign_phishing_total": 678804,
+      "phishing_prevalence": 0.1860375012522024
+    },
+    {
+      "year": 2021,
+      "month": 9,
+      "benign_count": 520918,
+      "phishing_count": 98223,
+      "benign_phishing_total": 619141,
+      "phishing_prevalence": 0.15864399224086273
+    },
+    {
+      "year": 2021,
+      "month": 10,
+      "benign_count": 480624,
+      "phishing_count": 110557,
+      "benign_phishing_total": 591181,
+      "phishing_prevalence": 0.18701040797995877
+    },
+    {
+      "year": 2021,
+      "month": 11,
+      "benign_count": 494601,
+      "phishing_count": 1871396,
+      "benign_phishing_total": 2365997,
+      "phishing_prevalence": 0.7909545109313325
+    },
+    {
+      "year": 2021,
+      "month": 12,
+      "benign_count": 675950,
+      "phishing_count": 57629,
+      "benign_phishing_total": 733579,
+      "phishing_prevalence": 0.07855868284124819
+    },
+    {
+      "year": 2022,
+      "month": 1,
+      "benign_count": 767437,
+      "phishing_count": 84818,
+      "benign_phishing_total": 852255,
+      "phishing_prevalence": 0.09952185672128647
+    },
+    {
+      "year": 2022,
+      "month": 2,
+      "benign_count": 578488,
+      "phishing_count": 110505,
+      "benign_phishing_total": 688993,
+      "phishing_prevalence": 0.1603862448529956
+    },
+    {
+      "year": 2022,
+      "month": 3,
+      "benign_count": 339020,
+      "phishing_count": 98787,
+      "benign_phishing_total": 437807,
+      "phishing_prevalence": 0.22564052196515816
+    },
+    {
+      "year": 2022,
+      "month": 4,
+      "benign_count": 633737,
+      "phishing_count": 162789,
+      "benign_phishing_total": 796526,
+      "phishing_prevalence": 0.2043737429788858
+    },
+    {
+      "year": 2022,
+      "month": 5,
+      "benign_count": 566607,
+      "phishing_count": 193870,
+      "benign_phishing_total": 760477,
+      "phishing_prevalence": 0.25493210182556475
+    },
+    {
+      "year": 2022,
+      "month": 6,
+      "benign_count": 571360,
+      "phishing_count": 169302,
+      "benign_phishing_total": 740662,
+      "phishing_prevalence": 0.22858199826641573
+    },
+    {
+      "year": 2022,
+      "month": 7,
+      "benign_count": 579293,
+      "phishing_count": 928212,
+      "benign_phishing_total": 1507505,
+      "phishing_prevalence": 0.6157273110205272
+    },
+    {
+      "year": 2022,
+      "month": 8,
+      "benign_count": 603322,
+      "phishing_count": 1306867,
+      "benign_phishing_total": 1910189,
+      "phishing_prevalence": 0.6841558610168942
+    },
+    {
+      "year": 2022,
+      "month": 9,
+      "benign_count": 0,
+      "phishing_count": 218119,
+      "benign_phishing_total": 218119,
+      "phishing_prevalence": 1.0
+    },
+    {
+      "year": 2022,
+      "month": 10,
+      "benign_count": 0,
+      "phishing_count": 149965,
+      "benign_phishing_total": 149965,
+      "phishing_prevalence": 1.0
+    },
+    {
+      "year": 2022,
+      "month": 11,
+      "benign_count": 463567,
+      "phishing_count": 121501,
+      "benign_phishing_total": 585068,
+      "phishing_prevalence": 0.20766987768943096
+    },
+    {
+      "year": 2022,
+      "month": 12,
+      "benign_count": 438585,
+      "phishing_count": 116138,
+      "benign_phishing_total": 554723,
+      "phishing_prevalence": 0.20936215011816708
+    },
+    {
+      "year": 2023,
+      "month": 1,
+      "benign_count": 445652,
+      "phishing_count": 86415,
+      "benign_phishing_total": 532067,
+      "phishing_prevalence": 0.16241375616228784
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "benign_count": 278753,
+      "phishing_count": 62716,
+      "benign_phishing_total": 341469,
+      "phishing_prevalence": 0.18366528147503872
+    },
+    {
+      "year": 2023,
+      "month": 3,
+      "benign_count": 55222,
+      "phishing_count": 0,
+      "benign_phishing_total": 55222,
+      "phishing_prevalence": 0.0
+    }
+  ],
+  "bytes_transferred_pass1": 185460044
+}

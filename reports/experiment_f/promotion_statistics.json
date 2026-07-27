@@ -1,0 +1,11 @@
+{
+  "mean_delta_historical_f1": -7.488357870701168e-05,
+  "mean_delta_recent_f1": 0.005684607436394504,
+  "n_evaluations": 97,
+  "n_invalid_leakage": 0,
+  "n_promotions": 59,
+  "n_valid_evaluations": 97,
+  "promotion_rule": "overlap_count==0 AND candidate_recent_F1 > deployed_recent_F1 AND candidate_historical_F1 >= deployed_historical_F1 - delta",
+  "recent_holdout_size": 500,
+  "stability_f1_tolerance": 0.004945
+}

@@ -1,0 +1,2 @@
+source_pair,candidate_count,high_similarity_ge_0_70_count,median_similarity,representative_examples,likely_explanation
+ceas_08_spamassassin,9,9,0.7125,spamassassin:002978::ceas_08:006929 sim=0.713 HAM_HAM | spamassassin:002978::ceas_08:006132 sim=0.713 HAM_HAM | spamassassin:002978::ceas_08:006127 sim=0.713 HAM_HAM,shared_benchmark_content_or_cross_corpus_duplication

@@ -1,0 +1,482 @@
+{
+  "experiment_id": "EXP_EMAIL_03",
+  "annotation_version": "exp03_negative_pair_annotation_v1",
+  "execution_timestamp_utc": "2026-07-26T17:49:22+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "frozen_review_sample": {
+    "path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_pair_review_sample.csv",
+    "rows": 150,
+    "unique_pair_id": 150,
+    "sha256": "af25a67209257f196004f8ce30a362ed7fe81c42469ffac519eae0e16a2b9d24",
+    "recorded_sha256_in_experiment_summary": "af25a67209257f196004f8ce30a362ed7fe81c42469ffac519eae0e16a2b9d24",
+    "sampling_seed": 44,
+    "review_fields_empty": true
+  },
+  "pairs_successfully_resolved": 150,
+  "unresolved_record_ids": [],
+  "total_pairs": 150,
+  "label_counts": {
+    "AMBIGUOUS": 21,
+    "NOT_RELATED": 1,
+    "RELATED_CONTENT_OR_TEMPLATE": 12,
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": 116
+  },
+  "label_counts_by_similarity_band": {
+    "AMBIGUOUS": {
+      "0.30_0.40": 6,
+      "0.40_0.50": 8,
+      "0.50_0.60": 3,
+      "0.60_0.70": 1,
+      "0.70_0.80": 3,
+      "0.80_0.90": 0,
+      "ge_0.90": 0
+    },
+    "NOT_RELATED": {
+      "0.30_0.40": 1,
+      "0.40_0.50": 0,
+      "0.50_0.60": 0,
+      "0.60_0.70": 0,
+      "0.70_0.80": 0,
+      "0.80_0.90": 0,
+      "ge_0.90": 0
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "0.30_0.40": 4,
+      "0.40_0.50": 2,
+      "0.50_0.60": 3,
+      "0.60_0.70": 3,
+      "0.70_0.80": 0,
+      "0.80_0.90": 0,
+      "ge_0.90": 0
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "0.30_0.40": 8,
+      "0.40_0.50": 12,
+      "0.50_0.60": 17,
+      "0.60_0.70": 17,
+      "0.70_0.80": 25,
+      "0.80_0.90": 20,
+      "ge_0.90": 17
+    }
+  },
+  "label_counts_by_subtype_pair": {
+    "AMBIGUOUS": {
+      "HAM_HAM": 16,
+      "HAM_SPAM": 0,
+      "SPAM_SPAM": 5
+    },
+    "NOT_RELATED": {
+      "HAM_HAM": 0,
+      "HAM_SPAM": 0,
+      "SPAM_SPAM": 1
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "HAM_HAM": 3,
+      "HAM_SPAM": 0,
+      "SPAM_SPAM": 9
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "HAM_HAM": 61,
+      "HAM_SPAM": 4,
+      "SPAM_SPAM": 51
+    }
+  },
+  "label_counts_by_source_scope": {
+    "AMBIGUOUS": {
+      "cross_source": 0,
+      "within_source": 21
+    },
+    "NOT_RELATED": {
+      "cross_source": 0,
+      "within_source": 1
+    },
+    "RELATED_CONTENT_OR_TEMPLATE": {
+      "cross_source": 0,
+      "within_source": 12
+    },
+    "SAME_CONTENT_OR_TEMPLATE_STRONG": {
+      "cross_source": 8,
+      "within_source": 108
+    }
+  },
+  "cross_source_review": [
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:034082",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:006929",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:007149",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:006132",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:034048",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:034080",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:034075",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    },
+    {
+      "pair_id": "negative_cross_source:spamassassin:002978::ceas_08:007153",
+      "jaccard_similarity": 0.7125,
+      "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+      "review_basis": "Same mailing-list reminder template with list-name or URL substitutions only.",
+      "source_pair": "ceas_08_spamassassin"
+    }
+  ],
+  "ham_spam_conflict_diagnostics": {
+    "ham_spam_pair_count_in_sample": 4,
+    "negative_label_semantic_conflict_count": 4,
+    "pairs": [
+      {
+        "pair_id": "negative_within_source:ceas_08:003025::ceas_08:018305",
+        "jaccard_similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM"
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004793::ceas_08:028699",
+        "jaccard_similarity": 0.707173,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM"
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004315::ceas_08:005508",
+        "jaccard_similarity": 0.414508,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions.",
+        "subtype_a": "HAM",
+        "subtype_b": "SPAM"
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:012072::ceas_08:014062",
+        "jaccard_similarity": 0.764706,
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits.",
+        "subtype_a": "SPAM",
+        "subtype_b": "HAM"
+      }
+    ]
+  },
+  "large_component_observations": {
+    "sampled_pairs_in_large_components": 5,
+    "notes": "Reviewed pairs touching large CEAS SPAM and Enron HAM automated families generally support genuine template repetition rather than boilerplate-only chaining, though some medium-similarity edges remain ambiguous.",
+    "sampled_pairs": [
+      {
+        "pair_id": "negative_within_source:ceas_08:008892::ceas_08:009488",
+        "large_component_probe": "cutoff_0.9_rank_2_exact_or_near_exact_repetition",
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:021495::ceas_08:026675",
+        "large_component_probe": "cutoff_0.9_rank_3_exact_or_near_exact_repetition",
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:016207::ceas_08:025491",
+        "large_component_probe": "cutoff_0.9_rank_4_exact_or_near_exact_repetition",
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:025988::ceas_08:029785",
+        "large_component_probe": "cutoff_0.4_rank_3_spam_campaign_or_template",
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:009488::ceas_08:009930",
+        "large_component_probe": "cutoff_0.9_rank_2_exact_or_near_exact_repetition",
+        "review_label": "SAME_CONTENT_OR_TEMPLATE_STRONG",
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      }
+    ]
+  },
+  "quality_audit": {
+    "high_similarity_not_related": [],
+    "low_similarity_same_content_strong": [
+      {
+        "pair_id": "negative_within_source:ceas_08:008878::ceas_08:019847",
+        "jaccard_similarity": 0.423729,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:002605::ceas_08:009624",
+        "jaccard_similarity": 0.350877,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:000748::ceas_08:012678",
+        "jaccard_similarity": 0.480769,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:003025::ceas_08:018305",
+        "jaccard_similarity": 0.414508,
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:000550::ceas_08:000779",
+        "jaccard_similarity": 0.48,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:009651::ceas_08:018217",
+        "jaccard_similarity": 0.42623,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:spamassassin:003689::spamassassin:003701",
+        "jaccard_similarity": 0.346056,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:021754::ceas_08:029873",
+        "jaccard_similarity": 0.3625,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:006606::ceas_08:019847",
+        "jaccard_similarity": 0.403226,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:017253::enron_csv:017303",
+        "jaccard_similarity": 0.421233,
+        "review_basis": "Same automated scheduling-log template with date or hour token substitutions."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:005906::ceas_08:036933",
+        "jaccard_similarity": 0.458333,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004315::ceas_08:005508",
+        "jaccard_similarity": 0.414508,
+        "review_basis": "Same mail-delivery delay notification template with queue timing substitutions."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:000509::enron_csv:000515",
+        "jaccard_similarity": 0.384615,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:024004::ceas_08:030842",
+        "jaccard_similarity": 0.465347,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:005940::ceas_08:013005",
+        "jaccard_similarity": 0.321429,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:012618::ceas_08:021194",
+        "jaccard_similarity": 0.307692,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:008833::ceas_08:029897",
+        "jaccard_similarity": 0.337209,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:026421::ceas_08:027788",
+        "jaccard_similarity": 0.438596,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:025373::ceas_08:028662",
+        "jaccard_similarity": 0.462898,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:022850::ceas_08:022969",
+        "jaccard_similarity": 0.325503,
+        "review_basis": "Near-identical message skeleton with substitutions limited to URLs, dates, names, or minor wording edits."
+      }
+    ],
+    "ambiguous_cases": [
+      {
+        "pair_id": "negative_within_source:enron_csv:011036::enron_csv:011037",
+        "jaccard_similarity": 0.431217,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:027790::ceas_08:028219",
+        "jaccard_similarity": 0.347059,
+        "similarity_band": "0.30_0.40",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:005262::enron_csv:008215",
+        "jaccard_similarity": 0.763369,
+        "similarity_band": "0.70_0.80",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:033670::ceas_08:033773",
+        "jaccard_similarity": 0.442748,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:001154::enron_csv:001237",
+        "jaccard_similarity": 0.347639,
+        "similarity_band": "0.30_0.40",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:013854::enron_csv:013866",
+        "jaccard_similarity": 0.541812,
+        "similarity_band": "0.50_0.60",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:007829::enron_csv:007875",
+        "jaccard_similarity": 0.412281,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:003578::ceas_08:004451",
+        "jaccard_similarity": 0.419753,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:001871::enron_csv:012225",
+        "jaccard_similarity": 0.420792,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:017559::ceas_08:017950",
+        "jaccard_similarity": 0.555556,
+        "similarity_band": "0.50_0.60",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:013814::enron_csv:013815",
+        "jaccard_similarity": 0.79534,
+        "similarity_band": "0.70_0.80",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:010001::ceas_08:018331",
+        "jaccard_similarity": 0.417143,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:014069::ceas_08:030712",
+        "jaccard_similarity": 0.370968,
+        "similarity_band": "0.30_0.40",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:027565::ceas_08:028238",
+        "jaccard_similarity": 0.36875,
+        "similarity_band": "0.30_0.40",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:009428::ceas_08:013229",
+        "jaccard_similarity": 0.582278,
+        "similarity_band": "0.50_0.60",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:002455::enron_csv:002463",
+        "jaccard_similarity": 0.419301,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:016241::enron_csv:016502",
+        "jaccard_similarity": 0.333333,
+        "similarity_band": "0.30_0.40",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:037217::ceas_08:037218",
+        "jaccard_similarity": 0.44586,
+        "similarity_band": "0.40_0.50",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:005212::enron_csv:007627",
+        "jaccard_similarity": 0.312175,
+        "similarity_band": "0.30_0.40",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      },
+      {
+        "pair_id": "negative_within_source:enron_csv:004918::enron_csv:004923",
+        "jaccard_similarity": 0.782888,
+        "similarity_band": "0.70_0.80",
+        "review_basis": "Partial shared fragments present, but evidence is insufficient to distinguish related template family from generic overlap."
+      },
+      {
+        "pair_id": "negative_within_source:ling:001264::ling:001296",
+        "jaccard_similarity": 0.603448,
+        "similarity_band": "0.60_0.70",
+        "review_basis": "Mixed structural evidence; relationship between independent messages and shared boilerplate remains uncertain."
+      }
+    ]
+  },
+  "threshold_selected": null,
+  "exp03_status": "NEGATIVE_PAIR_REVIEW_COMPLETE_THRESHOLD_PENDING",
+  "annotation_integrity": {
+    "rows": 150,
+    "unique_pair_id": 150,
+    "missing_review_label": 0,
+    "missing_review_basis": 0,
+    "allowed_labels_only": true
+  },
+  "annotated_artifact": {
+    "path": "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_pair_review_annotated_v1.csv",
+    "rows": 150,
+    "sha256": "63997a2d3c301d58ab1f7eb9e7e22422e592307b55aeeb68108d5022a34c1369"
+  }
+}

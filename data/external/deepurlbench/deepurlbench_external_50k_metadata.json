@@ -1,0 +1,62 @@
+{
+  "source_dataset": "DeepInstinct/DeepURLBench",
+  "source_url": "https://huggingface.co/datasets/DeepInstinct/DeepURLBench",
+  "acquisition_method": "Hugging Face parquet remote row-group reads via fsspec HTTP + pyarrow column pruning (columns: first_seen/label for scan; url/first_seen/label for slice). Full 1.09 GB file not stored in project.",
+  "acquisition_date": "2026-07-24T11:39:14.891656+00:00",
+  "selected_temporal_range": {
+    "start": "2022-12-01 00:00:00",
+    "end": "2022-12-02 23:59:59",
+    "rationale": "After full-corpus temporal audit, 2022-12-01 through 2022-12-02 yields ~50,000 benign+phishing rows in chronological order with both classes represented (late-2022, pre-2023 partial year). Selected by timestamp only \u2014 not model difficulty or performance."
+  },
+  "pre_clean_row_count": 50399,
+  "final_row_count": 50399,
+  "benign_count": 41964,
+  "phishing_count": 8435,
+  "prevalence": 0.16736443183396496,
+  "duplicate_statistics": {
+    "rows": 50399,
+    "unique_raw_urls": 50399,
+    "exact_duplicate_url_rows": 0,
+    "exact_duplicate_url_label_rows": 0,
+    "urls_with_conflicting_labels": 0,
+    "rows_with_conflicting_labels": 0,
+    "unique_normalized_urls": 48318,
+    "duplicate_normalized_url_rows": 4068,
+    "normalized_urls_with_conflicting_labels": 0,
+    "rows_with_normalized_label_conflicts": 0
+  },
+  "overlap_statistics": {
+    "rows": 50399,
+    "raw_overlap_train": 0,
+    "raw_overlap_validation": 0,
+    "raw_overlap_test": 0,
+    "raw_overlap_any_internal": 0,
+    "normalized_overlap_train": 134,
+    "normalized_overlap_validation": 12,
+    "normalized_overlap_test": 12,
+    "normalized_overlap_any_internal": 158,
+    "raw_overlap_phiusiil": 69,
+    "normalized_overlap_phiusiil": 338,
+    "raw_overlap_fraction_any_internal": 0.0,
+    "normalized_overlap_fraction_any_internal": 0.003134982836961051
+  },
+  "fe_v2_statistics": {
+    "extraction_success_rate": 1.0,
+    "failed_url_count": 0,
+    "failed_urls_sample": [],
+    "unique_fe_v2_vectors": 24391,
+    "feature_vector_redundancy": 0.5160419849600191,
+    "rows_with_vectors_seen_in_train": 14215,
+    "fraction_vectors_seen_in_train": 0.28204924700886924,
+    "fraction_vectors_unseen_in_train": 0.7179507529911308,
+    "cross_dataset_fe_v2_label_conflicts": 851
+  },
+  "label_mapping": {
+    "benign": 0,
+    "phishing": 1
+  },
+  "excluded_labels": [
+    "malware"
+  ],
+  "overlap_stop_triggered": false
+}

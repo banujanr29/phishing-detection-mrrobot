@@ -1,0 +1,256 @@
+{
+  "experiment_id": "EXP_EMAIL_02",
+  "combined_validation_version": "exp02_combined_threshold_validation_v1",
+  "execution_timestamp_utc": "2026-07-26T15:48:19+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "frozen_inputs": {
+    "primary_reference": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv",
+      "rows": 142,
+      "sha256": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2",
+      "label_counts": {
+        "AMBIGUOUS": 7,
+        "RELATED_TEMPLATE": 21,
+        "SAME_TEMPLATE_STRONG": 114
+      }
+    },
+    "negative_control_reference": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+      "rows": 102,
+      "sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11",
+      "label_counts": {
+        "AMBIGUOUS": 27,
+        "NOT_RELATED": 50,
+        "RELATED_TEMPLATE": 19,
+        "SAME_TEMPLATE_STRONG": 6
+      }
+    },
+    "combined_label_counts": {
+      "AMBIGUOUS": 34,
+      "NOT_RELATED": 50,
+      "RELATED_TEMPLATE": 40,
+      "SAME_TEMPLATE_STRONG": 120,
+      "TOTAL": 244
+    },
+    "reference_set_overlap": 0,
+    "negative_control_sample_provenance": {
+      "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+      "rows": 102,
+      "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+      "documented_prior_sha256": "a700e1252e826ac0e4d88c343fb0b7c50fa869a521337195b044ad13b5e9c8d6"
+    }
+  },
+  "combined_label_counts": {
+    "AMBIGUOUS": 34,
+    "NOT_RELATED": 50,
+    "RELATED_TEMPLATE": 40,
+    "SAME_TEMPLATE_STRONG": 120,
+    "TOTAL": 244
+  },
+  "reference_set_limitation": "The 142-pair primary sample is candidate-oriented; the 102-pair negative-control sample is false-merge-oriented. Combined metrics are descriptive for threshold validation, not estimates of natural pair prevalence.",
+  "candidate_thresholds_evaluated": [
+    0.085957,
+    0.162696,
+    0.2,
+    0.216647,
+    0.225,
+    0.235899,
+    0.25,
+    0.259,
+    0.275,
+    0.3,
+    0.30203,
+    0.325,
+    0.35,
+    0.374416,
+    0.375,
+    0.4,
+    0.45,
+    0.5,
+    0.6,
+    0.7,
+    0.740837,
+    0.781019,
+    0.8,
+    0.817,
+    0.9,
+    1.001
+  ],
+  "artifacts": {
+    "combined_threshold_validation_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_validation.csv",
+    "ambiguous_threshold_diagnostics_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/ambiguous_threshold_diagnostics.csv",
+    "combined_threshold_graph_diagnostics_csv": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_graph_diagnostics.csv"
+  },
+  "target_a_strict_template": {
+    "positive_label": "SAME_TEMPLATE_STRONG",
+    "negative_label": "NOT_RELATED",
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_validation.csv",
+    "metrics_at_selected_threshold": {
+      "threshold": 0.3,
+      "strict_positive_total": 120.0,
+      "strict_negative_total": 50.0,
+      "strict_tp": 120.0,
+      "strict_fn": 0.0,
+      "strict_tn": 50.0,
+      "strict_fp": 0.0,
+      "strict_precision": 1.0,
+      "strict_recall": 1.0,
+      "strict_f1": 1.0,
+      "strict_specificity": 1.0,
+      "strict_false_merge_rate_fpr": 0.0,
+      "strict_false_split_rate_fnr": 0.0,
+      "broad_positive_total": 160.0,
+      "broad_negative_total": 50.0,
+      "broad_tp": 158.0,
+      "broad_fn": 2.0,
+      "broad_tn": 50.0,
+      "broad_fp": 0.0,
+      "broad_precision": 1.0,
+      "broad_recall": 0.9875,
+      "broad_f1": 0.993711,
+      "broad_specificity": 1.0,
+      "broad_false_merge_rate_fpr": 0.0,
+      "broad_false_split_rate_fnr": 0.0125,
+      "related_template_total": 40.0,
+      "related_template_merged": 38.0,
+      "related_template_not_merged": 2.0,
+      "related_template_retention": 0.95
+    }
+  },
+  "target_b_broad_leakage": {
+    "positive_labels": [
+      "SAME_TEMPLATE_STRONG",
+      "RELATED_TEMPLATE"
+    ],
+    "negative_label": "NOT_RELATED",
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_validation.csv",
+    "metrics_at_selected_threshold": {
+      "threshold": 0.3,
+      "strict_positive_total": 120.0,
+      "strict_negative_total": 50.0,
+      "strict_tp": 120.0,
+      "strict_fn": 0.0,
+      "strict_tn": 50.0,
+      "strict_fp": 0.0,
+      "strict_precision": 1.0,
+      "strict_recall": 1.0,
+      "strict_f1": 1.0,
+      "strict_specificity": 1.0,
+      "strict_false_merge_rate_fpr": 0.0,
+      "strict_false_split_rate_fnr": 0.0,
+      "broad_positive_total": 160.0,
+      "broad_negative_total": 50.0,
+      "broad_tp": 158.0,
+      "broad_fn": 2.0,
+      "broad_tn": 50.0,
+      "broad_fp": 0.0,
+      "broad_precision": 1.0,
+      "broad_recall": 0.9875,
+      "broad_f1": 0.993711,
+      "broad_specificity": 1.0,
+      "broad_false_merge_rate_fpr": 0.0,
+      "broad_false_split_rate_fnr": 0.0125,
+      "related_template_total": 40.0,
+      "related_template_merged": 38.0,
+      "related_template_not_merged": 2.0,
+      "related_template_retention": 0.95
+    }
+  },
+  "ambiguous_pair_analysis": {
+    "total_ambiguous": 34,
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/ambiguous_threshold_diagnostics.csv",
+    "metrics_at_selected_threshold": {
+      "threshold": 0.3,
+      "ambiguous_total": 34.0,
+      "ambiguous_merged": 23.0,
+      "ambiguous_not_merged": 11.0,
+      "ambiguous_merge_rate": 0.676471
+    }
+  },
+  "candidate_generation_recall": {
+    "candidate_generation_floor_jaccard": 0.3,
+    "blocking_candidate_pair_count": 600,
+    "leakage_relevant_reviewed_pair_coverage": {
+      "total": 160,
+      "present_in_blocking_candidates": 155,
+      "absent_below_candidate_floor_0_30": 2,
+      "absent_other": 3
+    },
+    "same_template_strong_below_candidate_floor": {
+      "count": 0,
+      "min_similarity": null,
+      "max_similarity": null
+    },
+    "related_template_below_candidate_floor": {
+      "count": 2,
+      "min_similarity": 0.26,
+      "max_similarity": 0.295964
+    },
+    "relaxed_blocking_related_below_floor_count": 2,
+    "relaxed_blocking_related_below_floor_pair_ids": [
+      "negative_control_candidate:nazario:000187::nazario:000404",
+      "negative_control_candidate:nazario:000228::nazario:000287"
+    ],
+    "implication": "Reviewed leakage-relevant pairs exist below the current 0.30 candidate-generation floor or outside blocking-generated candidates. Threshold selection alone cannot recover these relationships without a candidate-generation recall audit or limited mechanism extension.",
+    "audit_required_before_production_grouping": true
+  },
+  "graph_chaining_diagnostics": {
+    "table_path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/combined_threshold_graph_diagnostics.csv",
+    "positive_universe_size": 1493,
+    "metrics_at_selected_threshold": {
+      "threshold": 0.3,
+      "edge_count": 600,
+      "nodes_participating_in_edges": 509,
+      "connected_component_count": 167,
+      "largest_component_size": 26,
+      "singleton_component_count": 0,
+      "components_gt_2": 60,
+      "components_gt_5": 9,
+      "components_gt_10": 3,
+      "component_size_distribution": {
+        "2": 107,
+        "3": 29,
+        "4": 12,
+        "5": 10,
+        "7": 2,
+        "8": 1,
+        "9": 2,
+        "10": 1,
+        "11": 1,
+        "23": 1,
+        "26": 1
+      },
+      "mean_component_size": 3.0479,
+      "median_component_size": 2.0,
+      "top_component_sizes": [
+        26,
+        23,
+        11,
+        10,
+        9,
+        9,
+        8,
+        7,
+        7,
+        5
+      ]
+    }
+  },
+  "threshold_decision": {
+    "decision_status": "CANDIDATE_GENERATION_RECALL_AUDIT_REQUIRED",
+    "final_threshold_selected": true,
+    "final_threshold": 0.3,
+    "decision_rationale": "Among false-merge-safe thresholds, 0.30 aligns with the current candidate-generation floor while retaining all reviewed SAME_TEMPLATE_STRONG pairs. Reviewed NOT_RELATED pairs span similarity <= 0.235; reviewed SAME_TEMPLATE_STRONG minimum=0.303. At threshold 0.300: strict recall=1.000, false-split rate=0.000, false-merge rate=0.000. Broad leakage recall=0.988; related-template retention=0.950. Ambiguous merge rate=0.676 (23/34 pairs). Local stability: strict-recall delta=0.000, FPR delta=0.000. Graph at threshold: 600 edges, largest component=26. A substantial fraction of ambiguous reviewed pairs would merge at this threshold; residual template-identity uncertainty remains documented. Reviewed leakage-relevant pairs exist below the 0.30 blocking floor or outside blocking-generated candidates (including relaxed-blocking RELATED_TEMPLATE probes). The relationship threshold is supported by combined reference evidence, but production grouping requires candidate-generation recall audit before integration.",
+    "not_related_similarity_max": 0.234899,
+    "same_template_strong_similarity_min": 0.30303,
+    "candidate_floor_jaccard": 0.3,
+    "selection_criteria": {
+      "prioritize_false_merge_control": true,
+      "prefer_candidate_floor_alignment_when_equivalent": true,
+      "do_not_optimize_f1_alone": true,
+      "reference_sets_not_population_random_sample": true
+    }
+  },
+  "exp02_status": "CANDIDATE_GENERATION_RECALL_AUDIT_REQUIRED"
+}

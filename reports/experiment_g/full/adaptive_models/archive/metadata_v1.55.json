@@ -1,0 +1,46 @@
+{
+  "adaptive_sample_count": 0,
+  "authoritative_model_artefact": "current_model.joblib",
+  "base_training_sample_count": 898368,
+  "baseline_distribution_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\experiment_g\\full\\adaptive_models\\deployed\\baseline_distribution.csv",
+  "deployment_time": "2026-07-25T13:17:09.063254+00:00",
+  "feature_columns": [
+    "url_length",
+    "num_dots",
+    "num_digits",
+    "num_hyphens",
+    "num_underscores",
+    "has_at_symbol",
+    "has_ip_address",
+    "domain_length",
+    "kw_login",
+    "kw_verify",
+    "kw_secure",
+    "kw_account",
+    "kw_update",
+    "kw_bank",
+    "kw_password",
+    "keyword_hit_count",
+    "digit_ratio",
+    "alpha_ratio"
+  ],
+  "feature_engineering_contract": "fe_v2_canonical",
+  "feature_matrix_version": "v2",
+  "ks_alpha": 0.05,
+  "metrics": {
+    "f1": 0.9042038842907482,
+    "f1_score": 0.9042038842907482
+  },
+  "model_family": "XGBoost",
+  "model_path": "C:\\Users\\banuj\\Downloads\\phishing-detection\\reports\\experiment_g\\full\\adaptive_models\\deployed\\current_model.joblib",
+  "performance_drop_threshold": 0.05,
+  "previous_version": "v1.54",
+  "promotion_reason": {
+    "ddap_eval_id": "b21c1187-0963-4941-95ab-3ca432c2e0bc",
+    "experiment": "G_replay_memory"
+  },
+  "psi_threshold": 0.25,
+  "training_size": 898368,
+  "version": "v1.55",
+  "window_size": 500
+}

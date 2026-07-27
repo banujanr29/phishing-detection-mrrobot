@@ -1,0 +1,159 @@
+{
+  "artefact_type": "adaptive_drift_report",
+  "drift": {
+    "drift_detected": true,
+    "ks": {
+      "average_ks": 0.1870095971559291,
+      "feature_results": {
+        "alpha_ratio": {
+          "ks_statistic": 0.4314992697869916,
+          "p_value": 4.14877018251659e-85,
+          "significant": true
+        },
+        "digit_ratio": {
+          "ks_statistic": 0.39190243641803796,
+          "p_value": 1.0626258434358102e-69,
+          "significant": true
+        },
+        "domain_length": {
+          "ks_statistic": 0.31979863040535716,
+          "p_value": 5.518888489184275e-46,
+          "significant": true
+        },
+        "has_at_symbol": {
+          "ks_statistic": 0.0054334170406781235,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "has_ip_address": {
+          "ks_statistic": 9.572914440414415e-05,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "keyword_hit_count": {
+          "ks_statistic": 0.039082718885801615,
+          "p_value": 0.4190907717937523,
+          "significant": false
+        },
+        "kw_account": {
+          "ks_statistic": 0.007233053715181237,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_bank": {
+          "ks_statistic": 0.007025717745957061,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_login": {
+          "ks_statistic": 0.017178216499251886,
+          "p_value": 0.9979762284665019,
+          "significant": false
+        },
+        "kw_password": {
+          "ks_statistic": 8.793723730149416e-05,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_secure": {
+          "ks_statistic": 0.0007210141055780106,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "kw_update": {
+          "ks_statistic": 0.010883531025147719,
+          "p_value": 0.9999999719720933,
+          "significant": false
+        },
+        "kw_verify": {
+          "ks_statistic": 0.0003272600983117435,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "num_digits": {
+          "ks_statistic": 0.394772369452162,
+          "p_value": 9.294908597068672e-71,
+          "significant": true
+        },
+        "num_dots": {
+          "ks_statistic": 0.4765630476597563,
+          "p_value": 7.43184649193124e-105,
+          "significant": true
+        },
+        "num_hyphens": {
+          "ks_statistic": 0.3754293118187646,
+          "p_value": 8.454109108154003e-64,
+          "significant": true
+        },
+        "num_underscores": {
+          "ks_statistic": 0.1148823555603048,
+          "p_value": 3.3225687846569177e-06,
+          "significant": true
+        },
+        "url_length": {
+          "ks_statistic": 0.7732567322077366,
+          "p_value": 3.904035855e-315,
+          "significant": true
+        }
+      },
+      "max_ks": 0.7732567322077366,
+      "significant_features": [
+        "url_length",
+        "num_dots",
+        "num_digits",
+        "num_hyphens",
+        "num_underscores",
+        "domain_length",
+        "digit_ratio",
+        "alpha_ratio"
+      ]
+    },
+    "ks_trigger": true,
+    "performance": {
+      "accuracy": 0.556,
+      "f1_score": 0.3018867924528302,
+      "precision": 0.19672131147540983,
+      "recall": 0.6486486486486487,
+      "sample_count": 500
+    },
+    "performance_trigger": true,
+    "psi": {
+      "average_psi": 0.12854247383501202,
+      "drifted_features": [
+        "domain_length",
+        "digit_ratio",
+        "alpha_ratio"
+      ],
+      "feature_scores": {
+        "alpha_ratio": 0.9321946633297675,
+        "digit_ratio": 0.44718704312042556,
+        "domain_length": 0.5131981756449404,
+        "has_at_symbol": 0.012851891733388554,
+        "has_ip_address": 0.0013183779419804003,
+        "keyword_hit_count": 0.06840302474090947,
+        "kw_account": 0.017012466869666686,
+        "kw_bank": 0.008568944332003944,
+        "kw_login": 0.03393969025781473,
+        "kw_password": 0.0012036016098364254,
+        "kw_secure": 0.0003228714551211525,
+        "kw_update": 0.025964742592240596,
+        "kw_verify": 0.004909367248791059,
+        "num_digits": 0.0001068547117078182,
+        "num_dots": 0.016081602188641617,
+        "num_hyphens": 0.19797061849069675,
+        "num_underscores": 0.032497934618128894,
+        "url_length": 3.2658144154722316e-05
+      },
+      "max_psi": 0.9321946633297675
+    },
+    "psi_trigger": true,
+    "reason": "Adaptive retraining recommended"
+  },
+  "extras": {
+    "feature_engineering_contract": "fe_v2_canonical",
+    "feature_matrix_version": "v2",
+    "window_count": 500,
+    "window_size": 500
+  },
+  "recorded_at_utc": "2026-07-24T12:55:12.149847+00:00"
+}

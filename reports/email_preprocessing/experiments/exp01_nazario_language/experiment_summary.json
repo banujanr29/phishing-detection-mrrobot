@@ -1,0 +1,918 @@
+{
+  "experiment_id": "EXP_EMAIL_01",
+  "experiment_name": "NAZARIO_LANGUAGE_VALIDATION",
+  "experiment_version": "1.3.0",
+  "execution_timestamp_utc": "2026-07-26T10:16:07+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "random_seed": 42,
+  "preprocessing_version": "exp01_detector_input_v1",
+  "policy_version": "exp01_policy_v1",
+  "input_verification": {
+    "status": "ok",
+    "errors": [],
+    "sources": {
+      "nazario": {
+        "path": "datasets/raw/emails/Nazario.csv",
+        "sha256": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184",
+        "expected_sha256": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184",
+        "sha256_match": true,
+        "n_rows": 1565,
+        "expected_n_rows": 1565,
+        "row_count_match": true,
+        "status": "ok"
+      },
+      "phishfuzzer_original_seed_v1": {
+        "path": "datasets/raw/emails/PhishFuzzer_emails_original_seed_v1.json",
+        "sha256": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+        "expected_sha256": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+        "sha256_match": true,
+        "n_rows": 3300,
+        "expected_n_rows": 3300,
+        "row_count_match": true,
+        "status": "ok"
+      }
+    },
+    "phishfuzzer_audit_manifest": {
+      "path": "datasets/processed/emails/email_phishfuzzer_audit_manifest_v1.csv",
+      "sha256": "68e976356660bcf3eaf7e7657806bb472c1f11f810c5d67442de46dca30913b5",
+      "expected_sha256": "68e976356660bcf3eaf7e7657806bb472c1f11f810c5d67442de46dca30913b5",
+      "sha256_match": true,
+      "n_rows": 111
+    }
+  },
+  "dependency_gate": {
+    "checks": [
+      {
+        "name": "lingua-language-detector",
+        "import_name": "lingua",
+        "installed": true
+      },
+      {
+        "name": "fasttext-language-identification",
+        "import_name": "fasttext",
+        "installed": false
+      },
+      {
+        "name": "langdetect",
+        "import_name": "langdetect",
+        "installed": false
+      },
+      {
+        "name": "pycld3",
+        "import_name": "pycld3",
+        "installed": false
+      }
+    ],
+    "any_installed": true,
+    "installed_candidates": [
+      "lingua-language-detector"
+    ],
+    "preferred_detector": "lingua-language-detector",
+    "status": "READY"
+  },
+  "detector_installation": {
+    "package": "lingua-language-detector",
+    "requested_version": "2.1.1",
+    "installed_version": "2.1.1",
+    "import_available": true,
+    "status": "ok"
+  },
+  "preferred_detector": {
+    "name": "lingua-language-detector",
+    "import_name": "lingua",
+    "pypi_package": "lingua-language-detector",
+    "recommended_version": "2.1.1",
+    "model_artifact": "embedded language profiles (no separate download)",
+    "license": "Apache-2.0",
+    "offline": true,
+    "confidence_available": true,
+    "short_text_suitability": "high",
+    "deterministic": true,
+    "maintenance": "active (2024+ releases)",
+    "notes": "Purpose-built language identification with confidence values; generally more reliable than langdetect on short/noisy text."
+  },
+  "detector_alternatives": [
+    {
+      "name": "lingua-language-detector",
+      "import_name": "lingua",
+      "pypi_package": "lingua-language-detector",
+      "recommended_version": "2.1.1",
+      "model_artifact": "embedded language profiles (no separate download)",
+      "license": "Apache-2.0",
+      "offline": true,
+      "confidence_available": true,
+      "short_text_suitability": "high",
+      "deterministic": true,
+      "maintenance": "active (2024+ releases)",
+      "notes": "Purpose-built language identification with confidence values; generally more reliable than langdetect on short/noisy text."
+    },
+    {
+      "name": "fasttext-language-identification",
+      "import_name": "fasttext",
+      "pypi_package": "fasttext-wheel",
+      "recommended_version": "0.9.3",
+      "model_artifact": "lid.176.bin (~126 MB download, pin URL/hash on install)",
+      "license": "MIT (library); CC-BY-SA 3.0 (model)",
+      "offline": true,
+      "confidence_available": true,
+      "short_text_suitability": "moderate-high",
+      "deterministic": true,
+      "maintenance": "stable/mature",
+      "notes": "Widely used baseline; strong coverage but requires separate model artifact management and can misclassify very short strings."
+    },
+    {
+      "name": "langdetect",
+      "import_name": "langdetect",
+      "pypi_package": "langdetect",
+      "recommended_version": "1.0.9",
+      "model_artifact": "embedded profiles",
+      "license": "Apache-2.0",
+      "offline": true,
+      "confidence_available": false,
+      "short_text_suitability": "low-moderate",
+      "deterministic": false,
+      "maintenance": "low",
+      "notes": "Easy to install but non-deterministic by default and weak on short email snippets; no native probability/confidence API."
+    },
+    {
+      "name": "pycld3",
+      "import_name": "pycld3",
+      "pypi_package": "pycld3",
+      "recommended_version": "0.22",
+      "model_artifact": "embedded CLD3 neural model",
+      "license": "Apache-2.0",
+      "offline": true,
+      "confidence_available": true,
+      "short_text_suitability": "moderate",
+      "deterministic": true,
+      "maintenance": "moderate (native build constraints on Windows)",
+      "notes": "Compact and fast; Windows wheels can be fragile. Useful alternative if Lingua installation fails."
+    }
+  ],
+  "validation_dataset": {
+    "phishfuzzer_total_rows": 3300,
+    "language_counts_all": {
+      "en": 3194,
+      "no": 29,
+      "ja": 15,
+      "fr": 12,
+      "pt": 11,
+      "da": 7,
+      "hu": 5,
+      "unknown": 5,
+      "sv": 4,
+      "de": 3,
+      "es": 3,
+      "vi": 2,
+      "bn": 2,
+      "lt": 1,
+      "it": 1,
+      "cy": 1,
+      "nl": 1,
+      "uk": 1,
+      "zh-cn": 1,
+      "ar": 1,
+      "ca": 1
+    },
+    "validation_eligible_rows": 3295,
+    "independent_eligible_rows": 2281,
+    "nazario_lineage_eligible_rows": 1014,
+    "independent_language_counts": {
+      "en": 2221,
+      "no": 29,
+      "ja": 15,
+      "hu": 5,
+      "fr": 4,
+      "bn": 2,
+      "uk": 1,
+      "zh-cn": 1,
+      "ar": 1,
+      "ca": 1,
+      "de": 1
+    },
+    "independent_english_rows": 2221,
+    "independent_non_english_rows": 60,
+    "nazario_lineage_language_counts": {
+      "en": 973,
+      "pt": 11,
+      "fr": 8,
+      "da": 7,
+      "sv": 4,
+      "es": 3,
+      "vi": 2,
+      "de": 2,
+      "lt": 1,
+      "it": 1,
+      "cy": 1,
+      "nl": 1
+    },
+    "excluded_unknown_label_rows": 5
+  },
+  "validation_dataset_languages_independent_non_en": [
+    "ar",
+    "bn",
+    "ca",
+    "de",
+    "fr",
+    "hu",
+    "ja",
+    "no",
+    "uk",
+    "zh-cn"
+  ],
+  "nazario_contradiction_baseline": {
+    "total_rows": 1565,
+    "input_flag_counts": {
+      "HTML_STRIPPED": 13,
+      "RFC2047_SUBJECT_DECODED": 136,
+      "EMPTY_BODY": 2,
+      "EMPTY_SUBJECT": 4
+    },
+    "script_contradiction_counts": {
+      "visible_cjk": 55,
+      "visible_cyrillic": 14,
+      "visible_arabic": 2
+    },
+    "rows_with_script_contradiction": 70,
+    "insufficient_content_rows": 0
+  },
+  "detector_configuration": {
+    "builder": "LanguageDetectorBuilder.from_all_languages()",
+    "languages_enabled": "all supported Lingua languages",
+    "languages_restricted": false,
+    "low_accuracy_mode": false,
+    "minimum_relative_distance": null,
+    "confidence_api": "compute_language_confidence(text, language)",
+    "ranking_api": "compute_language_confidence_values(text)",
+    "detection_api": "detect_language_of(text)"
+  },
+  "selected_policy": {
+    "policy_name": "english_conf_ge_0.70",
+    "english_min_confidence": 0.7,
+    "non_english_min_confidence": 0.0,
+    "insufficient_content_uncertain": true
+  },
+  "policy_selection_reason": "Selected english_conf_ge_0.70 because it limits false-English admissions to 0 while maintaining English precision 1.0000, English recall 0.9923, and abstention rate 0.0026.",
+  "primary_validation_metrics": {
+    "overall_accuracy_secondary": 0.9951648351648351,
+    "english_precision": 1.0,
+    "english_recall": 0.9923457901846016,
+    "english_f1": 0.9961581920903955,
+    "non_english_precision": 0.8450704225352113,
+    "non_english_recall": 1.0,
+    "non_english_f1": 0.916030534351145,
+    "false_english_count": 0,
+    "false_non_english_count": 11,
+    "abstention_count": 6,
+    "abstention_rate": 0.00263042525208242,
+    "confusion_matrix_labels": [
+      "ENGLISH",
+      "CONFIRMED_NON_ENGLISH",
+      "UNCERTAIN"
+    ],
+    "confusion_matrix": [
+      [
+        2204,
+        11,
+        6
+      ],
+      [
+        0,
+        60,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "primary_per_language_errors": [
+    {
+      "explicit_language": "no",
+      "record_count": 29,
+      "classified_english": 0,
+      "classified_non_english": 29,
+      "abstained": 0,
+      "correctly_detected_language": 29
+    },
+    {
+      "explicit_language": "ja",
+      "record_count": 15,
+      "classified_english": 0,
+      "classified_non_english": 15,
+      "abstained": 0,
+      "correctly_detected_language": 15
+    },
+    {
+      "explicit_language": "hu",
+      "record_count": 5,
+      "classified_english": 0,
+      "classified_non_english": 5,
+      "abstained": 0,
+      "correctly_detected_language": 5
+    },
+    {
+      "explicit_language": "fr",
+      "record_count": 4,
+      "classified_english": 0,
+      "classified_non_english": 4,
+      "abstained": 0,
+      "correctly_detected_language": 4
+    },
+    {
+      "explicit_language": "bn",
+      "record_count": 2,
+      "classified_english": 0,
+      "classified_non_english": 2,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "ar",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "ca",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "de",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "uk",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "zh-cn",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    }
+  ],
+  "primary_length_band_analysis": {
+    "quantile_33": 930.4000000000001,
+    "quantile_66": 1789.6000000000004,
+    "bands": {
+      "long": {
+        "record_count": 776,
+        "metrics": {
+          "overall_accuracy_secondary": 0.9935567010309279,
+          "english_precision": 1.0,
+          "english_recall": 0.9934725848563969,
+          "english_f1": 0.9967256057629339,
+          "non_english_precision": 0.6666666666666666,
+          "non_english_recall": 1.0,
+          "non_english_f1": 0.8,
+          "false_english_count": 0,
+          "false_non_english_count": 5,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "confusion_matrix_labels": [
+            "ENGLISH",
+            "CONFIRMED_NON_ENGLISH",
+            "UNCERTAIN"
+          ],
+          "confusion_matrix": [
+            [
+              761,
+              5,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "medium": {
+        "record_count": 752,
+        "metrics": {
+          "overall_accuracy_secondary": 0.9973404255319149,
+          "english_precision": 1.0,
+          "english_recall": 0.9972972972972973,
+          "english_f1": 0.9986468200270636,
+          "non_english_precision": 0.8571428571428571,
+          "non_english_recall": 1.0,
+          "non_english_f1": 0.9230769230769231,
+          "false_english_count": 0,
+          "false_non_english_count": 2,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "confusion_matrix_labels": [
+            "ENGLISH",
+            "CONFIRMED_NON_ENGLISH",
+            "UNCERTAIN"
+          ],
+          "confusion_matrix": [
+            [
+              738,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "short": {
+        "record_count": 753,
+        "metrics": {
+          "overall_accuracy_secondary": 0.9946452476572959,
+          "english_precision": 1.0,
+          "english_recall": 0.986013986013986,
+          "english_f1": 0.9929577464788732,
+          "non_english_precision": 0.9047619047619048,
+          "non_english_recall": 1.0,
+          "non_english_f1": 0.95,
+          "false_english_count": 0,
+          "false_non_english_count": 4,
+          "abstention_count": 6,
+          "abstention_rate": 0.00796812749003984,
+          "confusion_matrix_labels": [
+            "ENGLISH",
+            "CONFIRMED_NON_ENGLISH",
+            "UNCERTAIN"
+          ],
+          "confusion_matrix": [
+            [
+              705,
+              4,
+              6
+            ],
+            [
+              0,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "primary_noise_subgroup_analysis": {
+    "rfc2047_decoded": {
+      "record_count": 0
+    },
+    "html_stripped": {
+      "record_count": 98,
+      "metrics": {
+        "overall_accuracy_secondary": 0.9897959183673469,
+        "english_precision": 1.0,
+        "english_recall": 0.9896907216494846,
+        "english_f1": 0.9948186528497409,
+        "non_english_precision": 0.5,
+        "non_english_recall": 1.0,
+        "non_english_f1": 0.6666666666666666,
+        "false_english_count": 0,
+        "false_non_english_count": 1,
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "confusion_matrix_labels": [
+          "ENGLISH",
+          "CONFIRMED_NON_ENGLISH",
+          "UNCERTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            96,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "empty_subject": {
+      "record_count": 2,
+      "metrics": {
+        "overall_accuracy_secondary": 1.0,
+        "english_precision": 1.0,
+        "english_recall": 1.0,
+        "english_f1": 1.0,
+        "non_english_precision": 0.0,
+        "non_english_recall": 0.0,
+        "non_english_f1": 0.0,
+        "false_english_count": 0,
+        "false_non_english_count": 0,
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "confusion_matrix_labels": [
+          "ENGLISH",
+          "CONFIRMED_NON_ENGLISH",
+          "UNCERTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "insufficient_content": {
+      "record_count": 0
+    }
+  },
+  "supplementary_validation_metrics": {
+    "overall_accuracy_secondary": 0.9519519519519519,
+    "english_precision": 0.9924406047516199,
+    "english_recall": 0.9445015416238438,
+    "english_f1": 0.9678778304370721,
+    "non_english_precision": 0.4383561643835616,
+    "non_english_recall": 0.7804878048780488,
+    "non_english_f1": 0.5614035087719298,
+    "false_english_count": 7,
+    "false_non_english_count": 41,
+    "abstention_count": 15,
+    "abstention_rate": 0.014792899408284023,
+    "confusion_matrix_labels": [
+      "ENGLISH",
+      "CONFIRMED_NON_ENGLISH",
+      "UNCERTAIN"
+    ],
+    "confusion_matrix": [
+      [
+        919,
+        41,
+        13
+      ],
+      [
+        7,
+        32,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "supplementary_per_language_errors": [
+    {
+      "explicit_language": "pt",
+      "record_count": 11,
+      "classified_english": 0,
+      "classified_non_english": 10,
+      "abstained": 1,
+      "correctly_detected_language": 5
+    },
+    {
+      "explicit_language": "fr",
+      "record_count": 8,
+      "classified_english": 3,
+      "classified_non_english": 4,
+      "abstained": 1,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "da",
+      "record_count": 7,
+      "classified_english": 0,
+      "classified_non_english": 7,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    },
+    {
+      "explicit_language": "sv",
+      "record_count": 4,
+      "classified_english": 1,
+      "classified_non_english": 3,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "es",
+      "record_count": 3,
+      "classified_english": 0,
+      "classified_non_english": 3,
+      "abstained": 0,
+      "correctly_detected_language": 3
+    },
+    {
+      "explicit_language": "de",
+      "record_count": 2,
+      "classified_english": 0,
+      "classified_non_english": 2,
+      "abstained": 0,
+      "correctly_detected_language": 2
+    },
+    {
+      "explicit_language": "vi",
+      "record_count": 2,
+      "classified_english": 0,
+      "classified_non_english": 2,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "cy",
+      "record_count": 1,
+      "classified_english": 1,
+      "classified_non_english": 0,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "it",
+      "record_count": 1,
+      "classified_english": 1,
+      "classified_non_english": 0,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "lt",
+      "record_count": 1,
+      "classified_english": 1,
+      "classified_non_english": 0,
+      "abstained": 0,
+      "correctly_detected_language": 0
+    },
+    {
+      "explicit_language": "nl",
+      "record_count": 1,
+      "classified_english": 0,
+      "classified_non_english": 1,
+      "abstained": 0,
+      "correctly_detected_language": 1
+    }
+  ],
+  "validation_gate_result": "VALIDATION_ACCEPTED",
+  "validation_gate_reason": "Validated procedure is sufficiently conservative for Nazario English eligibility (false_english=0, english_precision=1.0000, english_recall=0.9923, non_english_recall=1.0000, abstention_rate=0.0026).",
+  "nazario_language_distribution": {
+    "ENGLISH": 1461,
+    "CONFIRMED_NON_ENGLISH": 92,
+    "UNCERTAIN": 12
+  },
+  "nazario_detected_language_distribution": {
+    "en": 1473,
+    "zh-cn": 19,
+    "yo": 11,
+    "pt": 11,
+    "es": 11,
+    "fr": 6,
+    "de": 6,
+    "ja": 5,
+    "el": 3,
+    "cy": 2,
+    "ar": 2,
+    "nl": 2,
+    "ts": 2,
+    "ko": 2,
+    "he": 2,
+    "it": 1,
+    "hr": 1,
+    "sn": 1,
+    "ru": 1,
+    "uk": 1,
+    "tl": 1,
+    "st": 1,
+    "da": 1
+  },
+  "language_eligible_nazario_count": 1451,
+  "script_contradiction_analysis": {
+    "script_flagged_total": 70,
+    "classified_english": 38,
+    "classified_non_english": 32,
+    "uncertain": 0
+  },
+  "manual_review_artifact": {
+    "path": "reports/email_preprocessing/experiments/exp01_nazario_language/nazario_language_review.csv",
+    "rows": 105,
+    "reason_breakdown": {
+      "SCRIPT_CONTRADICTION_ENGLISH": 38,
+      "RFC2047_ENCODED": 20,
+      "LOW_CONFIDENCE_ENGLISH": 15,
+      "LOW_CONFIDENCE_NON_ENGLISH": 15,
+      "UNCERTAIN": 12,
+      "VERY_SHORT_TEXT": 5
+    }
+  },
+  "execution_status": "COMPLETE",
+  "stop_reason": "EXP01 frozen language manifest produced. Do not integrate into Notebook 02 without separate authorization.",
+  "review_stage": {
+    "experiment_id": "EXP_EMAIL_01",
+    "experiment_name": "NAZARIO_LANGUAGE_VALIDATION",
+    "review_stage": "quality_control_review",
+    "total_review_records": 105,
+    "review_artifact_audit": {
+      "review_row_count": 105,
+      "unique_review_ids": 105,
+      "duplicate_rows_same_reason": 0,
+      "duplicate_ids_any_reason": 0,
+      "uncertain_predicted": 12,
+      "uncertain_in_review": 12,
+      "uncertain_missing_from_review": [],
+      "script_contradiction_english_predicted": 38,
+      "script_contradiction_english_in_review": 38,
+      "script_contradiction_english_missing_from_review": [],
+      "rfc2047_flagged_in_corpus": 136,
+      "rfc2047_rows_in_review": 20,
+      "note_rfc2047_review_is_sampled": "Review artifact includes a deterministic sample of RFC2047-flagged records, not all RFC2047-flagged rows."
+    },
+    "counts_by_review_reason": {
+      "SCRIPT_CONTRADICTION_ENGLISH": 38,
+      "RFC2047_ENCODED": 20,
+      "LOW_CONFIDENCE_ENGLISH": 15,
+      "LOW_CONFIDENCE_NON_ENGLISH": 15,
+      "UNCERTAIN": 12,
+      "VERY_SHORT_TEXT": 5
+    },
+    "counts_by_review_assessment": {
+      "ENGLISH_SUPPORTED": 44,
+      "NON_ENGLISH_SUPPORTED": 32,
+      "AMBIGUOUS": 24,
+      "INSUFFICIENT_CONTENT": 5
+    },
+    "script_contradiction_english_outcomes": {
+      "NON_ENGLISH_SUPPORTED": 16,
+      "AMBIGUOUS": 12,
+      "ENGLISH_SUPPORTED": 10
+    },
+    "uncertain_outcomes": {
+      "AMBIGUOUS": 12
+    },
+    "low_confidence_english_outcomes": {
+      "ENGLISH_SUPPORTED": 15
+    },
+    "low_confidence_non_english_outcomes": {
+      "NON_ENGLISH_SUPPORTED": 15
+    },
+    "rfc2047_outcomes": {
+      "ENGLISH_SUPPORTED": 19,
+      "NON_ENGLISH_SUPPORTED": 1
+    },
+    "very_short_outcomes": {
+      "INSUFFICIENT_CONTENT": 5
+    },
+    "final_proposal_counts": {
+      "ENGLISH": 1431,
+      "NON_ENGLISH": 105,
+      "REVIEW_PENDING": 29
+    },
+    "threshold_0_70_defensible": true,
+    "threshold_rationale": "Primary independent validation achieved zero false-English admissions at the 0.70 English-confidence threshold; review-stage boundary cases did not reveal systematic English misclassification near the threshold.",
+    "exp01_review_status": "EXP01_REVIEW_COMPLETE",
+    "nazario_language_policy_status": "NAZARIO_LANGUAGE_POLICY_NOT_READY",
+    "remaining_review_pending_count": 29
+  },
+  "exp01_review_status": "EXP01_REVIEW_COMPLETE",
+  "nazario_language_policy_status": "NAZARIO_LANGUAGE_POLICY_NOT_READY",
+  "final_proposal_counts": {
+    "ENGLISH": 1431,
+    "NON_ENGLISH": 105,
+    "REVIEW_PENDING": 29
+  },
+  "finalize_stage": {
+    "experiment_id": "EXP_EMAIL_01",
+    "experiment_name": "NAZARIO_LANGUAGE_VALIDATION",
+    "stage": "pending_case_resolution_and_manifest_freeze",
+    "created_at_utc": "2026-07-26T13:45:49+00:00",
+    "original_pending_count": 29,
+    "pending_resolution_outcomes": {
+      "ENGLISH": 20,
+      "UNRESOLVED": 6,
+      "NON_ENGLISH": 3
+    },
+    "script_contradiction_ambiguous_outcomes": {
+      "ENGLISH": 12
+    },
+    "uncertain_outcomes": {
+      "ENGLISH": 7,
+      "UNRESOLVED": 5
+    },
+    "very_short_outcomes": {
+      "NON_ENGLISH": 3,
+      "UNRESOLVED": 1,
+      "ENGLISH": 1
+    },
+    "final_language_decision_counts": {
+      "ENGLISH": 1451,
+      "NON_ENGLISH": 108,
+      "UNRESOLVED": 6
+    },
+    "language_eligible_nazario_count": 1451,
+    "detector_only_decisions_retained": 1541,
+    "review_confirmed_decisions": 16,
+    "review_overridden_decisions": 24,
+    "final_unresolved_count": 6,
+    "language_evidence_source_distribution": {
+      "VALIDATED_LANGUAGE_DETECTOR": 1520,
+      "MANUAL_REVIEW": 45
+    },
+    "corpus_eligibility_mapping": {
+      "ENGLISH": "LANGUAGE_ELIGIBLE",
+      "NON_ENGLISH": "NOT_LANGUAGE_ELIGIBLE",
+      "UNRESOLVED": "NOT_LANGUAGE_ELIGIBLE"
+    },
+    "rfc2047_limitation_assessment": {
+      "rfc2047_flagged_in_corpus": 136,
+      "rfc2047_rows_reviewed_in_qc": 20,
+      "decoding_is_deterministic": true,
+      "sampled_review_acceptable": true,
+      "systematic_decoding_failure_evidence": false,
+      "note": "Quality-control review examined a deterministic 20-record sample of 136 RFC2047-decoded subjects. Decoding is deterministic under exp01_detector_input_v1; the sample showed predominantly English outcomes after decoding. Full manual review of all 136 records was not performed."
+    },
+    "frozen_manifest": {
+      "path": "reports/email_preprocessing/experiments/exp01_nazario_language/nazario_language_manifest_v1.csv",
+      "row_count": 1565,
+      "unique_source_record_id_count": 1565,
+      "sha256": "34c0ff455db4630aa915ed36564cd96021fed3b802d41a9840ce59cc532ac06a",
+      "decision_distribution": {
+        "ENGLISH": 1451,
+        "NON_ENGLISH": 108,
+        "UNRESOLVED": 6
+      },
+      "detector_version": "2.1.1",
+      "preprocessing_version": "exp01_detector_input_v1",
+      "policy_version": "exp01_policy_v1"
+    },
+    "exp01_status": "COMPLETE",
+    "nazario_language_policy": "READY_FOR_INTEGRATION",
+    "integration_note": "EXP01 evidence is complete. Integration into Notebook 02 preprocessing remains a separate controlled step and is not authorized by this manifest freeze."
+  },
+  "exp01_status": "COMPLETE",
+  "nazario_language_policy": "READY_FOR_INTEGRATION",
+  "frozen_manifest": {
+    "path": "reports/email_preprocessing/experiments/exp01_nazario_language/nazario_language_manifest_v1.csv",
+    "row_count": 1565,
+    "unique_source_record_id_count": 1565,
+    "sha256": "34c0ff455db4630aa915ed36564cd96021fed3b802d41a9840ce59cc532ac06a",
+    "decision_distribution": {
+      "ENGLISH": 1451,
+      "NON_ENGLISH": 108,
+      "UNRESOLVED": 6
+    },
+    "detector_version": "2.1.1",
+    "preprocessing_version": "exp01_detector_input_v1",
+    "policy_version": "exp01_policy_v1"
+  },
+  "final_language_decision_counts": {
+    "ENGLISH": 1451,
+    "NON_ENGLISH": 108,
+    "UNRESOLVED": 6
+  }
+}

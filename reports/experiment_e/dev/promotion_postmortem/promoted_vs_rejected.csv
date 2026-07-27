@@ -1,0 +1,3 @@
+outcome,n,mean_delta_recent_f1,median_delta_recent_f1,mean_delta_historical_f1,median_delta_historical_f1,mean_holdout_prevalence,median_holdout_prevalence,mean_delta_recent_fp,median_delta_recent_fp,mean_delta_recent_fn,median_delta_recent_fn,mean_delta_historical_fp,median_delta_historical_fp,mean_delta_historical_fn,median_delta_historical_fn,tier_mode
+promoted,9,0.004112357847447011,0.0030115989685812,2.565465028708813e-05,-1.6225082126730683e-06,0.7535555555555555,0.828,-0.1111111111111111,0.0,-1.3333333333333333,-1.0,5.555555555555555,1.0,-5.0,-1.0,hard
+rejected,48,-9.972093120257292e-05,0.0,9.992465800795769e-05,0.00010109067577545775,0.36920833333333336,0.264,0.0,0.0,0.0625,0.0,0.22916666666666666,-0.5,-1.3333333333333333,-1.0,easy

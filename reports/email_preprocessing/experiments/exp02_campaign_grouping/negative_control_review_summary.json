@@ -1,0 +1,619 @@
+{
+  "experiment_id": "EXP_EMAIL_02",
+  "annotation_version": "exp02_negative_control_annotation_v1",
+  "execution_timestamp_utc": "2026-07-26T15:18:30+00:00",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "frozen_negative_control_sample": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_sample.csv",
+    "rows": 102,
+    "unique_pair_id": 102,
+    "sha256": "b1f2ac9237e9e2413a3f010074b58ced413b2afdaec1fdedc389f27ac7a20b58",
+    "documented_prior_sha256": "a700e1252e826ac0e4d88c343fb0b7c50fa869a521337195b044ad13b5e9c8d6",
+    "sampling_seed": 43,
+    "overlap_with_original_142": 0,
+    "stratum_distribution": {
+      "lower_boundary_probe": 22,
+      "same_brand_probe": 20,
+      "relaxed_blocking_probe": 20,
+      "below_threshold_random_probe": 20,
+      "generic_security_probe": 18,
+      "boilerplate_probe": 2
+    }
+  },
+  "pairs_successfully_resolved": 102,
+  "unresolved_record_ids": [],
+  "total_pairs": 102,
+  "label_counts": {
+    "AMBIGUOUS": 27,
+    "NOT_RELATED": 50,
+    "RELATED_TEMPLATE": 19,
+    "SAME_TEMPLATE_STRONG": 6
+  },
+  "label_counts_by_negative_control_stratum": {
+    "AMBIGUOUS": {
+      "below_threshold_random_probe": 4,
+      "boilerplate_probe": 0,
+      "generic_security_probe": 1,
+      "lower_boundary_probe": 9,
+      "relaxed_blocking_probe": 9,
+      "same_brand_probe": 4
+    },
+    "NOT_RELATED": {
+      "below_threshold_random_probe": 16,
+      "boilerplate_probe": 2,
+      "generic_security_probe": 14,
+      "lower_boundary_probe": 0,
+      "relaxed_blocking_probe": 6,
+      "same_brand_probe": 12
+    },
+    "RELATED_TEMPLATE": {
+      "below_threshold_random_probe": 0,
+      "boilerplate_probe": 0,
+      "generic_security_probe": 3,
+      "lower_boundary_probe": 10,
+      "relaxed_blocking_probe": 5,
+      "same_brand_probe": 1
+    },
+    "SAME_TEMPLATE_STRONG": {
+      "below_threshold_random_probe": 0,
+      "boilerplate_probe": 0,
+      "generic_security_probe": 0,
+      "lower_boundary_probe": 3,
+      "relaxed_blocking_probe": 0,
+      "same_brand_probe": 3
+    }
+  },
+  "label_counts_by_source_pair_stratum": {
+    "AMBIGUOUS": {
+      "nazario_nazario": 27
+    },
+    "NOT_RELATED": {
+      "nazario_nazario": 50
+    },
+    "RELATED_TEMPLATE": {
+      "nazario_nazario": 19
+    },
+    "SAME_TEMPLATE_STRONG": {
+      "nazario_nazario": 6
+    }
+  },
+  "label_counts_by_similarity_band": {
+    "AMBIGUOUS": {
+      "below_min": 11,
+      "borderline": 0,
+      "lower_control": 16
+    },
+    "NOT_RELATED": {
+      "below_min": 50,
+      "borderline": 0,
+      "lower_control": 0
+    },
+    "RELATED_TEMPLATE": {
+      "below_min": 2,
+      "borderline": 0,
+      "lower_control": 17
+    },
+    "SAME_TEMPLATE_STRONG": {
+      "below_min": 0,
+      "borderline": 1,
+      "lower_control": 5
+    }
+  },
+  "blind_similarity_diagnostics": {
+    "SAME_TEMPLATE_STRONG": {
+      "count": 6,
+      "min_similarity": 0.343284,
+      "median_similarity": 0.374296,
+      "max_similarity": 0.61039
+    },
+    "NOT_RELATED": {
+      "count": 50,
+      "min_similarity": 0.086957,
+      "median_similarity": 0.162696,
+      "max_similarity": 0.234899
+    },
+    "RELATED_TEMPLATE": {
+      "count": 19,
+      "min_similarity": 0.26,
+      "median_similarity": 0.35443,
+      "max_similarity": 0.402135
+    },
+    "AMBIGUOUS": {
+      "count": 27,
+      "min_similarity": 0.217647,
+      "median_similarity": 0.314196,
+      "max_similarity": 0.428058
+    }
+  },
+  "quality_audit": {
+    "high_similarity_not_related": [],
+    "low_similarity_same_template_strong": [
+      {
+        "pair_id": "negative_control_candidate:nazario:000856::nazario:000876",
+        "similarity_score": 0.343284,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Near-identical paragraph sequence and call-to-action structure; differences are limited to recipient-specific tokens, dates, URLs, or minor wording edits."
+      }
+    ],
+    "same_brand_not_related": [
+      {
+        "pair_id": "negative_control_candidate:nazario:000302::nazario:000482",
+        "similarity_score": 0.208696,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000187::nazario:000459",
+        "similarity_score": 0.164794,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000415::nazario:000258",
+        "similarity_score": 0.165975,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001413::nazario:001426",
+        "similarity_score": 0.207921,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001413::nazario:001427",
+        "similarity_score": 0.212121,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000113::nazario:000151",
+        "similarity_score": 0.181818,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001513::nazario:001547",
+        "similarity_score": 0.164835,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000355::nazario:000503",
+        "similarity_score": 0.156627,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001427::nazario:001533",
+        "similarity_score": 0.163934,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000474::nazario:000151",
+        "similarity_score": 0.21345,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001560::nazario:001365",
+        "similarity_score": 0.152299,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000893::nazario:001282",
+        "similarity_score": 0.164948,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000520::nazario:000032",
+        "similarity_score": 0.182045,
+        "negative_control_stratum": "boilerplate_probe",
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000026::nazario:000032",
+        "similarity_score": 0.188482,
+        "negative_control_stratum": "generic_security_probe",
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000227::nazario:000429",
+        "similarity_score": 0.133005,
+        "negative_control_stratum": "generic_security_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000255::nazario:000404",
+        "similarity_score": 0.156934,
+        "negative_control_stratum": "generic_security_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001307::nazario:000450",
+        "similarity_score": 0.110236,
+        "negative_control_stratum": "generic_security_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000796::nazario:001330",
+        "similarity_score": 0.145,
+        "negative_control_stratum": "generic_security_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000243::nazario:000674",
+        "similarity_score": 0.194667,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000424::nazario:000674",
+        "similarity_score": 0.203911,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000176::nazario:000499",
+        "similarity_score": 0.211656,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000424::nazario:000482",
+        "similarity_score": 0.215569,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000062::nazario:000227",
+        "similarity_score": 0.113744,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000487::nazario:000108",
+        "similarity_score": 0.091146,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001544::nazario:001515",
+        "similarity_score": 0.094828,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000096::nazario:000439",
+        "similarity_score": 0.128492,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000482::nazario:000230",
+        "similarity_score": 0.207493,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000230::nazario:000228",
+        "similarity_score": 0.202817,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000415::nazario:000056",
+        "similarity_score": 0.125392,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000561::nazario:000402",
+        "similarity_score": 0.091228,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      }
+    ],
+    "generic_security_not_related": [
+      {
+        "pair_id": "negative_control_candidate:nazario:000026::nazario:000032",
+        "similarity_score": 0.188482,
+        "review_basis": "No sustained shared distinctive prose or paragraph skeleton was identified beyond generic phishing wording."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000444::nazario:000852",
+        "similarity_score": 0.143646,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000963::nazario:000577",
+        "similarity_score": 0.184211,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001162::nazario:001076",
+        "similarity_score": 0.155556,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000963::nazario:000488",
+        "similarity_score": 0.180645,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000227::nazario:000429",
+        "similarity_score": 0.133005,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000681::nazario:000791",
+        "similarity_score": 0.161458,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000304::nazario:001312",
+        "similarity_score": 0.124088,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000255::nazario:000404",
+        "similarity_score": 0.156934,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001000::nazario:000373",
+        "similarity_score": 0.108108,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000240::nazario:000578",
+        "similarity_score": 0.126374,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001307::nazario:000450",
+        "similarity_score": 0.110236,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000855::nazario:000488",
+        "similarity_score": 0.132275,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000796::nazario:001330",
+        "similarity_score": 0.145,
+        "review_basis": "Messages use different narratives and paragraph structures with little shared distinctive content beyond generic phishing vocabulary."
+      }
+    ],
+    "relaxed_blocking_related": [
+      {
+        "pair_id": "negative_control_candidate:nazario:000187::nazario:000404",
+        "similarity_score": 0.295964,
+        "review_label": "RELATED_TEMPLATE",
+        "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000578::nazario:000601",
+        "similarity_score": 0.365517,
+        "review_label": "RELATED_TEMPLATE",
+        "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000148::nazario:000243",
+        "similarity_score": 0.36246,
+        "review_label": "RELATED_TEMPLATE",
+        "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000228::nazario:000287",
+        "similarity_score": 0.26,
+        "review_label": "RELATED_TEMPLATE",
+        "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000243::nazario:000424",
+        "similarity_score": 0.304217,
+        "review_label": "RELATED_TEMPLATE",
+        "review_basis": "Substantial shared boilerplate, narrative sequence, or call-to-action structure indicates a related template family, but central paragraphs are rewritten or partially diverge."
+      }
+    ],
+    "below_threshold_related": [],
+    "ambiguous_cases": [
+      {
+        "pair_id": "negative_control_candidate:nazario:000036::nazario:000066",
+        "similarity_score": 0.352381,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000835::nazario:001190",
+        "similarity_score": 0.314196,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000021::nazario:000066",
+        "similarity_score": 0.367925,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000477::nazario:001259",
+        "similarity_score": 0.317857,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000176::nazario:000227",
+        "similarity_score": 0.342282,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000015::nazario:000066",
+        "similarity_score": 0.367925,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001061::nazario:001069",
+        "similarity_score": 0.301887,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001517::nazario:001562",
+        "similarity_score": 0.357895,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000040::nazario:000434",
+        "similarity_score": 0.32342,
+        "negative_control_stratum": "lower_boundary_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000302::nazario:000026",
+        "similarity_score": 0.248447,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000651::nazario:000750",
+        "similarity_score": 0.428058,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000459::nazario:000582",
+        "similarity_score": 0.247232,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000151::nazario:000223",
+        "similarity_score": 0.224615,
+        "negative_control_stratum": "same_brand_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001518::nazario:000308",
+        "similarity_score": 0.310559,
+        "negative_control_stratum": "generic_security_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000245::nazario:000648",
+        "similarity_score": 0.348101,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000258::nazario:000674",
+        "similarity_score": 0.231746,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000310::nazario:000474",
+        "similarity_score": 0.217647,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000227::nazario:000434",
+        "similarity_score": 0.320158,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000246::nazario:000791",
+        "similarity_score": 0.374269,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000176::nazario:000230",
+        "similarity_score": 0.314642,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:001422::nazario:001541",
+        "similarity_score": 0.285714,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000648::nazario:000834",
+        "similarity_score": 0.343284,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000026::nazario:000310",
+        "similarity_score": 0.256329,
+        "negative_control_stratum": "relaxed_blocking_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000545::nazario:000587",
+        "similarity_score": 0.255034,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000422::nazario:000304",
+        "similarity_score": 0.27027,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000184::nazario:000342",
+        "similarity_score": 0.273973,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      },
+      {
+        "pair_id": "negative_control_candidate:nazario:000026::nazario:000424",
+        "similarity_score": 0.257235,
+        "negative_control_stratum": "below_threshold_random_probe",
+        "review_basis": "Partial shared fragments are present, but the evidence is insufficient to distinguish a related template family from independent generic phishing messages."
+      }
+    ]
+  },
+  "candidate_generation_findings": {
+    "relaxed_blocking_related_pair_count": 5,
+    "below_threshold_related_pair_count": 0,
+    "implication": "Related template relationships observed among relaxed-blocking and below-threshold probes indicate that rare-shingle blocking with Jaccard >= 0.30 may miss some leakage-relevant pairs."
+  },
+  "negative_reference_evidence": {
+    "status": "READY_FOR_THRESHOLD_ANALYSIS",
+    "not_related_count": 50,
+    "not_related_strata_covered": 5,
+    "same_brand_not_related_count": 30,
+    "generic_security_not_related_count": 14,
+    "reasoning": "Sufficient genuine NOT_RELATED reference evidence exists across multiple probe strata, including similarity regions where false merges are most plausible.",
+    "insufficiency_reasons": []
+  },
+  "exp02_status": "NEGATIVE_CONTROL_REVIEW_COMPLETE_THRESHOLD_PENDING",
+  "threshold_selected": null,
+  "annotation_integrity": {
+    "rows": 102,
+    "unique_pair_id": 102,
+    "missing_review_label": 0,
+    "missing_review_basis": 0,
+    "allowed_labels_only": true
+  },
+  "annotated_artifact": {
+    "path": "reports/email_preprocessing/experiments/exp02_campaign_grouping/negative_control_pair_annotated_v1.csv",
+    "rows": 102,
+    "sha256": "d4abedf5cd42658fa4e1d38be52cfa45183b9d6a6dcb1f223440a3706e808d11"
+  }
+}
