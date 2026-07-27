@@ -1,0 +1,138 @@
+{
+  "status": "TRAINING_RATIO_SELECTED",
+  "selected_ratio": "1_7",
+  "selected_region": null,
+  "passing_ratios": [
+    "1_7",
+    "1_8"
+  ],
+  "requirement_audit": [
+    {
+      "ratio_name": "1_10",
+      "passes_recall": true,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": false,
+      "passes_all_primary": false
+    },
+    {
+      "ratio_name": "1_12",
+      "passes_recall": false,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": false,
+      "passes_all_primary": false
+    },
+    {
+      "ratio_name": "1_4",
+      "passes_recall": true,
+      "passes_fp_per_1000": false,
+      "passes_precision": false,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": true,
+      "passes_all_primary": false
+    },
+    {
+      "ratio_name": "1_5",
+      "passes_recall": true,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": false,
+      "passes_all_primary": false
+    },
+    {
+      "ratio_name": "1_6",
+      "passes_recall": true,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": false,
+      "passes_all_primary": false
+    },
+    {
+      "ratio_name": "1_7",
+      "passes_recall": true,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": true,
+      "passes_all_primary": true
+    },
+    {
+      "ratio_name": "1_8",
+      "passes_recall": true,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": true,
+      "passes_all_primary": true
+    },
+    {
+      "ratio_name": "1_9",
+      "passes_recall": true,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": false,
+      "passes_all_primary": false
+    },
+    {
+      "ratio_name": "NATURAL",
+      "passes_recall": false,
+      "passes_fp_per_1000": true,
+      "passes_precision": true,
+      "passes_recall_std": true,
+      "passes_f1_std": true,
+      "passes_sources": true,
+      "passes_ham_spam": true,
+      "passes_source_dev": true,
+      "passes_subtype_dev": true,
+      "passes_all_primary": false
+    }
+  ],
+  "chosen_metrics": {
+    "phishing_f1_mean": 0.937555,
+    "phishing_recall_mean": 0.911607,
+    "phishing_precision_mean": 0.965036,
+    "pr_auc_mean": 0.980423,
+    "fp_per_1000_legitimate_mean": 0.78184,
+    "mean_training_rows": 8360.0
+  },
+  "rationale": "Ratio 1_7 selected by pre-registered policy: satisfies primary requirements and diversity tolerances; ranked on secondary objectives with parsimony toward smaller training set when practically equivalent.",
+  "parsimony_applied": true
+}

@@ -1,0 +1,106 @@
+{
+  "eda_version": "email_eda_v1",
+  "execution_timestamp_utc": "2026-07-27T11:49:59.802585+00:00",
+  "status": "EDA_COMPLETE_READY_FOR_NEXT_EXPERIMENT",
+  "frozen_input_verification": {
+    "verification_status": "PASS",
+    "corpus_manifest_sha256": "727bab7fe2513a895b72a7613c98e1eb5fbe5dcda718e6ada6087bdc3e42579e",
+    "partition_manifest_sha256": "8101b8c6558cf14bb2956521bc1481531c297f661ab515e5a1390da302249daa",
+    "train_sha256": "f2a2cda61fab88f5af8931964e664073702ec1b963b2242afe4b15a5117e0751",
+    "validation_sha256": "f30a31dae66d5811b826083d650b595253e6b5cf02360d2e32cc4c5286b0c7fe",
+    "test_sha256": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d",
+    "test_content_loaded": false,
+    "train_counts": {
+      "total": 45214,
+      "phishing": 1045,
+      "non_phishing": 44169
+    },
+    "validation_counts": {
+      "total": 9689,
+      "phishing": 224,
+      "non_phishing": 9465
+    }
+  },
+  "test_metadata_only": {
+    "test_path": "datasets/processed/emails/splits/email_corpus_v1_test.csv",
+    "test_sha256": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d",
+    "test_content_loaded": false,
+    "test_record_count": 9689,
+    "test_phishing": 224,
+    "test_non_phishing": 9465
+  },
+  "populations_analysed": {
+    "train_records": 45214,
+    "validation_records": 9689,
+    "test_content_loaded": false
+  },
+  "key_findings": {
+    "natural_imbalance_train": 42.267,
+    "source_class_association": "PHISHING sources (Nazario, PhishFuzzer) disjoint from negative sources",
+    "train_median_body_words": {
+      "PHISHING": 102.0,
+      "HAM": 185.0,
+      "SPAM": 47.0
+    },
+    "url_prevalence_train": {
+      "PHISHING": 0.150239,
+      "HAM": 0.387244,
+      "SPAM": 0.655446
+    },
+    "exp04_context": {
+      "available": true,
+      "exp04_status": "TRAINING_RATIO_INCONCLUSIVE",
+      "candidate_region": "1:5 to 1:10",
+      "source_pct_deltas": [
+        {
+          "source_dataset": "ceas_08",
+          "natural_pct": 0.615658,
+          "ratio_1_5_pct": 0.618756,
+          "ratio_1_10_pct": 0.629982,
+          "delta_1_5_vs_natural": 0.003098,
+          "delta_1_10_vs_natural": 0.014324
+        },
+        {
+          "source_dataset": "enron_csv",
+          "natural_pct": 0.246576,
+          "ratio_1_5_pct": 0.246699,
+          "ratio_1_10_pct": 0.243603,
+          "delta_1_5_vs_natural": 0.000123,
+          "delta_1_10_vs_natural": -0.002973
+        },
+        {
+          "source_dataset": "spamassassin",
+          "natural_pct": 0.092305,
+          "ratio_1_5_pct": 0.092632,
+          "ratio_1_10_pct": 0.086084,
+          "delta_1_5_vs_natural": 0.000327,
+          "delta_1_10_vs_natural": -0.006221
+        },
+        {
+          "source_dataset": "ling",
+          "natural_pct": 0.045462,
+          "ratio_1_5_pct": 0.041914,
+          "ratio_1_10_pct": 0.040331,
+          "delta_1_5_vs_natural": -0.003548,
+          "delta_1_10_vs_natural": -0.005131
+        }
+      ],
+      "rare_source_note": {
+        "ling_pct_train": 0.045462,
+        "spamassassin_pct_train": 0.092305
+      },
+      "interpretation": "EXP04 stratified nested sampling preserved source/subtype proportions within approximately 1\u20132 percentage points for the 1:5 and 1:10 configurations. The main residual risk in the candidate region is under-representation of long-tail lexical patterns tied to large CEAS-08 leakage groups rather than loss of entire sources."
+    }
+  },
+  "recommendations": [
+    "Proceed to training-ratio confirmation experiment (EXP05) within EXP04 candidate region 1:5\u20131:10.",
+    "Document source-shortcut risk in baseline model interpretation; do not use source metadata as features.",
+    "Consider HTML/URL indicators as candidate features only after separate feature-engineering validation.",
+    "Retain frozen TEST untouched until final baseline evaluation stage."
+  ],
+  "post_experiment_invariants": {
+    "unchanged": true
+  },
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0"
+}

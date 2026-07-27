@@ -1,0 +1,441 @@
+{
+  "corpus_design_version": "corpus_v1_design_v1",
+  "execution_timestamp_utc": "2026-07-27T08:29:51.214116+00:00",
+  "corpus_v1_frozen": false,
+  "candidate_preview_marker": "CANDIDATE_PREVIEW_ONLY_NOT_FROZEN",
+  "corpus_v1_definition": "Email Corpus v1 is the frozen, provenance-preserving set of canonical English records approved for supervised baseline phishing-vs-non-phishing research after preprocessing, language validation, artifact handling, duplicate canonicalization, and leakage-group assignment. Corpus membership defines the defensible eligible research universe; it does not define train/validation/test partitions, class-balanced training subsets, or model feature sets.",
+  "input_verification": {
+    "path": "datasets/processed/emails/email_record_manifest_v1_working.csv",
+    "sha256": "8427ad3425cf7b9836e61beab32c982f1f1a7af22b901ba971cc66f87d4aff5a",
+    "row_count": 87786,
+    "unique_source_record_id": 87786,
+    "expected_sha256": "8427ad3425cf7b9836e61beab32c982f1f1a7af22b901ba971cc66f87d4aff5a",
+    "sha256_matches_expected": true,
+    "expected_rows": 87786,
+    "eligibility_distribution": {
+      "ELIGIBLE": 64593,
+      "EXCLUDED": 17850,
+      "HOLDOUT_OOD": 3332,
+      "AUXILIARY_ONLY": 2000,
+      "QUARANTINED": 11
+    },
+    "source_distribution": {
+      "ceas_08": 39154,
+      "enron_csv": 29767,
+      "spamassassin": 5809,
+      "nigerian_fraud": 3332,
+      "phishfuzzer_original_seed_v1": 3300,
+      "ling": 2859,
+      "phishing_validation_emails": 2000,
+      "nazario": 1565
+    },
+    "positive_eligible_count": 1493,
+    "negative_eligible_count": 63099,
+    "review_required_count": 0,
+    "leakage_group_completeness": "PASS"
+  },
+  "positive_audit": {
+    "total_positive_candidates": 1493,
+    "real_phishing_pool": 1437,
+    "supplementary_phishing_pool": 56,
+    "source_distribution": {
+      "nazario": 1437,
+      "phishfuzzer_original_seed_v1": 56
+    },
+    "language_evidence_distribution": {
+      "VALIDATED_LANGUAGE_DETECTOR": 1417,
+      "EXPLICIT_RECORD_METADATA": 56,
+      "MANUAL_REVIEW": 20
+    },
+    "leakage_group_count": 1144,
+    "singleton_leakage_groups": 976,
+    "non_singleton_leakage_groups": 168,
+    "largest_leakage_group": 26,
+    "records_in_non_singleton_groups": 517,
+    "quality_issue_records": 922,
+    "integrity_issues": [],
+    "blocked": false
+  },
+  "negative_audit": {
+    "total_negative_candidates": 63099,
+    "source_counts": {
+      "ceas_08": 38964,
+      "enron_csv": 15474,
+      "ling": 2859,
+      "spamassassin": 5802
+    },
+    "subtype_counts": {
+      "HAM": 39255,
+      "SPAM": 23844
+    },
+    "source_subtype_counts": [
+      {
+        "source_dataset": "ceas_08",
+        "negative_subtype": "HAM",
+        "count": 17290
+      },
+      {
+        "source_dataset": "ceas_08",
+        "negative_subtype": "SPAM",
+        "count": 21674
+      },
+      {
+        "source_dataset": "enron_csv",
+        "negative_subtype": "HAM",
+        "count": 15474
+      },
+      {
+        "source_dataset": "ling",
+        "negative_subtype": "HAM",
+        "count": 2401
+      },
+      {
+        "source_dataset": "ling",
+        "negative_subtype": "SPAM",
+        "count": 458
+      },
+      {
+        "source_dataset": "spamassassin",
+        "negative_subtype": "HAM",
+        "count": 4090
+      },
+      {
+        "source_dataset": "spamassassin",
+        "negative_subtype": "SPAM",
+        "count": 1712
+      }
+    ],
+    "source_percentage": {
+      "ceas_08": 61.7506,
+      "enron_csv": 24.5234,
+      "ling": 4.531,
+      "spamassassin": 9.1951
+    },
+    "leakage_group_count": 51555,
+    "singleton_leakage_groups": 46926,
+    "non_singleton_leakage_groups": 4629,
+    "largest_leakage_group": 237,
+    "records_in_non_singleton_groups": 16173,
+    "groups_gt_10": 185,
+    "groups_gt_100": 4
+  },
+  "ham_spam_conflict_audit": {
+    "pair_count": 6,
+    "unique_affected_records": 8,
+    "affected_records": [
+      {
+        "source_record_id": "ceas_08:003025",
+        "source_dataset": "ceas_08",
+        "semantic_class": "legitimate",
+        "negative_subtype": "HAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_81e6e17e45ce23dd",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:004315",
+        "source_dataset": "ceas_08",
+        "semantic_class": "legitimate",
+        "negative_subtype": "HAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_81e6e17e45ce23dd",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:004793",
+        "source_dataset": "ceas_08",
+        "semantic_class": "legitimate",
+        "negative_subtype": "HAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_1b159c71ff73328b",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:005508",
+        "source_dataset": "ceas_08",
+        "semantic_class": "spam",
+        "negative_subtype": "SPAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_81e6e17e45ce23dd",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:012072",
+        "source_dataset": "ceas_08",
+        "semantic_class": "spam",
+        "negative_subtype": "SPAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_9cd98cadc2cf48c6",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:014062",
+        "source_dataset": "ceas_08",
+        "semantic_class": "legitimate",
+        "negative_subtype": "HAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_9cd98cadc2cf48c6",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:018305",
+        "source_dataset": "ceas_08",
+        "semantic_class": "spam",
+        "negative_subtype": "SPAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_81e6e17e45ce23dd",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      },
+      {
+        "source_record_id": "ceas_08:028699",
+        "source_dataset": "ceas_08",
+        "semantic_class": "spam",
+        "negative_subtype": "SPAM",
+        "binary_label_proposed": "NON_PHISHING",
+        "eligibility_status": "ELIGIBLE",
+        "primary_disposition_reason": NaN,
+        "leakage_group_id": "NEG_LG_1b159c71ff73328b",
+        "in_corpus_candidate_set": true,
+        "exp03_relabel_authorised": false,
+        "binary_contradiction": false,
+        "assessment": "SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY"
+      }
+    ],
+    "pair_leakage_group_analysis": [
+      {
+        "pair_id": "negative_within_source:ceas_08:012072::ceas_08:014062",
+        "same_leakage_group": true,
+        "jaccard_similarity": 0.764706
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004793::ceas_08:028699",
+        "same_leakage_group": true,
+        "jaccard_similarity": 0.707173
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:003025::ceas_08:018305",
+        "same_leakage_group": true,
+        "jaccard_similarity": 0.414508
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:003025::ceas_08:005508",
+        "same_leakage_group": true,
+        "jaccard_similarity": 0.414508
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004315::ceas_08:005508",
+        "same_leakage_group": true,
+        "jaccard_similarity": 0.414508
+      },
+      {
+        "pair_id": "negative_within_source:ceas_08:004315::ceas_08:018305",
+        "same_leakage_group": true,
+        "jaccard_similarity": 0.414508
+      }
+    ],
+    "exp03_relabel_authorised": false,
+    "binary_phishing_contradiction_detected": false,
+    "recommendation": "KEEP_IN_BINARY_CORPUS_SUBTYPE_CONFLICT_DIAGNOSTIC_ONLY",
+    "rationale": "EXP03 documented HAM/SPAM near-duplicate pairs as dataset subtype-semantic inconsistencies, not phishing-vs-non-phishing contradictions. For the binary Corpus v1 target, both HAM and SPAM map to NON_PHISHING."
+  },
+  "text_quality_audit": {
+    "missing_subject": 109,
+    "missing_body": 2,
+    "empty_subject_after_normalization": 109,
+    "empty_body_after_normalization": 2,
+    "both_empty_after_normalization": 0,
+    "very_short_body_1_39_chars": 361,
+    "very_long_body_gt_20000_chars": 391,
+    "by_source_missing_body": {
+      "spamassassin": 2
+    },
+    "by_source_both_empty": {},
+    "note": "Counts are descriptive corpus-quality evidence only. No automatic exclusion applied beyond existing Notebook 02 eligibility decisions."
+  },
+  "duplicate_reconciliation": {
+    "candidate_count": 64592,
+    "all_candidates_canonical": true,
+    "non_canonical_in_candidates": 0,
+    "duplicate_source_record_id_in_candidates": 0,
+    "records_in_multiple_leakage_groups": 0,
+    "excluded_non_canonical_manifest_rows": 2570,
+    "status": "PASS"
+  },
+  "holdout_auxiliary_audit": {
+    "holdout_ood_count": 3332,
+    "holdout_by_source": {
+      "nigerian_fraud": 3332
+    },
+    "holdout_intended_role": "Out-of-distribution / robustness evaluation (not baseline Corpus v1)",
+    "auxiliary_only_count": 2000,
+    "auxiliary_by_source": {
+      "phishing_validation_emails": 2000
+    },
+    "auxiliary_intended_role": "Supporting validation/audit (not baseline Corpus v1 training universe)",
+    "any_holdout_in_candidate_definition": false,
+    "any_auxiliary_in_candidate_definition": false
+  },
+  "corpus_accounting": {
+    "raw_total": 87786,
+    "corpus_v1_candidate_total": 64592,
+    "positive_candidates": 1493,
+    "negative_candidates": 63099,
+    "primary_eligibility_status_counts": {
+      "ELIGIBLE": 64593,
+      "EXCLUDED": 17850,
+      "HOLDOUT_OOD": 3332,
+      "AUXILIARY_ONLY": 2000,
+      "QUARANTINED": 11
+    },
+    "eligible_manifest_rows": 64593,
+    "eligible_canonical_rows": 64592,
+    "eligible_non_canonical_rows": 1,
+    "eligible_non_canonical_examples": [
+      {
+        "source_record_id": "nazario:000445",
+        "canonical_of_email_id": "nazario:000446",
+        "source_dataset": "nazario"
+      }
+    ],
+    "excluded_total": 17850,
+    "holdout_total": 3332,
+    "auxiliary_total": 2000,
+    "quarantined_total": 11,
+    "accounting_equation": "candidates + excluded + holdout + auxiliary + quarantined + eligible_non_canonical = raw_total",
+    "accounting_sum": 87786,
+    "accounting_residual": 0
+  },
+  "natural_pn_ratio": 42.2632,
+  "proposed_schema": {
+    "model_input_fields": [
+      "subject",
+      "body"
+    ],
+    "target_fields": [
+      "binary_label"
+    ],
+    "subtype_metadata_fields": [
+      "negative_subtype"
+    ],
+    "provenance_control_fields": [
+      "source_record_id",
+      "source",
+      "training_pool",
+      "language",
+      "language_evidence_source",
+      "language_confidence",
+      "is_canonical",
+      "canonical_of_email_id",
+      "leakage_group_id",
+      "leakage_group_class",
+      "leakage_group_size",
+      "leakage_policy_version",
+      "eligibility_status",
+      "primary_disposition_reason",
+      "quality_flags",
+      "audit_category",
+      "audit_reason",
+      "provenance_type",
+      "collection_context",
+      "source_lineage",
+      "semantic_class",
+      "source_original_label"
+    ],
+    "future_feature_exclusion_recommendation": [
+      "source",
+      "source_record_id",
+      "training_pool",
+      "language_evidence_source",
+      "leakage_group_id",
+      "eligibility_status",
+      "primary_disposition_reason",
+      "audit_category",
+      "raw dataset label fields used only for provenance"
+    ],
+    "note": "Schema design only; no frozen Corpus v1 manifest created in this task."
+  },
+  "corpus_versioning_freeze_policy": {
+    "immutability": "Frozen Corpus v1 manifests must be immutable once published.",
+    "version_increment": "Any later membership or policy change requires Corpus v1.1 or Corpus v2.",
+    "required_freeze_metadata": [
+      "corpus_version",
+      "creation_timestamp_utc",
+      "source_working_manifest_sha256",
+      "row_count",
+      "binary_label_counts",
+      "source_counts",
+      "pool_counts",
+      "leakage_policy_version",
+      "exp01_nazario_language_manifest_sha256",
+      "exp02_positive_leakage_policy_hash",
+      "exp03_negative_leakage_policy_hash",
+      "corpus_manifest_sha256",
+      "code_git_commit_if_available"
+    ],
+    "not_included_at_freeze": [
+      "train_validation_test_assignments",
+      "class_balanced_subsets",
+      "model_features"
+    ]
+  },
+  "future_split_requirements": {
+    "partition_unit": "leakage_group_id (atomic; never split members across partitions)",
+    "determinism": "Fixed random seed recorded at split freeze",
+    "test_set_policy": "Final test untouched after creation",
+    "validation_role": "Tuning and experimental decisions only on validation",
+    "constraints_to_consider": [
+      "class_distribution",
+      "source_distribution",
+      "positive_pool_distribution (REAL vs SUPPLEMENTARY)",
+      "negative_subtype_distribution (HAM vs SPAM)"
+    ],
+    "train_validation_test_percentages": "TO_BE_SELECTED_IN_SPLIT_DESIGN",
+    "explicit_non_defaults": "No default 80/10/10 split without evidence-based justification",
+    "notebook_owner": "Notebook 04 (future task)"
+  },
+  "readiness_status": "CORPUS_V1_DESIGN_READY_FOR_REVIEW",
+  "readiness_blockers": [],
+  "source_shortcut_high_risk_sources": [
+    "ceas_08",
+    "enron_csv",
+    "spamassassin",
+    "ling",
+    "nazario",
+    "phishfuzzer_original_seed_v1"
+  ]
+}

@@ -1,0 +1,20 @@
+component,current_count,current_role,current_eligibility,proposed_corpus_v1_role,reason,decision_status
+Nazario REAL phishing,1437,Nazario REAL phishing,{'ELIGIBLE': 1437},Corpus v1 PHISHING (REAL_PHISHING_POOL),Notebook 02 eligible English Nazario phishing with leakage group assigned,INCLUDE_POSITIVE
+PhishFuzzer CLEAR phishing,56,PhishFuzzer CLEAR phishing,{'ELIGIBLE': 56},Corpus v1 PHISHING (SUPPLEMENTARY_PHISHING_POOL),"PhishFuzzer audit CLEAR_PHISHING, English, eligible, canonical",INCLUDE_POSITIVE
+spamassassin HAM,4090,spamassassin HAM,{'ELIGIBLE': 4090},Corpus v1 NON_PHISHING (HAM),Notebook 02 eligible English HAM from approved negative source,INCLUDE_NEGATIVE
+spamassassin SPAM,1712,spamassassin SPAM,{'ELIGIBLE': 1712},Corpus v1 NON_PHISHING (SPAM),Notebook 02 eligible English SPAM from approved negative source,INCLUDE_NEGATIVE
+ceas_08 HAM,17290,ceas_08 HAM,{'ELIGIBLE': 17290},Corpus v1 NON_PHISHING (HAM),Notebook 02 eligible English HAM from approved negative source,INCLUDE_NEGATIVE
+ceas_08 SPAM,21674,ceas_08 SPAM,{'ELIGIBLE': 21674},Corpus v1 NON_PHISHING (SPAM),Notebook 02 eligible English SPAM from approved negative source,INCLUDE_NEGATIVE
+enron_csv HAM,15474,enron_csv HAM,{'ELIGIBLE': 15474},Corpus v1 NON_PHISHING (HAM),Notebook 02 eligible English HAM from approved negative source,INCLUDE_NEGATIVE
+enron_csv SPAM,0,enron_csv SPAM,{},Corpus v1 NON_PHISHING (SPAM),Notebook 02 eligible English SPAM from approved negative source,INCLUDE_NEGATIVE
+ling HAM,2401,ling HAM,{'ELIGIBLE': 2401},Corpus v1 NON_PHISHING (HAM),Notebook 02 eligible English HAM from approved negative source,INCLUDE_NEGATIVE
+ling SPAM,458,ling SPAM,{'ELIGIBLE': 458},Corpus v1 NON_PHISHING (SPAM),Notebook 02 eligible English SPAM from approved negative source,INCLUDE_NEGATIVE
+Nigerian Fraud,3291,HOLDOUT_OOD,{'HOLDOUT_OOD': 3291},Holdout OOD evaluation,Notebook 02 HOLDOUT_OOD policy for Nigerian Fraud,HOLDOUT
+Phishing Validation,100,AUXILIARY_ONLY,{'AUXILIARY_ONLY': 100},Auxiliary validation,Notebook 02 AUXILIARY_ONLY policy,AUXILIARY
+PhishFuzzer LIKELY phishing,11,PhishFuzzer LIKELY phishing,{'QUARANTINED': 11},Outside baseline Corpus v1,Quarantined/likely phishing not promoted to Corpus v1 without further review,QUARANTINE
+PhishFuzzer scam/fraud excluded,0,PhishFuzzer scam/fraud excluded,{},Excluded from Corpus v1,PhishFuzzer audit excluded generic scam/fraud from phishing-positive pool,EXCLUDE
+PhishFuzzer generic spam excluded,13,PhishFuzzer generic spam excluded,{'EXCLUDED': 13},Excluded from Corpus v1,Generic spam excluded from supplementary phishing pool,EXCLUDE
+PhishFuzzer non-English,105,PhishFuzzer non-English,{'EXCLUDED': 105},Excluded from Corpus v1,Non-English PhishFuzzer records excluded by language policy,EXCLUDE
+Nazario non-English/unresolved,114,Nazario non-English/unresolved,{'EXCLUDED': 114},Excluded from Corpus v1,EXP01 / Notebook 02 language policy exclusions,EXCLUDE
+Enron spam blocked,13950,Enron spam blocked,{'EXCLUDED': 13950},Excluded from Corpus v1,Enron spam not approved as eligible negative hard-negative pool member,EXCLUDE
+System artifacts,2,System artifacts,{'EXCLUDED': 2},Excluded from Corpus v1,Mailbox/system artifact exclusion (e.g. nazario:000069),EXCLUDE

@@ -1,6 +1,6 @@
 {
   "pipeline_stage": "email_preprocessing_working_v1",
-  "execution_timestamp_utc": "2026-07-26T14:14:32.214152+00:00",
+  "execution_timestamp_utc": "2026-07-27T08:10:38.714602+00:00",
   "raw_source_hashes": {
     "nazario": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184",
     "phishfuzzer_original_seed_v1": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
@@ -559,8 +559,8 @@
     "LIKELY_PHISHING_QUARANTINE": 11,
     "FRAUD_OOD_POOL": 3291,
     "AUXILIARY_VALIDATION": 100,
-    "EXCLUDED": 17221,
-    "REVIEW_REQUIRED": 1,
+    "EXCLUDED": 17222,
+    "REVIEW_REQUIRED": 0,
     "QUARANTINED": 11
   },
   "positive_pool_breakdown": {
@@ -599,18 +599,12 @@
     },
     "enron_spam_blocked_total": 13950
   },
-  "review_required_breakdown": [
-    {
-      "primary_disposition_reason": "SYSTEM_ARTIFACT_REVIEW",
-      "source_dataset": "nazario",
-      "count": 1
-    }
-  ],
+  "review_required_breakdown": [],
   "exclusion_breakdown": [
     {
       "primary_disposition_reason": "CONFIRMED_NON_ENGLISH",
       "source_dataset": "nazario",
-      "count": 108
+      "count": 107
     },
     {
       "primary_disposition_reason": "CONFIRMED_NON_ENGLISH",
@@ -681,6 +675,11 @@
       "primary_disposition_reason": "PHISHFUZZER_VALID_NOT_IN_V1_SCOPE",
       "source_dataset": "phishfuzzer_original_seed_v1",
       "count": 1100
+    },
+    {
+      "primary_disposition_reason": "SYSTEM_ARTIFACT",
+      "source_dataset": "nazario",
+      "count": 2
     }
   ],
   "nazario_artifact_candidates": [
@@ -692,7 +691,7 @@
       "matched_count": 2,
       "sample_email_id": "nazario:000000",
       "sample_subject_preview": "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA",
-      "auto_exclusion_approved": false
+      "auto_exclusion_approved": true
     },
     {
       "rule_id": "nazario_artifact_v1_dont_delete_folder",
@@ -702,7 +701,7 @@
       "matched_count": 2,
       "sample_email_id": "nazario:000069",
       "sample_subject_preview": "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA",
-      "auto_exclusion_approved": false
+      "auto_exclusion_approved": true
     }
   ],
   "working_manifest_integrity": {
@@ -710,18 +709,243 @@
     "row_count": 87786,
     "unique_email_id": 87786,
     "unique_source_record_id": 87786,
-    "sha256": "dbe88fbca66c21dcfdde7c7b2140223278d9fe5da15ca43a6571b51eedc2403a"
+    "sha256": "8427ad3425cf7b9836e61beab32c982f1f1a7af22b901ba971cc66f87d4aff5a"
   },
   "stop_condition": {
     "deterministic_preprocessing_stages": "COMPLETE",
     "near_duplicate_candidates": "GENERATED",
     "human_review_sample": "GENERATED",
     "language_policy_integration": "COMPLETE",
-    "final_campaign_threshold": "NOT_SELECTED",
+    "exp02_positive_leakage_policy": "INTEGRATED",
+    "exp03_negative_leakage_policy": "INTEGRATED",
+    "leakage_group_assignment": "COMPLETE",
+    "final_campaign_threshold": "NOT_APPLICABLE_USE_LEAKAGE_POLICY",
     "final_campaign_grouping": "NOT_FROZEN",
     "email_corpus_candidate_v1": "NOT_FROZEN",
-    "status": "LANGUAGE_POLICY_INTEGRATED"
+    "status": "LEAKAGE_POLICY_INTEGRATED"
   },
-  "notebook02_readiness_status": "NOTEBOOK02_READY_FOR_CORPUS_DESIGN",
+  "leakage_policy_integration": {
+    "integration_version": "leakage_policy_integration_v1",
+    "execution_timestamp_utc": "2026-07-27T08:15:13.710064+00:00",
+    "runtime_seconds": 274.972,
+    "pre_integration_manifest": {
+      "path": "datasets/processed/emails/email_record_manifest_v1_working.csv",
+      "sha256": "8427ad3425cf7b9836e61beab32c982f1f1a7af22b901ba971cc66f87d4aff5a",
+      "row_count": 87786,
+      "unique_source_record_id": 87786,
+      "documented_prior_sha256": "dbe88fbca66c21dcfdde7c7b2140223278d9fe5da15ca43a6571b51eedc2403a",
+      "sha256_matches_documented_prior": false,
+      "prior_leakage_integration_detected": true
+    },
+    "frozen_evidence_verification": {
+      "exp02_threshold": 0.3,
+      "exp02_recall_status": "CANDIDATE_GENERATION_EXTENSION_SUPPORTED",
+      "exp02_candidate_mechanism": "combined_relaxed",
+      "exp03_threshold": 0.403439,
+      "exp03_recall_status": "CURRENT_MECHANISM_SUPPORTED",
+      "exp03_candidate_mechanism": "combined_relaxed",
+      "frozen_evidence_sha256": {
+        "reports/email_preprocessing/experiments/exp02_campaign_grouping/final_threshold_assessment.json": "839e13271de34a8e8217528e818b128c10997bc9775bd8126bc857fd32a1ebda",
+        "reports/email_preprocessing/experiments/exp02_campaign_grouping/candidate_generation_recall_summary.json": "2f21c57065677e5a676dec659bf559c24e786be71bcfef006da02e8b1fd79b04",
+        "reports/email_preprocessing/experiments/exp02_campaign_grouping/pair_review_annotated_v1.csv": "c5b607e295dd0487776c7ddc1bb042802e110c4cd22b4cf7aae853d7e89b9af2",
+        "reports/email_preprocessing/experiments/exp03_negative_leakage/final_negative_threshold_assessment.json": "97013c571aec84ad3775ca7565bca52077fcd3ce68019726bef6f5ab96d90332",
+        "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_candidate_recall_summary.json": "38c2d3c034c0f5c99b144d92548bb86ed6ab306bbd28a3c4829c484cab5a6af3",
+        "reports/email_preprocessing/experiments/exp03_negative_leakage/negative_pair_review_annotated_v1.csv": "63997a2d3c301d58ab1f7eb9e7e22422e592307b55aeeb68108d5022a34c1369",
+        "reports/email_preprocessing/experiments/exp02_campaign_grouping/system_artifact_review.md": "fe5dc5d15626803840136a9f21962468e40991d741a467d936d4c3b2bd26f756"
+      }
+    },
+    "positive_policy": {
+      "experiment": "EXP_EMAIL_02",
+      "relationship_threshold": 0.3,
+      "candidate_mechanism": "combined_relaxed",
+      "candidate_parameters": {
+        "min_shared_shingles": 2,
+        "max_rare_df": 16,
+        "max_posting_list": 24
+      },
+      "candidate_floor_jaccard": 0.3
+    },
+    "negative_policy": {
+      "experiment": "EXP_EMAIL_03",
+      "relationship_threshold": 0.403439,
+      "candidate_mechanism": "combined_relaxed",
+      "candidate_parameters": {
+        "min_shared_shingles": 2,
+        "max_rare_df": 16,
+        "max_posting_list": 24
+      },
+      "candidate_floor_jaccard": 0.3,
+      "candidate_generation_runtime_seconds": 68.599
+    },
+    "nazario_system_artifact": {
+      "source_record_id": "nazario:000069",
+      "disposition": "EXCLUDED",
+      "primary_disposition_reason": "SYSTEM_ARTIFACT",
+      "evidence": "reports/email_preprocessing/experiments/exp02_campaign_grouping/system_artifact_review.md"
+    },
+    "positive_eligible_pool": 1493,
+    "negative_eligible_pool": 63099,
+    "real_phishing_pool": 1437,
+    "supplementary_phishing_pool": 56,
+    "positive_leakage_groups": {
+      "leakage_group_class": "POSITIVE",
+      "total_eligible_records": 1493,
+      "total_leakage_groups": 1144,
+      "singleton_groups": 976,
+      "non_singleton_groups": 168,
+      "records_in_non_singleton_groups": 517,
+      "largest_group": 26,
+      "median_group_size": 1.0,
+      "groups_gt_2": 60,
+      "groups_gt_5": 10,
+      "groups_gt_10": 4,
+      "groups_gt_25": 1,
+      "groups_gt_50": 0,
+      "groups_gt_100": 0
+    },
+    "negative_leakage_groups": {
+      "leakage_group_class": "NEGATIVE",
+      "total_eligible_records": 63099,
+      "total_leakage_groups": 51555,
+      "singleton_groups": 46926,
+      "non_singleton_groups": 4629,
+      "records_in_non_singleton_groups": 16173,
+      "largest_group": 237,
+      "median_group_size": 1.0,
+      "groups_gt_2": 1646,
+      "groups_gt_5": 441,
+      "groups_gt_10": 185,
+      "groups_gt_25": 27,
+      "groups_gt_50": 14,
+      "groups_gt_100": 4
+    },
+    "positive_graph_stats": {
+      "edge_count": 870,
+      "nodes_participating_in_edges": 517,
+      "connected_component_count": 168,
+      "largest_component_size": 26,
+      "singleton_component_count": 0,
+      "components_gt_2": 60,
+      "components_gt_5": 10,
+      "components_gt_10": 4,
+      "component_size_distribution": {
+        "2": 108,
+        "3": 28,
+        "4": 12,
+        "5": 10,
+        "6": 1,
+        "7": 2,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 2,
+        "24": 1,
+        "26": 1
+      },
+      "mean_component_size": 3.0774,
+      "median_component_size": 2.0,
+      "top_component_sizes": [
+        26,
+        24,
+        11,
+        11,
+        10,
+        9,
+        8,
+        7,
+        7,
+        6
+      ]
+    },
+    "negative_graph_stats": {
+      "edge_count": 32924,
+      "nodes_participating_in_edges": 16173,
+      "connected_component_count": 4629,
+      "largest_component_size": 237,
+      "singleton_component_count": 0,
+      "components_gt_2": 1646,
+      "components_gt_5": 441,
+      "components_gt_10": 185,
+      "component_size_distribution": {
+        "2": 2983,
+        "3": 733,
+        "4": 319,
+        "5": 153,
+        "6": 91,
+        "7": 49,
+        "8": 37,
+        "9": 47,
+        "10": 32,
+        "11": 30,
+        "12": 23,
+        "13": 25,
+        "14": 29,
+        "15": 17,
+        "16": 16,
+        "17": 4,
+        "19": 3,
+        "20": 4,
+        "22": 1,
+        "23": 3,
+        "24": 3,
+        "26": 2,
+        "28": 2,
+        "29": 1,
+        "30": 1,
+        "32": 2,
+        "35": 2,
+        "44": 2,
+        "50": 1,
+        "51": 1,
+        "65": 2,
+        "75": 1,
+        "77": 1,
+        "81": 1,
+        "84": 1,
+        "91": 1,
+        "96": 1,
+        "98": 1,
+        "109": 1,
+        "114": 1,
+        "141": 1,
+        "237": 1
+      },
+      "mean_component_size": 3.4938,
+      "median_component_size": 2.0,
+      "top_component_sizes": [
+        237,
+        141,
+        114,
+        109,
+        98,
+        96,
+        91,
+        84,
+        81,
+        77
+      ]
+    },
+    "ham_spam_semantic_conflict_pairs_at_threshold": 6,
+    "transitive_chaining_suspicious_count": 0,
+    "critical_chaining_blocker": false,
+    "invariants": {
+      "invariants_passed": true,
+      "raw_row_count": 87786,
+      "unique_source_record_id": 87786,
+      "pre_integration_manifest_sha256": "8427ad3425cf7b9836e61beab32c982f1f1a7af22b901ba971cc66f87d4aff5a",
+      "review_required_count": 0,
+      "frozen_evidence_unchanged": true
+    },
+    "leakage_group_semantics": "LEAKAGE_GROUP denotes partition-safety grouping under validated content/template similarity policies. Groups are not claims of real-world campaign attribution.",
+    "artifact_sha256": {
+      "email_leakage_groups_v1_working.csv": "a021ea80eac910634f0a88f69b28ff20165c780bada7665be9c08ebcb1dc5920",
+      "email_leakage_group_members_v1_working.csv": "ae07d8c21d3df00aefa91a7b50ede5e7b3d54a23b526974e2e17d13dae4d3156"
+    },
+    "notebook02_readiness_override": "NOTEBOOK02_READY_FOR_CORPUS_V1_DESIGN"
+  },
+  "leakage_documented_blockers": [
+    "HAM/SPAM semantic conflicts documented at negative threshold; labels preserved"
+  ],
+  "notebook02_readiness_status": "NOTEBOOK02_READY_FOR_CORPUS_V1_DESIGN",
   "notebook02_blockers": []
 }

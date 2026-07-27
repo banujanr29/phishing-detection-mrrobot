@@ -1,0 +1,257 @@
+{
+  "experiment_id": "EXP_EMAIL_05",
+  "experiment_name": "TRAINING_RATIO_CONFIRMATION",
+  "experiment_version": "exp05_training_ratio_confirmation_v1",
+  "execution_timestamp_utc": "2026-07-27T12:29:13.106199+00:00",
+  "frozen_input_verification": {
+    "verification_status": "PASS",
+    "corpus_manifest_sha256": "727bab7fe2513a895b72a7613c98e1eb5fbe5dcda718e6ada6087bdc3e42579e",
+    "partition_manifest_sha256": "8101b8c6558cf14bb2956521bc1481531c297f661ab515e5a1390da302249daa",
+    "train_sha256": "f2a2cda61fab88f5af8931964e664073702ec1b963b2242afe4b15a5117e0751",
+    "validation_sha256": "f30a31dae66d5811b826083d650b595253e6b5cf02360d2e32cc4c5286b0c7fe",
+    "test_sha256": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d",
+    "test_content_loaded": false,
+    "train_counts": {
+      "total": 45214,
+      "phishing": 1045,
+      "non_phishing": 44169
+    },
+    "validation_counts": {
+      "total": 9689,
+      "phishing": 224,
+      "non_phishing": 9465
+    }
+  },
+  "preregistered_selection_policy": {
+    "policy_version": "exp05_ratio_selection_v1",
+    "primary_requirements": {
+      "min_mean_phishing_recall": 0.9,
+      "max_mean_fp_per_1000_legitimate": 1.0,
+      "min_mean_phishing_precision": 0.95,
+      "max_phishing_recall_std": 0.03,
+      "max_phishing_f1_std": 0.03,
+      "require_all_negative_sources_present": true,
+      "require_ham_and_spam_present": true,
+      "require_whole_leakage_groups": true
+    },
+    "diversity_requirements": {
+      "max_source_proportion_deviation_pp": 3.0,
+      "max_subtype_proportion_deviation_pp": 3.0
+    },
+    "secondary_objectives_order": [
+      "higher_phishing_f1_mean",
+      "higher_pr_auc_mean",
+      "lower_false_positives_mean",
+      "lower_false_negatives_mean",
+      "lower_source_deviation",
+      "lower_computational_cost"
+    ],
+    "parsimony_rule": {
+      "practically_equivalent_f1_abs_diff": 0.005,
+      "practically_equivalent_pr_auc_abs_diff": 0.003,
+      "prefer_smaller_training_set_when_equivalent": true
+    },
+    "analysis_thresholds": {
+      "primary_fixed_threshold": 0.5,
+      "sensitivity_threshold_grid": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7
+      ],
+      "sensitivity_is_diagnostic_only": true
+    },
+    "outcome_labels": {
+      "single_ratio_selected": "TRAINING_RATIO_SELECTED",
+      "region_retained": "TRAINING_RATIO_REGION_RETAINED",
+      "inconclusive": "TRAINING_RATIO_INCONCLUSIVE"
+    },
+    "note": "Policy registered before EXP05 metric inspection. NATURAL is reference-only and must not win automatically on PR-AUC alone."
+  },
+  "nested_sampling_checks": [
+    {
+      "seed": 42,
+      "nested_verified": true,
+      "violations": []
+    },
+    {
+      "seed": 43,
+      "nested_verified": true,
+      "violations": []
+    },
+    {
+      "seed": 44,
+      "nested_verified": true,
+      "violations": []
+    },
+    {
+      "seed": 45,
+      "nested_verified": true,
+      "violations": []
+    },
+    {
+      "seed": 46,
+      "nested_verified": true,
+      "violations": []
+    }
+  ],
+  "final_ratio_assessment": {
+    "status": "TRAINING_RATIO_SELECTED",
+    "selected_ratio": "1_7",
+    "selected_region": null,
+    "passing_ratios": [
+      "1_7",
+      "1_8"
+    ],
+    "requirement_audit": [
+      {
+        "ratio_name": "1_10",
+        "passes_recall": true,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": false,
+        "passes_all_primary": false
+      },
+      {
+        "ratio_name": "1_12",
+        "passes_recall": false,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": false,
+        "passes_all_primary": false
+      },
+      {
+        "ratio_name": "1_4",
+        "passes_recall": true,
+        "passes_fp_per_1000": false,
+        "passes_precision": false,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": true,
+        "passes_all_primary": false
+      },
+      {
+        "ratio_name": "1_5",
+        "passes_recall": true,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": false,
+        "passes_all_primary": false
+      },
+      {
+        "ratio_name": "1_6",
+        "passes_recall": true,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": false,
+        "passes_all_primary": false
+      },
+      {
+        "ratio_name": "1_7",
+        "passes_recall": true,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": true,
+        "passes_all_primary": true
+      },
+      {
+        "ratio_name": "1_8",
+        "passes_recall": true,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": true,
+        "passes_all_primary": true
+      },
+      {
+        "ratio_name": "1_9",
+        "passes_recall": true,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": false,
+        "passes_all_primary": false
+      },
+      {
+        "ratio_name": "NATURAL",
+        "passes_recall": false,
+        "passes_fp_per_1000": true,
+        "passes_precision": true,
+        "passes_recall_std": true,
+        "passes_f1_std": true,
+        "passes_sources": true,
+        "passes_ham_spam": true,
+        "passes_source_dev": true,
+        "passes_subtype_dev": true,
+        "passes_all_primary": false
+      }
+    ],
+    "chosen_metrics": {
+      "phishing_f1_mean": 0.937555,
+      "phishing_recall_mean": 0.911607,
+      "phishing_precision_mean": 0.965036,
+      "pr_auc_mean": 0.980423,
+      "fp_per_1000_legitimate_mean": 0.78184,
+      "mean_training_rows": 8360.0
+    },
+    "rationale": "Ratio 1_7 selected by pre-registered policy: satisfies primary requirements and diversity tolerances; ranked on secondary objectives with parsimony toward smaller training set when practically equivalent.",
+    "parsimony_applied": true
+  },
+  "status": "TRAINING_RATIO_SELECTED",
+  "test_isolation": {
+    "test_content_loaded": false,
+    "test_evaluation_performed": false
+  },
+  "source_shortcut_note": "Perfect source/class separation remains; ratio selection cannot remove source-shortcut risk and does not prove semantic phishing generalisation.",
+  "post_experiment_invariants": {
+    "unchanged": true,
+    "train_sha256": "f2a2cda61fab88f5af8931964e664073702ec1b963b2242afe4b15a5117e0751",
+    "validation_sha256": "f30a31dae66d5811b826083d650b595253e6b5cf02360d2e32cc4c5286b0c7fe",
+    "test_sha256": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d",
+    "test_content_loaded": false
+  },
+  "recommended_next_step": "Controlled freeze of TRAIN-only negative subset matching selected ratio policy evidence, followed by baseline NLP feature-engineering and model-comparison stage.",
+  "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0"
+}

@@ -1,0 +1,13 @@
+partition,source_dataset,total_count,pct_of_partition,phishing_count,non_phishing_count,ham_count,spam_count,phishing_pct_within_source
+TRAIN,ceas_08,27193,0.601429,0,27193,12095,15098,0.0
+TRAIN,enron_csv,10891,0.240877,0,10891,10891,0,0.0
+TRAIN,ling,2008,0.044411,0,2008,1692,316,0.0
+TRAIN,nazario,1009,0.022316,1009,0,0,0,1.0
+TRAIN,phishfuzzer_original_seed_v1,36,0.000796,36,0,0,0,1.0
+TRAIN,spamassassin,4077,0.090171,0,4077,2855,1222,0.0
+VALIDATION,ceas_08,5922,0.611209,0,5922,2661,3261,0.0
+VALIDATION,enron_csv,2274,0.234699,0,2274,2274,0,0.0
+VALIDATION,ling,396,0.040871,0,396,337,59,0.0
+VALIDATION,nazario,216,0.022293,216,0,0,0,1.0
+VALIDATION,phishfuzzer_original_seed_v1,8,0.000826,8,0,0,0,1.0
+VALIDATION,spamassassin,873,0.090102,0,873,625,248,0.0

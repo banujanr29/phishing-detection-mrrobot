@@ -1,0 +1,9 @@
+source,positive_count,negative_count,total_in_corpus_candidates,positive_fraction_of_source_candidates,negative_fraction_of_source_candidates,positive_fraction_of_all_positives,negative_fraction_of_all_negatives,source_shortcut_risk
+ceas_08,0,38964,38964,0.0,1.0,0.0,0.617506,HIGH
+enron_csv,0,15474,15474,0.0,1.0,0.0,0.245234,HIGH
+spamassassin,0,5802,5802,0.0,1.0,0.0,0.091951,HIGH
+ling,0,2859,2859,0.0,1.0,0.0,0.04531,HIGH
+nazario,1437,0,1437,1.0,0.0,0.962492,0.0,HIGH
+phishfuzzer_original_seed_v1,56,0,56,1.0,0.0,0.037508,0.0,HIGH
+nigerian_fraud,0,0,0,0.0,0.0,0.0,0.0,MIXED_OR_NONE
+phishing_validation_emails,0,0,0,0.0,0.0,0.0,0.0,MIXED_OR_NONE

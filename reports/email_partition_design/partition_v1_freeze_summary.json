@@ -1,0 +1,141 @@
+{
+  "status": "EMAIL_PARTITION_V1_FROZEN",
+  "partition_version": "email_partition_v1",
+  "corpus_verification": {
+    "path": "datasets/processed/emails/email_corpus_v1.csv",
+    "sha256": "6568ce10c53f65b1a41fb654828ba212ef2d2a6596e6da06beb46a7bdae5e614",
+    "row_count": 64592,
+    "expected_sha256": "6568ce10c53f65b1a41fb654828ba212ef2d2a6596e6da06beb46a7bdae5e614",
+    "sha256_matches": true,
+    "manifest_sha256": "727bab7fe2513a895b72a7613c98e1eb5fbe5dcda718e6ada6087bdc3e42579e",
+    "manifest_sha256_matches": true,
+    "positive_count": 1493,
+    "negative_count": 63099,
+    "positive_leakage_groups": 1144,
+    "negative_leakage_groups": 51555,
+    "largest_positive_group": 26,
+    "largest_negative_group": 237,
+    "verification_status": "PASS"
+  },
+  "proposed_assignment_verification": {
+    "verification_status": "PASS",
+    "record_count": 64592,
+    "partition_counts": {
+      "TRAIN": 45214,
+      "VALIDATION": 9689,
+      "TEST": 9689
+    },
+    "class_counts": {
+      "TRAIN": {
+        "PHISHING": 1045,
+        "NON_PHISHING": 44169
+      },
+      "VALIDATION": {
+        "PHISHING": 224,
+        "NON_PHISHING": 9465
+      },
+      "TEST": {
+        "PHISHING": 224,
+        "NON_PHISHING": 9465
+      }
+    },
+    "leakage_group_intersections": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "record_intersections": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "positive_group_counts": {
+      "TRAIN": 795,
+      "VALIDATION": 182,
+      "TEST": 167
+    },
+    "negative_group_counts": {
+      "TRAIN": 35886,
+      "VALIDATION": 7976,
+      "TEST": 7693
+    }
+  },
+  "invariants": {
+    "invariants_passed": true,
+    "total_records": 64592,
+    "unique_source_record_ids": 64592,
+    "train_validation_test_sum": 64592,
+    "phishing_total": 1493,
+    "non_phishing_total": 63099,
+    "every_record_exactly_one_partition": true,
+    "every_leakage_group_exactly_one_partition": true,
+    "no_train_validation_leakage_groups": true,
+    "no_train_test_leakage_groups": true,
+    "no_validation_test_leakage_groups": true,
+    "no_mixed_positive_negative_leakage_groups": true,
+    "corpus_unmodified": true,
+    "no_balancing": true,
+    "no_model_training": true
+  },
+  "reproducibility_check": {
+    "deterministic_assignment_rebuild": true,
+    "deterministic_split_rebuild": true,
+    "rebuild_matches_frozen_assignment": true,
+    "rebuild_matches_frozen_splits": true,
+    "assignment_hash_rebuild": "2907c8a5c6c77065d0685b2a5e118852f627f0c9080fea7610aba0c6dc4726e6",
+    "assignment_hash_rebuild_run2": "2907c8a5c6c77065d0685b2a5e118852f627f0c9080fea7610aba0c6dc4726e6",
+    "assignment_hash_frozen": "2907c8a5c6c77065d0685b2a5e118852f627f0c9080fea7610aba0c6dc4726e6",
+    "assignment_hashes_identical": true,
+    "split_hashes_rebuild": {
+      "TRAIN": "f2a2cda61fab88f5af8931964e664073702ec1b963b2242afe4b15a5117e0751",
+      "VALIDATION": "f30a31dae66d5811b826083d650b595253e6b5cf02360d2e32cc4c5286b0c7fe",
+      "TEST": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d"
+    },
+    "split_hashes_frozen": {
+      "TRAIN": "f2a2cda61fab88f5af8931964e664073702ec1b963b2242afe4b15a5117e0751",
+      "VALIDATION": "f30a31dae66d5811b826083d650b595253e6b5cf02360d2e32cc4c5286b0c7fe",
+      "TEST": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d"
+    },
+    "split_hashes_identical": true,
+    "status": "PASS"
+  },
+  "artifact_hashes": {
+    "corpus_sha256": "6568ce10c53f65b1a41fb654828ba212ef2d2a6596e6da06beb46a7bdae5e614",
+    "partitions_sha256": "2907c8a5c6c77065d0685b2a5e118852f627f0c9080fea7610aba0c6dc4726e6",
+    "train_sha256": "f2a2cda61fab88f5af8931964e664073702ec1b963b2242afe4b15a5117e0751",
+    "validation_sha256": "f30a31dae66d5811b826083d650b595253e6b5cf02360d2e32cc4c5286b0c7fe",
+    "test_sha256": "d417b5e5a9c422b53fb518df6b043174b0aed15b0c7336e6648c3aea4dc8bd0d"
+  },
+  "partition_counts": {
+    "TRAIN": 45214,
+    "VALIDATION": 9689,
+    "TEST": 9689
+  },
+  "class_counts": {
+    "TRAIN": {
+      "PHISHING": 1045,
+      "NON_PHISHING": 44169
+    },
+    "VALIDATION": {
+      "PHISHING": 224,
+      "NON_PHISHING": 9465
+    },
+    "TEST": {
+      "PHISHING": 224,
+      "NON_PHISHING": 9465
+    }
+  },
+  "leakage_group_counts": {
+    "positive": {
+      "TRAIN": 795,
+      "VALIDATION": 182,
+      "TEST": 167
+    },
+    "negative": {
+      "TRAIN": 35886,
+      "VALIDATION": 7976,
+      "TEST": 7693
+    }
+  },
+  "manifest_path": "datasets/processed/emails/email_corpus_v1_partition_manifest.json"
+}

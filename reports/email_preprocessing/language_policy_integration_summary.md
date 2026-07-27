@@ -2,7 +2,7 @@
 
 **Project:** Adaptive Phishing Detection Framework  
 **Pipeline stage:** Notebook 02 working preprocessing  
-**Execution timestamp (UTC):** 2026-07-26T14:14:32.214152+00:00  
+**Execution timestamp (UTC):** 2026-07-27T08:10:38.714602+00:00  
 **Language policy version:** email_language_policy_v2
 
 ## 1. Purpose
@@ -93,16 +93,16 @@ No balancing, undersampling, oversampling, or SMOTE was applied.
 | Metric | Count |
 |--------|------:|
 | Previous REVIEW_REQUIRED | 78601 |
-| New REVIEW_REQUIRED | 1 |
+| New REVIEW_REQUIRED | 0 |
 
 Remaining reasons:
 
-- **SYSTEM_ARTIFACT_REVIEW:** 1 — nazario (1)
+- None
 
 
 ## 10. Exclusions
 
-- **CONFIRMED_NON_ENGLISH:** 114 — nazario (108), phishfuzzer_original_seed_v1 (6)
+- **CONFIRMED_NON_ENGLISH:** 113 — nazario (107), phishfuzzer_original_seed_v1 (6)
 - **ENRON_SPAM_LANGUAGE_NOT_APPROVED:** 13976 — enron_csv (13976)
 - **GENERIC_SCAM_OR_FRAUD:** 23 — phishfuzzer_original_seed_v1 (23)
 - **GENERIC_SPAM:** 13 — phishfuzzer_original_seed_v1 (13)
@@ -112,6 +112,7 @@ Remaining reasons:
 - **NON_CANONICAL_DUPLICATE:** 527 — ceas_08 (190), enron_csv (317), nazario (12), phishfuzzer_original_seed_v1 (1), spamassassin (7)
 - **PHISHFUZZER_SPAM_NOT_IN_V1_SCOPE:** 1074 — phishfuzzer_original_seed_v1 (1074)
 - **PHISHFUZZER_VALID_NOT_IN_V1_SCOPE:** 1100 — phishfuzzer_original_seed_v1 (1100)
+- **SYSTEM_ARTIFACT:** 2 — nazario (2)
 
 
 ## 11. Unresolved methodological blockers
@@ -123,6 +124,6 @@ Remaining reasons:
 
 ## 12. Readiness assessment
 
-**Status:** `NOTEBOOK02_READY_FOR_CORPUS_DESIGN`
+**Status:** `NOTEBOOK02_READY_FOR_CORPUS_V1_DESIGN`
 
 Approved language policies are integrated; remaining statuses are documented. Corpus v1 design may proceed subject to separate authorization.

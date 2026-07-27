@@ -1,0 +1,37 @@
+{
+  "status": "EMAIL_CORPUS_V1_FROZEN",
+  "corpus_version": "email_corpus_v1",
+  "corpus_path": "datasets/processed/emails/email_corpus_v1.csv",
+  "corpus_manifest_path": "datasets/processed/emails/email_corpus_v1_manifest.json",
+  "record_count": 64592,
+  "positive_count": 1493,
+  "negative_count": 63099,
+  "ratio": 42.2632,
+  "positive_groups": 1144,
+  "negative_groups": 51555,
+  "largest_positive_group": 26,
+  "largest_negative_group": 237,
+  "holdout_excluded": 3332,
+  "auxiliary_excluded": 2000,
+  "input_manifest_sha256": "8427ad3425cf7b9836e61beab32c982f1f1a7af22b901ba971cc66f87d4aff5a",
+  "invariants_passed": true,
+  "reproducibility_check": {
+    "deterministic_membership": true,
+    "deterministic_order": true,
+    "deterministic_labels": true,
+    "deterministic_leakage_groups": true,
+    "in_memory_corpus_hash_run1": "6568ce10c53f65b1a41fb654828ba212ef2d2a6596e6da06beb46a7bdae5e614",
+    "in_memory_corpus_hash_run2": "6568ce10c53f65b1a41fb654828ba212ef2d2a6596e6da06beb46a7bdae5e614",
+    "hashes_identical": true,
+    "status": "PASS"
+  },
+  "known_limitations": [
+    "Natural class imbalance preserved (~1:42)",
+    "Source-shortcut risk documented; not corrected at freeze",
+    "HAM/SPAM subtype conflicts retained with diagnostic flag",
+    "Training subset and class-ratio policy deferred",
+    "No train/validation/test partitions in this freeze"
+  ],
+  "corpus_sha256": "6568ce10c53f65b1a41fb654828ba212ef2d2a6596e6da06beb46a7bdae5e614",
+  "corpus_manifest_sha256": "727bab7fe2513a895b72a7613c98e1eb5fbe5dcda718e6ada6087bdc3e42579e"
+}

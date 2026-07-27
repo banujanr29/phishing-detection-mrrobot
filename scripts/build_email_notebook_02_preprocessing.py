@@ -38,15 +38,16 @@ This notebook implements **controlled preprocessing** for the email modality.
 
 | In scope | Out of scope |
 |----------|--------------|
-| Raw source verification | Final Corpus Candidate v1 freeze |
+| Raw source verification | Final Corpus v1 freeze |
 | Canonical record construction | Train/validation/test splits |
 | PhishFuzzer audit manifest validation | Class balancing / SMOTE |
 | Quality flags & language evidence | Feature engineering |
 | Exact/normalized duplicate analysis | Model training |
-| Near-duplicate **candidate** generation | Campaign threshold selection |
-| Human-review evidence artifacts | Auto-filling human labels |
+| Validated class-specific **leakage grouping** | URL pipeline changes |
 
-**Hard stop:** near-duplicate threshold and campaign grouping require human review.
+**LEAKAGE_GROUP semantics:** connected components under validated EXP02 (positive) and
+EXP03 (negative) similarity policies. These groups support partition-safe corpus design;
+they are **not** claims of real-world campaign attribution.
 
 **Parallel development:** URL pipeline assets are not modified by this notebook.
 """
@@ -103,11 +104,11 @@ print("WRITE_OUTPUTS:", WRITE_OUTPUTS)
 7. Exact / normalized duplicate analysis
 8. Cross-source semantic conflict quarantine
 9. Safe duplicate canonicalization
-10. Near-duplicate candidate generation (within + cross source)
-11. Source-shortcut diagnostics
-12. Balance diagnostics
-13. Human-review sample generation
-14. **STOP** before threshold-dependent grouping
+10. Near-duplicate candidate generation (exploratory; not used for leakage edges)
+11. Nazario system-artifact resolution (`nazario:000069` → EXCLUDED / SYSTEM_ARTIFACT per EXP02)
+12. **Validated class-specific leakage grouping** (EXP02 positive + EXP03 negative)
+13. Leakage diagnostics & working manifest update
+14. Corpus v1 design readiness gate (no Corpus v1 freeze in this notebook)
 """
         )
     )
@@ -131,11 +132,13 @@ near_duplicate_review_sample = outputs.near_duplicate_review_sample
 within_near_pairs = outputs.within_near_pairs
 cross_near_pairs = outputs.cross_near_pairs
 summary = outputs.summary
+leakage = summary.get("leakage_policy_integration", {})
 
 print("Records:", records.shape)
 print("Duplicate groups:", duplicate_groups.shape)
 print("Cross-source review rows:", cross_source_review.shape)
 print("Near-duplicate review sample:", near_duplicate_review_sample.shape)
+print("Notebook 02 readiness:", summary.get("notebook02_readiness_status"))
 """
         )
     )
@@ -205,7 +208,16 @@ display(pd.read_csv(PROJECT_ROOT / "reports/email_preprocessing/pool_composition
     cells.append(
         md(
             """
-## Human-Review Stop Gate
+## Leakage Policy Integration (EXP02 + EXP03)
+
+Separate validated policies:
+
+| Class | Threshold | Candidate mechanism |
+|-------|-----------|---------------------|
+| Positive | EXP02 Jaccard 0.30 | `combined_relaxed` |
+| Negative | EXP03 Jaccard 0.403439 | `combined_relaxed` |
+
+Positive and negative leakage groups are constructed independently. No cross-class edges.
 """
         )
     )
@@ -213,14 +225,65 @@ display(pd.read_csv(PROJECT_ROOT / "reports/email_preprocessing/pool_composition
     cells.append(
         code(
             """
+if leakage:
+    print("Positive policy:", json.dumps(leakage["positive_policy"], indent=2))
+    print("\\nNegative policy:", json.dumps(leakage["negative_policy"], indent=2))
+    print("\\nPositive leakage groups:")
+    display(pd.DataFrame([leakage["positive_leakage_groups"]]))
+    print("\\nNegative leakage groups:")
+    display(pd.DataFrame([leakage["negative_leakage_groups"]]))
+    print("\\nWorking manifest integrity:")
+    print(json.dumps(summary["working_manifest_integrity"], indent=2))
+    display(
+        records[records["leakage_group_id"].astype(str).str.len() > 0][
+            [
+                "source_record_id",
+                "leakage_group_id",
+                "leakage_group_class",
+                "leakage_group_size",
+            ]
+        ].head(10)
+    )
+else:
+    print("Leakage integration summary not present.")
+"""
+        )
+    )
+
+    cells.append(
+        md(
+            """
+## Leakage Diagnostics & Readiness Gate
+"""
+        )
+    )
+
+    cells.append(
+        code(
+            """
+reports = PROJECT_ROOT / "reports/email_preprocessing"
+for name in [
+    "leakage_group_summary.csv",
+    "leakage_group_size_distribution.csv",
+    "leakage_group_chaining_diagnostics.csv",
+    "negative_label_semantic_conflicts.csv",
+]:
+    path = reports / name
+    if path.exists():
+        print(f"\\n{name}:")
+        display(pd.read_csv(path).head(10))
+
+print("\\nReview required breakdown:")
+display(pd.read_csv(reports / "review_required_breakdown.csv"))
+
 print("=" * 80)
-print("DETERMINISTIC PREPROCESSING STAGES: COMPLETE")
-print("NEAR-DUPLICATE CANDIDATES: GENERATED")
-print("HUMAN REVIEW SAMPLE: GENERATED")
-print("FINAL CAMPAIGN THRESHOLD: NOT SELECTED")
-print("FINAL CAMPAIGN GROUPING: NOT FROZEN")
-print("EMAIL CORPUS CANDIDATE V1: NOT FROZEN")
-print("WAITING FOR HUMAN REVIEW")
+print("STOP CONDITION:", summary["stop_condition"]["status"])
+print("READINESS:", summary.get("notebook02_readiness_status"))
+if summary.get("notebook02_blockers"):
+    print("BLOCKERS:")
+    for b in summary["notebook02_blockers"]:
+        print(" -", b)
+print("EMAIL CORPUS V1: NOT FROZEN")
 print("=" * 80)
 print("Versions:")
 print("  duplicate_normalization:", EMAIL_DUP_NORM_VERSION)

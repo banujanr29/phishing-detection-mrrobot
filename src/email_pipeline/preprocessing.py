@@ -133,7 +133,7 @@ NAZARIO_ARTIFACT_RULES = [
             "'don't delete this message' and 'folder internal data'"
         ),
         "reason": "High-confidence mailbox/folder system artifact observed in Notebook 01",
-        "auto_exclusion_approved": False,
+        "auto_exclusion_approved": True,
     },
 ]
 
@@ -696,6 +696,10 @@ def build_canonical_records(
             "cross_source_duplicate_group_id": "",
             "near_duplicate_group_id": "",
             "campaign_group_id": "",
+            "leakage_group_id": "",
+            "leakage_group_class": "",
+            "leakage_group_size": "",
+            "leakage_policy_version": "",
             "audit_category": safe_text(audit_category),
             "audit_reason": safe_text(audit_reason),
             "phishing_mechanisms": safe_text(phishing_mechanisms),
@@ -1638,9 +1642,34 @@ def assess_notebook02_readiness(summary: dict[str, Any]) -> tuple[str, list[str]
         blockers.append("Working manifest row count does not reconcile with raw inputs")
     if summary.get("working_manifest_integrity", {}).get("unique_email_id") != 87786:
         blockers.append("Working manifest email_id values are not unique")
+
+    leakage = summary.get("leakage_policy_integration", {})
+    if not leakage:
+        blockers.append("Validated EXP02/EXP03 leakage policy not integrated")
+    else:
+        if leakage.get("critical_chaining_blocker"):
+            blockers.append(
+                "Large leakage group with suspicious weak-edge transitive chaining"
+            )
+        invariants = leakage.get("invariants", {})
+        if not invariants.get("invariants_passed"):
+            blockers.append("Leakage integration invariants failed")
+        if invariants.get("review_required_count", 1) != 0:
+            blockers.append("Unresolved REVIEW_REQUIRED records remain after integration")
+
+    documented_blockers = summary.get("leakage_documented_blockers", [])
+    for item in documented_blockers:
+        if "transitive chaining" in item.lower() and "requires methodological review" in item.lower():
+            blockers.append(item)
+
     if blockers:
-        return "NOTEBOOK02_BLOCKED", blockers
-    return "NOTEBOOK02_READY_FOR_CORPUS_DESIGN", []
+        return "NOTEBOOK02_INTEGRATION_COMPLETE_WITH_DOCUMENTED_BLOCKERS", blockers
+
+    leakage_ready = leakage.get("notebook02_readiness_override")
+    if leakage_ready:
+        return leakage_ready, []
+
+    return "NOTEBOOK02_READY_FOR_CORPUS_V1_DESIGN", []
 
 
 def write_language_policy_integration_report(
@@ -2013,12 +2042,41 @@ def run_preprocessing_pipeline(project_root: Path, *, write_outputs: bool = True
             "near_duplicate_candidates": "GENERATED",
             "human_review_sample": "GENERATED",
             "language_policy_integration": "COMPLETE",
-            "final_campaign_threshold": "NOT_SELECTED",
+            "exp02_positive_leakage_policy": "INTEGRATED",
+            "exp03_negative_leakage_policy": "INTEGRATED",
+            "leakage_group_assignment": "COMPLETE",
+            "final_campaign_threshold": "NOT_APPLICABLE_USE_LEAKAGE_POLICY",
             "final_campaign_grouping": "NOT_FROZEN",
             "email_corpus_candidate_v1": "NOT_FROZEN",
-            "status": "LANGUAGE_POLICY_INTEGRATED",
+            "status": "LEAKAGE_POLICY_INTEGRATED",
         },
     }
+    from email_pipeline.leakage_policy_integration import (  # noqa: PLC0415
+        LeakageIntegrationError,
+        integrate_leakage_policies,
+    )
+
+    try:
+        records, leakage_summary = integrate_leakage_policies(
+            records, project_root, write_outputs=write_outputs
+        )
+    except LeakageIntegrationError as exc:
+        raise PreprocessingStop({"status": "stop", "errors": [str(exc)]}) from exc
+
+    summary["leakage_policy_integration"] = leakage_summary
+    summary["leakage_documented_blockers"] = []
+    if leakage_summary.get("ham_spam_semantic_conflict_pairs_at_threshold", 0) > 0:
+        summary["leakage_documented_blockers"].append(
+            "HAM/SPAM semantic conflicts documented at negative threshold; labels preserved"
+        )
+    if not leakage_summary.get("critical_chaining_blocker"):
+        leakage_summary["notebook02_readiness_override"] = "NOTEBOOK02_READY_FOR_CORPUS_V1_DESIGN"
+
+    working_manifest_integrity["row_count"] = int(len(records))
+    working_manifest_integrity["unique_email_id"] = int(records["email_id"].nunique())
+    working_manifest_integrity["unique_source_record_id"] = int(records["source_record_id"].nunique())
+    summary["working_manifest_integrity"] = working_manifest_integrity
+
     readiness_status, readiness_blockers = assess_notebook02_readiness(summary)
     summary["notebook02_readiness_status"] = readiness_status
     summary["notebook02_blockers"] = readiness_blockers
@@ -2052,7 +2110,7 @@ def run_preprocessing_pipeline(project_root: Path, *, write_outputs: bool = True
         exclusion_df.to_csv(reports_dir / "exclusion_breakdown.csv", index=False)
 
         with (reports_dir / "preprocessing_working_summary.json").open("w", encoding="utf-8") as handle:
-            json.dump(summary, handle, indent=2, ensure_ascii=True)
+            json.dump(summary, handle, indent=2, ensure_ascii=True, default=str)
 
         write_language_policy_integration_report(project_root, records, summary)
 

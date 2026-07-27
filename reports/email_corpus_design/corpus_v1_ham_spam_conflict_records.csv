@@ -1,0 +1,9 @@
+source_record_id,source_dataset,semantic_class,negative_subtype,binary_label_proposed,eligibility_status,primary_disposition_reason,leakage_group_id,in_corpus_candidate_set,exp03_relabel_authorised,binary_contradiction,assessment
+ceas_08:003025,ceas_08,legitimate,HAM,NON_PHISHING,ELIGIBLE,,NEG_LG_81e6e17e45ce23dd,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:004315,ceas_08,legitimate,HAM,NON_PHISHING,ELIGIBLE,,NEG_LG_81e6e17e45ce23dd,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:004793,ceas_08,legitimate,HAM,NON_PHISHING,ELIGIBLE,,NEG_LG_1b159c71ff73328b,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:005508,ceas_08,spam,SPAM,NON_PHISHING,ELIGIBLE,,NEG_LG_81e6e17e45ce23dd,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:012072,ceas_08,spam,SPAM,NON_PHISHING,ELIGIBLE,,NEG_LG_9cd98cadc2cf48c6,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:014062,ceas_08,legitimate,HAM,NON_PHISHING,ELIGIBLE,,NEG_LG_9cd98cadc2cf48c6,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:018305,ceas_08,spam,SPAM,NON_PHISHING,ELIGIBLE,,NEG_LG_81e6e17e45ce23dd,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
+ceas_08:028699,ceas_08,spam,SPAM,NON_PHISHING,ELIGIBLE,,NEG_LG_1b159c71ff73328b,True,False,False,SUBTYPE_SEMANTIC_INCONSISTENCY_ONLY
